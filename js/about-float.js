@@ -1,6 +1,16 @@
-// About page: visitors can pick up the floating objects and drop them anywhere.
-// The move is stored in the `translate` property, so the float animation
-// (which uses `transform`) keeps running on top of it.
+/**
+ * Floating Objects
+ *
+ * Lets visitors pick up the floating objects on the About page and drop them anywhere.
+ * The move goes in the "translate" property, so the float animation (which uses
+ * "transform") keeps running on top of it.
+ *
+ * To customize:
+ * 1. Give any image the class "about-float".
+ * 2. Change each object's timing and wobble with the --float-time, --float-delay,
+ *    --wobble and --bob variables in its style attribute.
+ */
+
 (() => {
   const items = document.querySelectorAll(".about-float");
   let topLayer = 10;

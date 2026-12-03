@@ -4,7 +4,7 @@
 /* as they enter the viewport.                                         */
 /* Add .reveal-stagger to a row instead to bring its children in one   */
 /* after another, like cards being dealt.                              */
-/* Needs scroll-reveal.js — without it, nothing animates.              */
+/* Needs scroll-reveal.js. Without it, nothing animates.              */
 /* Safely delete this file if you are not using this effect.           */
 /* ------------------------------------------------------------------- */
 
