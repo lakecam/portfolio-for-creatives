@@ -959,8 +959,17 @@ a.nav-link-primary:hover {
 .work-page .hero-headline-wrapper {
   align-items: flex-start;
   text-align: left;
-  padding: clamp(1rem, 2.3vw, 2.5rem) var(--hero-gutter) clamp(1rem, 17vw, 18.5rem)
+  /* No top or bottom padding: the flex column centers the headline in the
+     full-screen shader */
+  padding: 0 var(--hero-gutter) 0
     calc(max(var(--hero-gutter), (100% - 81.25rem) / 2) + var(--headline-indent));
+}
+
+/* Phones: the headline sits a little above the middle */
+@media (max-width: 37.5rem) {
+  .work-page .hero-headline-wrapper {
+    padding-block: 1rem 17vw;
+  }
 }
 
 .work-page .hero-headline {
@@ -972,14 +981,6 @@ a.nav-link-primary:hover {
   max-width: 14.75em; /* Makes the line break after "designer" */
   margin: 0;
   text-wrap: pretty;
-}
-
-/* Above phones: equal space top and bottom, so the headline sits in the
-   middle of the full-screen shader */
-@media (min-width: 37.5625rem) {
-  .work-page .hero-headline-wrapper {
-    padding-block: 7rem; /* Also keeps it clear of the navbar on short screens */
-  }
 }
 
 .nav-branding {
