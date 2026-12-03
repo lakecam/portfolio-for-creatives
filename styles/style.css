@@ -974,6 +974,14 @@ a.nav-link-primary:hover {
   text-wrap: pretty;
 }
 
+/* Above phones: equal space top and bottom, so the headline sits in the
+   middle of the full-screen shader */
+@media (min-width: 37.5625rem) {
+  .work-page .hero-headline-wrapper {
+    padding-block: 7rem; /* Also keeps it clear of the navbar on short screens */
+  }
+}
+
 .nav-branding {
   display: flex;
   flex-direction: column;
