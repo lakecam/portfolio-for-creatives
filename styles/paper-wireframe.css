@@ -1,0 +1,91 @@
+/* ------------------------------------------------------------------- */
+/* Paper Wireframes                                                    */
+/* Each hand-drawn wireframe is a loose, flat sheet of paper dropped   */
+/* at a slight angle, with no card around it. The image               */
+/* stays underneath for layout and as the fallback when WebGL2 isn't   */
+/* available.                                                          */
+/* Needs paper-wireframe.js. Safely delete this file if unused.        */
+/* ------------------------------------------------------------------- */
+
+.paper-wireframe {
+  position: relative;
+  display: block;
+  /* A real sheet lifts off the page a little */
+  filter: drop-shadow(0 1px 1px rgb(9 9 11 / 0.08)) drop-shadow(0 6px 10px rgb(9 9 11 / 0.07));
+  rotate: var(--paper-tilt, 0deg);
+  transition: rotate 600ms var(--decision-spring, ease);
+}
+
+/* The printed sheet replaces the flat image once it's drawn */
+.paper-wireframe.is-paper-ready > img {
+  visibility: hidden;
+}
+
+.paper-wireframe-sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.paper-wireframe-sheet > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* No cards around the paper: the sheets sit straight on the dark section */
+.lumat-decision-card:has(img[data-paper-wireframe]),
+.lumat-decision-card:has(img[data-paper-wireframe]) .lumat-decision-options,
+.figure-card:has(> img[data-paper-wireframe], > .paper-wireframe) {
+  padding-inline: 0;
+  border-radius: 0;
+  background: none;
+}
+.lumat-decision-card:has(img[data-paper-wireframe]) .lumat-decision-options {
+  padding-block: 1rem;
+}
+img[data-paper-wireframe],
+.figure-card img[data-paper-wireframe],
+.lumat-decision-options img[data-paper-wireframe] {
+  border: 0;
+  border-radius: 0;
+}
+.lumat-decision-card:has(img[data-paper-wireframe]) .lumat-decision-text {
+  padding-inline: 0;
+}
+.project-page .figure-card:has(> img[data-paper-wireframe], > .paper-wireframe) figcaption {
+  padding-inline: 0;
+}
+
+/* A set-aside sheet stays full colour: it only steps back and tilts */
+.js .is-visible .decision-set-aside:has(img[data-paper-wireframe]) {
+  opacity: 1;
+  filter: none;
+}
+
+/* White text on the dark section */
+.project-page main :is(
+  .lumat-decision-card:has(img[data-paper-wireframe]),
+  .figure-card:has(> img[data-paper-wireframe], > .paper-wireframe)
+) :is(figcaption, figcaption > :not(.pill), .lumat-decision-text h3, .lumat-decision-text p) {
+  color: #fff;
+}
+/* Status: chosen is solid white, set aside is outlined */
+.project-page main :is(
+  .lumat-decision-card:has(img[data-paper-wireframe]),
+  .figure-card:has(> img[data-paper-wireframe], > .paper-wireframe)
+) figcaption > .pill {
+  padding: 0.375rem 0.625rem;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+}
+.project-page main :is(
+  .lumat-decision-card:has(img[data-paper-wireframe]),
+  .figure-card:has(> img[data-paper-wireframe], > .paper-wireframe)
+) figcaption > .pill.pill-black {
+  background: #fff;
+  color: #0a0a0a;
+}

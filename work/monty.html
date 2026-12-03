@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>Monty — Designing a Mac App for Semantic Search | Lake Cam</title>
+    <title>Monty: Designing a Mac App for Semantic Search | Lake Cam</title>
     <meta name="description" content="Monty, a concept Mac app that captures screenshots, files and notes with one shortcut and finds them by meaning, not filename. Solo UX design by Lake Cam." />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,7 +10,7 @@
     <link rel="canonical" href="https://lakecam.co/work/monty" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Lake Cam" />
-    <meta property="og:title" content="Monty — Designing a Mac App for Semantic Search | Lake Cam" />
+    <meta property="og:title" content="Monty: Designing a Mac App for Semantic Search | Lake Cam" />
     <meta property="og:description" content="Monty, a concept Mac app that captures screenshots, files and notes with one shortcut and finds them by meaning, not filename. Solo UX design by Lake Cam." />
     <meta property="og:url" content="https://lakecam.co/work/monty" />
     <meta property="og:image" content="https://lakecam.co/assets/lake-cam--monty--social-preview.jpg" />
@@ -23,11 +23,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="/styles/primitive.css" />
     <link rel="stylesheet" href="/styles/button-045.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
     <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="stylesheet" href="/styles/scroll-reveal.css" />
     <link rel="stylesheet" href="/styles/tab-glow.css" />
+    <link rel="stylesheet" href="/styles/user-cursor.css" />
   </head>
 
-  <body class="work-page project-page project-1">
+  <body class="work-page project-page project-1 project-monty">
     <header class="hero-header">
       <ul class="nav-branding">
         <!-- Logo (standalone LI) -->
@@ -52,13 +57,17 @@
       </ul>
     </header>
 
-    <section class="hero">
+    <section class="hero" data-user-cursor="You" data-user-cursor-color="#4f51f8" data-user-cursor-text-color="#ffffff">
       <img
         class="project-hero-image"
         src="/assets/lake-cam--monty--hero--personal-context-management-app.webp"
+        srcset="/assets/lake-cam--monty--hero--personal-context-management-app-1280.webp 1280w, /assets/lake-cam--monty--hero--personal-context-management-app-1920.webp 1920w, /assets/lake-cam--monty--hero--personal-context-management-app.webp 2560w, /assets/lake-cam--monty--hero--personal-context-management-app-3456.webp 3456w, /assets/lake-cam--monty--hero--personal-context-management-app-4320.webp 4320w"
+        sizes="(min-aspect-ratio: 2/1) 100vw, (min-width: 992px) and (max-aspect-ratio: 3/2) 133vw, 199vh"
         alt="Monty Mac app showing a room called Bugroom in Canvas view: a sidebar of rooms beside photos, notes and colour-coded folders laid out freely"
-        width="3456"
-        height="1252"
+        width="4320"
+        height="1565"
+        fetchpriority="high"
+        decoding="async"
       />
     </section>
 
@@ -67,90 +76,84 @@
         <div class="section-container">
           <div class="project-title col-2">
             <h1>Monty</h1>
-            <h3>Personal context manager</h3>
           </div>
           <div class="project-description col-2">
             <p>
-              A Mac app that saves screenshots, files and notes with one shortcut, finds them by meaning instead of filename, and shows how they connect.
+              A personal context management tool that aids in the capture, storage, application, and distillation of the context pieces needed in knowledge work.
             </p>
           </div>
         </div>
         <div class="section-container">
           <div class="project-description col-5">
+            <span class="eyebrow">Designer</span>
+            <p>Lake Cam</p>
+          </div>
+          <div class="project-description col-5">
             <span class="eyebrow">Role</span>
-            <p>Solo UX Design</p>
-          </div>
-          <div class="project-description col-5">
-            <span class="eyebrow">Timeline</span>
-            <p>May → Aug 2026</p>
-          </div>
-          <div class="project-description col-5">
-            <span class="eyebrow">Status</span>
-            <p>Concept</p>
+            <p>UX Design</p>
           </div>
           <div class="project-description col-5">
             <span class="eyebrow">Context</span>
             <p>Mentor-Led Project</p>
           </div>
           <div class="project-description col-5">
+            <span class="eyebrow">Timeline</span>
+            <p>May–August 2026</p>
+          </div>
+          <div class="project-description col-5">
             <span class="eyebrow">Platform</span>
-            <p>Mac Native App</p>
+            <p>Native Mac App</p>
           </div>
         </div>
       </aside>
       <main class="project-full-width">
 
         <section class="full-width-section">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <p class="eyebrow">Problem</p>
-              <h2>Knowledge workers switch between <b class="bold">13 apps, 30 times daily</b></h2>
-              <p class="body-copy max-w-636">
+              <p class="eyebrow monty-eyebrow-large">Problem</p>
+              <h2 class="h2-sans h2-sans-tight max-w-750">Knowledge workers switch between <span class="text-highlight">13 apps, 30 times daily</span></h2>
+              <p class="body-copy monty-body-ink max-w-636">
                 Knowledge work is spread across many apps, and workers spend nearly an hour looking for information, most of it lost to remembering which app something was saved in.
               </p>
             </div>
           </div>
         </section>
 
-        <section class="full-width-section background-neutral-900">
-          <div class="section-container">
+        <section class="full-width-section background-neutral-900 monty-audience">
+          <div class="section-container reveal-stagger">
             <div class="width-two-thirds">
               <div class="width-two-thirds">
-                <p class="eyebrow eyebrow-amber">Audience</p>
-                <h2 class="h2-sans max-w-650">Knowledge workers who need files scattered across apps</h2>
+                <p class="eyebrow eyebrow-amber monty-eyebrow-large">Audience</p>
+                <h2 class="h2-sans max-w-650">Knowledge workers who need <span class="text-highlight">files scattered across&nbsp;apps</span></h2>
                 <p class="body-copy max-w-650">Considering a single project pulls screenshots, PDFs, recordings and Slack threads from different apps, these workers spend part of most tasks remembering where something was saved.</p>
               </div>
             </div>
-            <div class="width-third">
-              <img src="/assets/lake-cam--monty--audience--halftone-photo.webp" width="1235" height="1140" alt="Yellow halftone photo of a person working at a desk" loading="lazy" decoding="async" />
-            </div>
           </div>
+          <!-- Tilted halftone photo, bleeding off the right edge -->
+          <img class="monty-audience-photo" src="/assets/lake-cam--monty--audience--halftone-desk-cutout.webp" width="1038" height="1038" alt="Yellow halftone photo of a person working at a desk, tilted on its side" loading="lazy" decoding="async" />
         </section>
 
         <section class="full-width-section">
-          <div class="section-container">
-            <div class="section-item col-1">
+          <div class="section-container reveal-stagger">
+            <div class="section-item col-1 monty-scenario">
               <p class="eyebrow">Scenario</p>
-              <h2 class="h2-sans">Why did we pivot to this layout?
+              <h2 class="h2-sans">“Why did we pivot to this&nbsp;layout?”
                 <img src="/assets/icon-pixel-cursor.svg" alt="" loading="lazy" decoding="async" />
               </h2>
               <p class="body-copy">You're in a meeting and you get asked this dreaded question. You know the answer, but it’s scattered across your computer.</p>
-              <div class="margin-bottom">
-                <div class="flex-row gap-small">
-                  <div class="bordered-mini-card">PDF in <span class="text-yellow">one folder</span></div>
-                  <div class="bordered-mini-card">Feedback <span class="text-yellow">in Slack</span> from three weeks ago</div>
-                  <div class="bordered-mini-card">Screenshots on <span class="text-yellow">your desktop</span></div>
-                </div>
+              <div class="flex-row monty-scenario-cards">
+                <div class="bordered-mini-card">PDF in <span class="text-yellow">one folder</span></div>
+                <div class="bordered-mini-card">Feedback <span class="text-yellow">in Slack</span> from three weeks ago</div>
+                <div class="bordered-mini-card">Screenshots on <span class="text-yellow">your desktop</span></div>
               </div>
               <p>Three minutes of frantic click scrambling ensues, momentum is lost and stakeholder trust reduces. This occurs weekly and each scramble has a <b class="bold">15 minutes recovery period.</b></p>
-            </div>
-            <div class="section-item col-1">
             </div>
           </div>
         </section>
 
         <section class="full-width-section background-neutral-900">
-          <div class="section-container">
+          <div class="section-container monty-status-quo reveal-stagger">
             <div class="section-item width-third">
               <p class="eyebrow">Status quo</p>
               <h2 class="max-w-383">1 workflow,<br>5 tools</h2>
@@ -165,17 +168,17 @@
         </section>
 
         <section class="full-width-section no-background">
-          <div class="section-container">
+          <div class="section-container monty-section-head reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Journey</p>
-              <h2>Prep overshadows the work</h2>
+              <h2><span class="text-highlight">Prep</span> overshadows the work</h2>
               <p>
                 Most of these steps are filing or refinding something, before any design work starts.
               </p>
             </div>
           </div>
 
-          <div class="section-container journey-map-container">
+          <div class="section-container journey-map-container monty-journey reveal-stagger">
             <div class="section-item col-5">
               <div class="figure-card journey-map-card-wrapper">
                 <div class="journey-map-card">
@@ -213,7 +216,7 @@
               </div>
               <div class="breadcrumb-number">3</div>
               <div class="eyebrow">Search</div>
-              <p>Scans Finder for 1 recording.</p>
+              <p>Scans Finder for 1&nbsp;recording.</p>
             </div>
             <div class="section-item col-5">
               <div class="figure-card journey-map-card-wrapper">
@@ -226,7 +229,7 @@
               </div>
               <div class="breadcrumb-number">4</div>
               <div class="eyebrow">Re-read</div>
-              <p>Re-reads the brief across 4 apps.</p>
+              <p>Re-reads the brief across 4&nbsp;apps.</p>
             </div>
             <div class="section-item col-5">
               <div class="figure-card journey-map-card-wrapper">
@@ -245,23 +248,19 @@
         </section>
 
         <section class="full-width-section">
-          <div class="section-container">
+          <div class="section-container monty-section-head reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Ideation</p>
-              <h2 class="max-w-650">Monty brings context management into 1 app</h2>
+              <h2 class="max-w-650">Monty brings context management into <span class="text-highlight">1&nbsp;app</span></h2>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container monty-card-rows reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card figure-card-ink">
                 <img src="/assets/lake-cam--monty--decisions--four-stages-one-app.webp" width="1268" height="480" alt="Capture, Store, Retrieve and Distill grouped in one bar with Capture highlighted, and Execute left outside in a dashed outline" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Four stages in one app
-                  </span>
-                  <span>
-                    Capture to Distill in one place
-                  </span>
+                  <span class="main-caption">Four stages in one app</span>
+                  <span class="figure-card-text">Capture to Distill in one place</span>
                 </figcaption>
               </figure>
             </div>
@@ -269,27 +268,19 @@
               <figure class="figure-card figure-card-ink">
                 <img src="/assets/lake-cam--monty--decisions--inbox-first-rooms-later.webp" width="1268" height="480" alt="Scattered captures collect in a yellow Inbox, then an arrow leads to them sorted into separate rooms" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span class="main-caption full-width">
-                    01 · Inbox first, rooms later
-                  </span>
-                  <span>
-                    Don’t require immediate organizing. Trade-off: the Inbox can pile up
-                  </span>
+                  <span class="main-caption">01 · Inbox first, rooms later</span>
+                  <span class="figure-card-text">Don’t require immediate organizing. Trade-off: the Inbox can pile up</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container monty-card-rows reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card figure-card-ink">
                 <img src="/assets/lake-cam--monty--decisions--search-by-meaning.webp" width="1268" height="480" alt="A search for pivot layout lights up matches scattered across a grid of items, while the filename Screenshot 2024-05-28.png is greyed out" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span class="main-caption full-width">
-                    02 · Search by meaning, whatever the filename
-                  </span>
-                  <span>
-                    Trade-off: vague questions can still miss
-                  </span>
+                  <span class="main-caption">02 · Search by meaning, whatever the filename</span>
+                  <span class="figure-card-text">Trade-off: vague questions can still miss</span>
                 </figcaption>
               </figure>
             </div>
@@ -297,180 +288,155 @@
               <figure class="figure-card figure-card-ink">
                 <img src="/assets/lake-cam--monty--decisions--views-that-sort-themselves.webp" width="1268" height="480" alt="Three room views: Group stacks items into columns by theme, Feed lists them in order, and Canvas, dimmed, scatters them freely" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span class="main-caption full-width">
-                    03 · Views that sort themselves
-                  </span>
-                  <span>
-                    Trade-off: themes can be wrong
-                  </span>
+                  <span class="main-caption">03 · Views that sort themselves</span>
+                  <span class="figure-card-text">Trade-off: themes can be wrong</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container monty-card-rows-note reveal-stagger">
             <div class="section-item col-1">
               <p class="small-note">A room is a collection of captures, and the Inbox holds the rest.</p>
             </div>
           </div>
         </section>
 
-        <section class="full-width-section no-background">
-          <div class="section-container">
+        <section class="full-width-section no-background monty-interaction">
+          <div class="section-container monty-section-head reveal-stagger">
             <div class="section-item col-1">
-              <p class="eyebrow">Interaction details</p>
-              <h2>
-                One shortcut for both
-                <br>
-                <span class="text-highlight-amber">saving and searching</span>
-              </h2>
+              <p class="eyebrow monty-eyebrow-large">Interaction details</p>
+              <h2 class="h2-sans h2-sans-tight">One shortcut for both<br>
+<span class="text-highlight">saving and searching</span></h2>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container monty-card-rows reveal-stagger">
             <div class="section-item width-two-thirds">
-              <figure class="figure-card">
+              <figure class="figure-card figure-card-note">
                 <img src="/assets/lake-cam--monty--interaction--one-shortcut.webp" width="1728" height="640" alt="Command Shift S and Command Space set aside, as Save As, Duplicate and Spotlight already use them, and Option Space chosen instead" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span>
-                    <b class="bold">⌥Space serves both jobs:</b> both thumbs can reach it without a pinky stretch, twisted wrist or lost letter. It is remappable when other apps, such as Alfred, use it.
-                  </span>
+                  <span class="figure-card-text"><b class="bold">⌥Space serves both jobs:</b> both thumbs can reach it without a pinky stretch, twisted wrist or lost letter. It is remappable when other apps, such as Alfred, use it.</span>
                 </figcaption>
               </figure>
             </div>
             <div class="section-item width-third">
-              <figure class="figure-card">
+              <figure class="figure-card figure-card-note">
                 <img src="/assets/lake-cam--monty--interaction--keyboard-or-menu-bar.webp" width="816" height="640" alt="Option Space keys, or a click on Monty's yellow icon in the menu bar" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span>
-                    <b class="bold">It’s keyboard-first with accessibility and carpal tunnel in mind, and there’s a mouse option in the menu bar.</b>
-                  </span>
+                  <span class="figure-card-text"><b class="bold">It’s keyboard-first with accessibility and carpal tunnel in mind, and there’s a mouse option in the menu bar.</b></span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container monty-card-rows reveal-stagger">
             <div class="section-item width-third">
-              <figure class="figure-card">
+              <figure class="figure-card figure-card-note">
                 <img src="/assets/lake-cam--monty--interaction--radial-menu.webp" width="816" height="640" alt="Radial menu of four options around a centre, with the top one highlighted and labelled Screen" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span>
-                    <b class="bold">Screen, file, note and audio orbit around the cursor,</b> each a short move away.
-                  </span>
+                  <span class="figure-card-text"><b class="bold">Screen, file, note and audio orbit around the cursor,</b> each a short move away.</span>
                 </figcaption>
               </figure>
             </div>
             <div class="section-item width-two-thirds">
-              <figure class="figure-card">
+              <figure class="figure-card figure-card-note">
                 <img src="/assets/lake-cam--monty--interaction--on-device-ai.webp" width="1728" height="640" alt="A file, layout_v2.pdf, with Open, Edit and Summarise actions inside an On this Mac boundary, and Cloud crossed out" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span>
-                    <b class="bold">Summaries and themes stay on the Mac to protect client work, which means relying on smaller, less capable local AI models.</b>
-                  </span>
+                  <span class="figure-card-text"><b class="bold">Summaries and themes stay on the Mac to protect client work, which means relying on smaller, less capable local AI models.</b></span>
                 </figcaption>
               </figure>
             </div>
           </div>
         </section>
 
-        <section class="full-width-section background-black">
-          <div class="section-container">
+        <section class="full-width-section background-black monty-final-screens">
+          <div class="section-container monty-section-head reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Final screens</p>
-              <h2>Saved context comes back mid-task</h2>
+              <h2>Saved context <span class="text-highlight">comes back mid-task</span></h2>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container monty-screens-head reveal-stagger">
             <div class="section-item col-1">
               <h3 class="h3-large h3-step">Capture</h3>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container monty-card-rows reveal-stagger">
             <div class="section-item col-3">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--monty--final-screens--capture-1-1-shortcut.webp" width="720" height="466" alt="Option Space keys shown over a dimmed Mac desktop with an art direction board open" loading="lazy" decoding="async" />
+                <div class="monty-screen-frame">
+                  <img src="/assets/lake-cam--monty--final-screens--capture-1-1-shortcut.webp" width="720" height="466" alt="Option Space keys shown over a dimmed Mac desktop with an art direction board open" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    1 Shortcut
-                  </span>
-                  <span>
-                    Capture starts with ⌥Space
-                  </span>
+                  <span class="main-caption">1 Shortcut</span>
+                  <span class="figure-card-text">Capture starts with&nbsp;⌥Space</span>
                 </figcaption>
               </figure>
             </div>
             <div class="section-item col-3">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--monty--final-screens--capture-2-a-radial-menu.webp" width="720" height="466" alt="Monty's circular capture menu over the board, split into Screen, File, Note and Audio, with the cursor on Screen" loading="lazy" decoding="async" />
+                <div class="monty-screen-frame">
+                  <img src="/assets/lake-cam--monty--final-screens--capture-2-a-radial-menu.webp" width="720" height="466" alt="Monty's circular capture menu over the board, split into Screen, File, Note and Audio, with the cursor on Screen" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    A circular menu
-                  </span>
-                  <span>
-                    Screen, file, note or audio
-                  </span>
+                  <span class="main-caption">A circular menu</span>
+                  <span class="figure-card-text">Screen, file, note or audio</span>
                 </figcaption>
               </figure>
             </div>
             <div class="section-item col-3">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--monty--final-screens--capture-3-saved.webp" width="720" height="466" alt="Saved panel with a preview of the captured screen, a smart name and note field, Inbox chosen as the destination and the cursor on Save" loading="lazy" decoding="async" />
+                <div class="monty-screen-frame">
+                  <img src="/assets/lake-cam--monty--final-screens--capture-3-saved.webp" width="720" height="466" alt="Saved panel with a preview of the captured screen, a smart name and note field, Inbox chosen as the destination and the cursor on Save" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Saved
-                  </span>
-                  <span>
-                    Lands in the Inbox to sort later
-                  </span>
+                  <span class="main-caption">Saved</span>
+                  <span class="figure-card-text">Lands in the Inbox to sort later</span>
                 </figcaption>
               </figure>
             </div>
           </div>
 
-          <div class="section-container">
-            <h3 class="h3-large h3-step">Finding</h3>
+          <div class="section-container monty-screens-head reveal-stagger">
+            <div class="section-item col-1">
+              <h3 class="h3-large h3-step">Finding</h3>
+            </div>
           </div>
-          <div class="section-container">
+          <div class="section-container monty-card-rows reveal-stagger">
             <div class="section-item col-3">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--monty--final-screens--retrieval-1-search-by-meaning.webp" width="720" height="466" alt="Monty's search bar over the Mac desktop: typing cal offers a semantic search and a list of matching images named calendar-asset.jpeg" loading="lazy" decoding="async" />
+                <div class="monty-screen-frame">
+                  <img src="/assets/lake-cam--monty--final-screens--retrieval-1-search-by-meaning.webp" width="720" height="466" alt="Monty's search bar over the Mac desktop: typing cal offers a semantic search and a list of matching images named calendar-asset.jpeg" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Search by meaning
-                  </span>
-                  <span>
-                    Ask in plain words
-                  </span>
+                  <span class="main-caption">Search by meaning</span>
+                  <span class="figure-card-text">Ask in plain words</span>
                 </figcaption>
               </figure>
             </div>
             <div class="section-item col-3">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--monty--final-screens--retrieval-2-instant-preview.webp" width="720" height="466" alt="First calendar-asset.jpeg result highlighted, with a large preview of the photo, a group of people at a table, beside the list" loading="lazy" decoding="async" />
+                <div class="monty-screen-frame">
+                  <img src="/assets/lake-cam--monty--final-screens--retrieval-2-instant-preview.webp" width="720" height="466" alt="First calendar-asset.jpeg result highlighted, with a large preview of the photo, a group of people at a table, beside the list" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Instant preview
-                  </span>
-                  <span>
-                    Preview without opening
-                  </span>
+                  <span class="main-caption">Instant preview</span>
+                  <span class="figure-card-text">Preview without opening</span>
                 </figcaption>
               </figure>
             </div>
             <div class="section-item col-3">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--monty--final-screens--retrieval-3-act-on-it.webp" width="720" height="466" alt="calendar-asset.jpeg opened in full: the café table photo with its colour palette, its room path, an 80% compatibility score, a short description and related captures, above Open, Edit, Summarise and Chat actions" loading="lazy" decoding="async" />
+                <div class="monty-screen-frame">
+                  <img src="/assets/lake-cam--monty--final-screens--retrieval-3-act-on-it.webp" width="720" height="466" alt="calendar-asset.jpeg opened in full: the café table photo with its colour palette, its room path, an 80% compatibility score, a short description and related captures, above Open, Edit, Summarise and Chat actions" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Act on it
-                  </span>
-                  <span>
-                    Open, edit or summarise
-                  </span>
+                  <span class="main-caption">Act on it</span>
+                  <span class="figure-card-text">Open, edit or summarise</span>
                 </figcaption>
               </figure>
             </div>
           </div>
 
-          <div class="section-container">
+          <div class="section-container monty-screens-head reveal-stagger">
             <div class="section-item col-1">
               <h3 class="h3-large h3-step">Synthesise · Rooms sort into themes</h3>
               <p>
@@ -478,58 +444,50 @@
               </p>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container monty-card-rows reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--monty--final-screens--synthesize-1-rooms.webp" width="1176" height="760" alt="Rooms screen in the Mac app: a grid of 11 colour-coded room folders, such as Bugroom, Office Inspo, Office Posters and Office Decor, each with an item count, and an Add Room button" loading="lazy" decoding="async" />
+                <div class="monty-screen-frame">
+                  <img src="/assets/lake-cam--monty--final-screens--synthesize-1-rooms.webp" width="1176" height="760" alt="Rooms screen in the Mac app: a grid of 11 colour-coded room folders, such as Bugroom, Office Inspo, Office Posters and Office Decor, each with an item count, and an Add Room button" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Rooms
-                  </span>
-                  <span>
-                    All rooms at a glance
-                  </span>
+                  <span class="main-caption">Rooms</span>
+                  <span class="figure-card-text">All rooms at a glance</span>
                 </figcaption>
               </figure>
             </div>
             <div class="section-item col-2">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--monty--final-screens--synthesize-2-group.webp" width="1176" height="760" alt="Bugroom with captures auto-sorted into themed clusters, Office Posters, Office Inspo and Office Decor, beside a chat where Monty explains the grouping" loading="lazy" decoding="async" />
+                <div class="monty-screen-frame">
+                  <img src="/assets/lake-cam--monty--final-screens--synthesize-2-group.webp" width="1176" height="760" alt="Bugroom with captures auto-sorted into themed clusters, Office Posters, Office Inspo and Office Decor, beside a chat where Monty explains the grouping" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Group
-                  </span>
-                  <span>
-                    Sorted into themes on the Mac
-                  </span>
+                  <span class="main-caption">Group</span>
+                  <span class="figure-card-text">Sorted into themes on the Mac</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container monty-card-rows reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--monty--final-screens--synthesize-2-canvas.webp" width="1176" height="760" alt="Bugroom in Canvas view: photos, folders and notes such as Lighting plan, Poster wall and Colour palette placed freely, with a handwritten new connections note and arrows linking two captures" loading="lazy" decoding="async" />
+                <div class="monty-screen-frame">
+                  <img src="/assets/lake-cam--monty--final-screens--synthesize-2-canvas.webp" width="1176" height="760" alt="Bugroom in Canvas view: photos, folders and notes such as Lighting plan, Poster wall and Colour palette placed freely, with a handwritten new connections note and arrows linking two captures" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Canvas
-                  </span>
-                  <span>
-                    Fully customizable free-form arrangement
-                  </span>
+                  <span class="main-caption">Canvas</span>
+                  <span class="figure-card-text">Fully customizable freeform&nbsp;arrangement</span>
                 </figcaption>
               </figure>
             </div>
             <div class="section-item col-2">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--monty--final-screens--synthesize-3-feed.webp" width="1176" height="760" alt="Bugroom in Feed view: a room description box above a timeline of captures, newest first, with Desk setups and Office Posters under an Office Decor theme" loading="lazy" decoding="async" />
+                <div class="monty-screen-frame">
+                  <img src="/assets/lake-cam--monty--final-screens--synthesize-3-feed.webp" width="1176" height="760" alt="Bugroom in Feed view: a room description box above a timeline of captures, newest first, with Desk setups and Office Posters under an Office Decor theme" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Feed
-                  </span>
-                  <span>
-                    The room as a timeline
-                  </span>
+                  <span class="main-caption">Feed</span>
+                  <span class="figure-card-text">The room as a timeline</span>
                 </figcaption>
               </figure>
             </div>
@@ -537,17 +495,14 @@
         </section>
 
         <section class="full-width-section no-background">
-          <div class="section-container">
+          <div class="section-container monty-section-head reveal-stagger">
             <div class="section-item col-1">
-              <p class="eyebrow">Looking back</p>
-              <h2>
-                Upkeep cost more
-                <br>
-                <span class="text-highlight-amber">than capture</span>
-              </h2>
+              <p class="eyebrow monty-eyebrow-large">Looking back</p>
+              <h2 class="h2-sans h2-sans-tight">Upkeep cost more<br>
+<span class="text-highlight">than capture</span></h2>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container monty-icon-cards reveal-stagger">
             <div class="section-item col-2">
               <div class="icon-card icon-card-bg-dark">
                 <img class="icon-card-icon inverted" src="/assets/icon-lightbulb.svg" alt="" loading="lazy" decoding="async" />
@@ -570,7 +525,7 @@
         </section>
 
         <section class="full-width-section">
-          <div class="section-container justify-start">
+          <div class="section-container justify-start reveal-stagger">
             <div class="section-item col-2">
               <p class="eyebrow">Next case study</p>
               <h2>
@@ -604,5 +559,7 @@
         });
     </script>
     <script defer src="/js/sticky-nav.js"></script>
+    <script defer src="/js/scroll-reveal.js"></script>
+    <script defer src="/js/user-cursor.js"></script>
   </body>
 </html>

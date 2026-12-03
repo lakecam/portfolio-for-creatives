@@ -1,0 +1,44 @@
+/* ------------------------------------------------------------------- */
+/* Displacement Background                                             */
+/* The hero's background breaks into cells that scatter from a fast    */
+/* mouse, with the device cut-out on top. The still hero image shows   */
+/* until both layers are ready, and stays for touch screens and        */
+/* reduced motion.                                                     */
+/* Needs displacement-background.js. Safely delete this file if unused.*/
+/* ------------------------------------------------------------------- */
+
+.displacement-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.displacement-background-source {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.displacement-background-output {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.displacement-background-device {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.is-displacement-ready > .project-hero-image {
+  visibility: hidden;
+}

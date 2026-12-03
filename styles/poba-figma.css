@@ -1,0 +1,285 @@
+/* ------------------------------------------------------------------- */
+/* Poba                                                                */
+/* Values taken from the Poba frame in the Figma file.                 */
+/* Only loaded on work/poba.html.                                      */
+/* ------------------------------------------------------------------- */
+
+/* Hero: title with the subtitle under it, description on the right */
+.project-poba aside .project-title h1 {
+  color: #171717;
+  font-size: 4.5rem;
+  line-height: 1.05;
+}
+.project-poba aside .project-title .project-subtitle {
+  margin-top: 2rem;
+  color: #52525c;
+}
+.project-poba aside .project-description.col-2 p {
+  color: #27272a;
+  line-height: 1.7;
+}
+.project-poba aside .project-description.col-5 p {
+  color: #18181b;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* Figure cards: soft lift, uppercase label, plain description */
+.project-poba main .figure-card:not(.figure-card-bare) {
+  border-radius: 20px;
+}
+.project-poba main .figure-card:not(.figure-card-dark):not(.figure-card-bare) {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.05),
+    inset 0 -2px 0 rgb(0 0 0 / 0.05),
+    inset 0 0 0 1px rgb(0 0 0 / 0.18);
+}
+.project-poba main .figure-card figcaption {
+  padding: 20px 16px 16px;
+}
+.project-poba main .figure-card-dark figcaption {
+  padding: 20px 12px 12px;
+}
+.project-poba main .figure-card .main-caption {
+  color: #3f3f47;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.project-poba main .figure-card .figure-card-text {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.project-poba main .figure-card-dark .main-caption {
+  color: #fff;
+}
+.project-poba main .figure-card-dark .figure-card-text {
+  color: #a3a3a3;
+}
+
+/* Pivot: Finding in Poba blue, Change in magenta, copy at the bottom */
+.project-poba main .icon-card-bg-poba,
+.project-poba main .icon-card-bg-black {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 281px;
+  padding: 2rem;
+  border: 5px solid #fff;
+  border-radius: 16px;
+}
+.project-poba main .icon-card-bg-poba {
+  background: #0a60b8;
+}
+.project-poba main .icon-card-bg-black {
+  background: #e12afb;
+}
+.project-poba main .icon-card-bg-poba h3,
+.project-poba main .icon-card-bg-black h3 {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.project-poba main .icon-card-bg-poba p {
+  color: #dbeafe;
+  line-height: 1.7;
+}
+.project-poba main .icon-card-bg-black p {
+  color: #fff;
+  line-height: 1.7;
+}
+
+/* Pivot cards: concept list under the title */
+.project-poba main .poba-concept-list {
+  margin-top: 0.25rem;
+  list-style: none;
+}
+.project-poba main .poba-concept-list li {
+  font-weight: 400;
+  line-height: 1.7;
+}
+.project-poba main .icon-card-bg-poba .poba-concept-list li {
+  color: #dbeafe;
+}
+.project-poba main .icon-card-bg-black .poba-concept-list li {
+  color: #fff;
+}
+
+/* Decision 01: dark section, the phone runs off the bottom edge, numbered markers beside it */
+.project-poba main .poba-decision-01 {
+  overflow: hidden;
+  padding-bottom: 0;
+  background: #18181b;
+}
+.project-poba main .poba-decision-01 .poba-split-row {
+  align-items: start;
+}
+.project-poba main .poba-decision-01-art {
+  position: relative;
+  width: calc(100% - 5rem);
+  max-width: 537px;
+  margin-inline: 2.5rem;
+}
+.project-poba main .poba-decision-01-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.project-poba main .poba-marker,
+.project-poba main .poba-annotations li::before {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f9df7b;
+  color: #18181b;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.project-poba main .poba-marker {
+  position: absolute;
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.9375rem;
+  transform: translate(-50%, -50%);
+}
+.project-poba main .poba-marker-1 { left: -4.47%; top: 50.99%; }
+.project-poba main .poba-marker-2 { left: -4.47%; top: 58.01%; }
+.project-poba main .poba-marker-3 { left: 104.47%; top: 58.01%; }
+.project-poba main .poba-marker-4 { left: -4.47%; top: 71.52%; }
+.project-poba main .poba-decision-01 .eyebrow,
+.project-poba main .poba-decision-01 p {
+  color: #e4e4e7;
+}
+.project-poba main .poba-decision-01 h2 {
+  color: #fff;
+}
+.project-poba main .poba-annotations-title,
+.project-poba main .poba-decision-01 p.poba-research-connection-label {
+  color: #8ec5ff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.project-poba main .poba-annotations-title {
+  margin-top: 1.5rem;
+}
+.project-poba main .poba-annotations {
+  display: grid;
+  gap: 0.875rem;
+  margin-top: 0.875rem;
+  list-style: none;
+  counter-reset: poba-annotation;
+}
+.project-poba main .poba-annotations li {
+  display: flex;
+  gap: 0.875rem;
+  align-items: flex-start;
+  color: #e4e4e7;
+  line-height: 1.6;
+  counter-increment: poba-annotation;
+}
+.project-poba main .poba-annotations li::before {
+  content: counter(poba-annotation);
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.875rem;
+}
+.project-poba main .poba-annotations b {
+  color: #fff;
+  font-weight: 600;
+}
+.project-poba main .poba-decision-01 .poba-host-note {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+}
+.project-poba main .poba-research-connection {
+  margin-top: 1.5rem;
+  padding: 0.875rem 1.125rem;
+  border-radius: 0.75rem;
+  background: #27272a;
+}
+.project-poba main .poba-decision-01 .poba-research-connection p:not(.poba-research-connection-label) {
+  margin-top: 0.25rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+}
+@media (min-width: 992px) {
+  .project-poba main .poba-decision-01 .poba-split-row > .section-item:last-child {
+    padding-top: 0;
+    padding-bottom: 4rem;
+  }
+}
+
+/* Decision 03: the smaller note under the body */
+.project-poba main .poba-small-note {
+  font-size: 0.9375rem;
+}
+
+/* Status: success metric in Poba blue, future considerations on white */
+.project-poba main .poba-status-card {
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: #fff;
+}
+.project-poba main .poba-status-card p {
+  line-height: 1.7;
+}
+.project-poba main .poba-status-card p.poba-status-card-label {
+  margin-bottom: 0.75rem;
+  color: #52525c;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.project-poba main .poba-status-card-metric {
+  background: #0a60b8;
+}
+.project-poba main .poba-status-card-metric p {
+  color: #dbeafe;
+}
+.project-poba main .poba-status-card-metric p.poba-status-card-label {
+  color: #dbeafe;
+}
+.project-poba main .poba-status-card-metric p.poba-status-card-lead {
+  margin-bottom: 0.75rem;
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+/* Decision 02: both sheets on one blue grid panel; stacked on phones */
+.project-poba main .poba-decision-02-art img,
+.project-poba main .poba-decision-02-art-second {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.project-poba main .poba-decision-02-art-second {
+  display: none;
+}
+@media (max-width: 767px) {
+  .project-poba main .poba-decision-02-art-second {
+    display: block;
+  }
+}
+.project-poba main .section-container:has(> .section-item > .poba-status-card) {
+  align-items: stretch;
+}
+.project-poba main .section-item:has(> .poba-status-card) {
+  display: flex;
+}
+.project-poba main .poba-status-card {
+  flex: 1;
+}

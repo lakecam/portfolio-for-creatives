@@ -1,0 +1,60 @@
+/* ------------------------------------------------------------------- */
+/* Scroll Reveal                                                       */
+/* Add the .reveal class to elements that should fade and slide up     */
+/* as they enter the viewport.                                         */
+/* Add .reveal-stagger to a row instead to bring its children in one   */
+/* after another, like cards being dealt.                              */
+/* Needs scroll-reveal.js — without it, nothing animates.              */
+/* Safely delete this file if you are not using this effect.           */
+/* ------------------------------------------------------------------- */
+
+:root {
+  /* A soft spring: overshoots a touch, then settles.
+     Made with Motion's spring easing generator (0.7s, bounce 0.2). */
+  --reveal-spring: linear(0, 0.0234, 0.0827, 0.1642, 0.2574, 0.3547, 0.4505, 0.541, 0.6239, 0.6979, 0.7624, 0.8175, 0.8637, 0.9016, 0.9322, 0.9564, 0.9751, 0.9891, 0.9992, 1.0063, 1.0109, 1.0136, 1.0149, 1.0151, 1.0146, 1.0136, 1.0123, 1.0109, 1.0094, 1.008, 1.0066, 1.0054, 1.0043, 1.0034, 1.0026, 1.0019, 1.0014, 1.0009, 1, 1);
+  --reveal-distance: 2rem;
+  --reveal-step: 90ms; /* Gap between each child in a .reveal-stagger row */
+}
+
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js .reveal,
+.js .reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition:
+    opacity 500ms ease-out,
+    transform 1200ms var(--reveal-spring);
+}
+
+.js .reveal.is-visible,
+.js .reveal-stagger.is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Deal the children in order */
+.js .reveal-stagger > :nth-child(2) {
+  transition-delay: calc(var(--reveal-step) * 1);
+}
+.js .reveal-stagger > :nth-child(3) {
+  transition-delay: calc(var(--reveal-step) * 2);
+}
+.js .reveal-stagger > :nth-child(4) {
+  transition-delay: calc(var(--reveal-step) * 3);
+}
+.js .reveal-stagger > :nth-child(n + 5) {
+  transition-delay: calc(var(--reveal-step) * 4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .js .reveal-stagger > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,203 @@
+/* ------------------------------------------------------------------- */
+/* Before and After                                                    */
+/* Two images stacked on top of each other with a handle to drag       */
+/* between them. The "before" image sits underneath, and the "after"   */
+/* image is uncovered to the right of the handle.                      */
+/* Both images must be the same size.                                  */
+/* Needs before-after.js. Without it, the handle stays in the middle.  */
+/* Safely delete this file if you are not using this effect.           */
+/* ------------------------------------------------------------------- */
+
+/* Registered so the handle position can be animated */
+@property --before-after-position {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+.before-after {
+  --before-after-position: 50%;
+  border-radius: 12px;
+  background: #f5f5f5; /* Matches the images' own background */
+}
+
+/* Holds the images at a phone-like size in the middle of the card */
+.before-after-stage {
+  position: relative;
+  max-width: 22rem;
+  margin: 0 auto;
+  overflow: hidden;
+  touch-action: pan-y; /* Keeps vertical scrolling working on phones */
+  user-select: none;
+}
+
+.before-after img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  pointer-events: none;
+}
+
+.before-after-top {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--before-after-position));
+}
+
+.before-after-label {
+  position: absolute;
+  top: 0.75rem;
+  padding: 0.25rem .5rem;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.75);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.before-after-label-before {
+  left: 0.75rem;
+}
+
+.before-after-label-after {
+  right: 0.75rem;
+}
+
+/* The real control: a range input stretched over the images */
+.before-after-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.before-after-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--before-after-position);
+  width: 4px;
+  translate: -50% 0;
+  background: #fff;
+  outline: 1px solid rgb(0 0 0 / 0.16);
+  pointer-events: none;
+}
+
+.before-after-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #fff;
+  color: #0a0a0a;
+  border: 1px solid rgb(0 0 0 / 0.16);
+  transition: scale 200ms ease;
+}
+
+/* Squish a little while held */
+.before-after-range:active ~ .before-after-handle .before-after-knob {
+  scale: 0.9;
+}
+
+/* Keyboard focus shows on the knob only */
+.before-after-range:focus-visible ~ .before-after-handle .before-after-knob {
+  outline: 4px solid #0a0a0a;
+  outline-offset: 4px;
+}
+
+/* Once it scrolls into view, the handle sweeps once to show it moves.
+   Stops as soon as someone drags it. */
+.js .is-visible .before-after:not(.is-touched) {
+  animation: before-after-hint 1800ms ease-in-out 900ms 1;
+}
+
+@keyframes before-after-hint {
+  0% {
+    --before-after-position: 50%;
+  }
+  35% {
+    --before-after-position: 28%;
+  }
+  70% {
+    --before-after-position: 66%;
+  }
+  100% {
+    --before-after-position: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .is-visible .before-after:not(.is-touched) {
+    animation: none;
+  }
+
+  .before-after-knob {
+    transition: none;
+  }
+}
+
+/* The slider spans the whole frame, so the handle runs edge to edge.
+   Each side is tinted: light purple behind Zari, light blue behind Poba.
+   The phone stays centred, with a 48px column free on each side for the
+   labels in the corners. */
+.project-page .before-after {
+  position: relative;
+  overflow: hidden;
+  background: #f1dcf9;
+}
+.project-page .before-after .before-after-stage {
+  max-width: none;
+}
+.project-page .before-after .before-after-top {
+  background: #d9e8f8;
+}
+.project-page .before-after img {
+  width: min(22rem, 100% - 6rem);
+  margin-inline: auto;
+}
+.project-page .before-after .before-after-label {
+  z-index: 2;
+}
+/* At the very ends the knob slides along the line so it stays in view */
+.project-page .before-after .before-after-knob {
+  translate: calc(-50% + var(--before-after-knob-shift, 0px)) -50%;
+}
+
+/* Labels: plain wordmark-style type turned on its side, no pill.
+   The bottom of each word faces the phone: before reads up from the top
+   left, after reads down from the bottom right. */
+.project-page .before-after .before-after-label {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: #18181b;
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  text-box: none;
+}
+.project-page .before-after .before-after-label-before {
+  top: 1rem;
+  left: 1rem;
+  rotate: 180deg;
+}
+.project-page .before-after .before-after-label-after {
+  top: auto;
+  right: 1rem;
+  bottom: 1rem;
+}

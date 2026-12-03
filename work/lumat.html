@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>Lumat — Designing a Mac App for Branded Charts | Lake Cam</title>
+    <title>Lumat: Designing a Mac App for Branded Charts | Lake Cam</title>
     <meta name="description" content="Lumat, a concept Mac app that checks a spreadsheet for errors and turns it into on-brand charts that update with the file. Research and design by Lake Cam." />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,7 +10,7 @@
     <link rel="canonical" href="https://lakecam.co/work/lumat" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Lake Cam" />
-    <meta property="og:title" content="Lumat — Designing a Mac App for Branded Charts | Lake Cam" />
+    <meta property="og:title" content="Lumat: Designing a Mac App for Branded Charts | Lake Cam" />
     <meta property="og:description" content="Lumat, a concept Mac app that checks a spreadsheet for errors and turns it into on-brand charts that update with the file. Research and design by Lake Cam." />
     <meta property="og:url" content="https://lakecam.co/work/lumat" />
     <meta property="og:image" content="https://lakecam.co/assets/lake-cam--lumat--social-preview.jpg" />
@@ -23,11 +23,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="/styles/primitive.css" />
     <link rel="stylesheet" href="/styles/button-045.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
     <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="stylesheet" href="/styles/scroll-reveal.css" />
     <link rel="stylesheet" href="/styles/tab-glow.css" />
+    <link rel="stylesheet" href="/styles/displacement-background.css" />
+    <link rel="stylesheet" href="/styles/user-cursor.css" />
   </head>
 
-  <body class="work-page project-page project-1">
+  <body class="work-page project-page project-1 project-lumat">
     <header class="hero-header">
       <ul class="nav-branding">
         <!-- Logo (standalone LI) -->
@@ -52,13 +58,22 @@
       </ul>
     </header>
 
-    <section class="hero hero-lumat">
+    <section
+      class="hero hero-lumat" data-user-cursor="You" data-user-cursor-color="#8b51f3" data-user-cursor-text-color="#ffffff"
+      data-displacement-background="/assets/lake-cam--lumat--hero--background.webp"
+      data-displacement-device="/assets/lake-cam--lumat--hero--device-2560.webp"
+      data-displacement-device-srcset="/assets/lake-cam--lumat--hero--device-1280.webp 1280w, /assets/lake-cam--lumat--hero--device-1920.webp 1920w, /assets/lake-cam--lumat--hero--device-2560.webp 2560w, /assets/lake-cam--lumat--hero--device-3456.webp 3456w, /assets/lake-cam--lumat--hero--device-4320.webp 4320w"
+    >
       <img
         class="project-hero-image"
         src="/assets/lake-cam--lumat--hero--spreadsheets-to-onbrand-charts-mac-app.webp"
+        srcset="/assets/lake-cam--lumat--hero--spreadsheets-to-onbrand-charts-mac-app-1280.webp 1280w, /assets/lake-cam--lumat--hero--spreadsheets-to-onbrand-charts-mac-app-1920.webp 1920w, /assets/lake-cam--lumat--hero--spreadsheets-to-onbrand-charts-mac-app.webp 2560w, /assets/lake-cam--lumat--hero--spreadsheets-to-onbrand-charts-mac-app-3456.webp 3456w, /assets/lake-cam--lumat--hero--spreadsheets-to-onbrand-charts-mac-app-4320.webp 4320w"
+        sizes="(min-aspect-ratio: 2/1) 100vw, (min-width: 992px) and (max-aspect-ratio: 3/2) 133vw, 199vh"
         alt="Lumat Mac editor with a grouped bar chart of meals served at 4 sites, January to June, beside chart thumbnails and autofilled data columns (sample data)"
-        width="2592"
-        height="939"
+        width="4320"
+        height="1565"
+        fetchpriority="high"
+        decoding="async"
       />
     </section>
 
@@ -67,7 +82,6 @@
         <div class="section-container">
           <div class="project-title col-2">
             <h1>Lumat</h1>
-            <h3>Turning spreadsheets into branded charts</h3>
           </div>
           <div class="project-description col-2">
             <p>
@@ -77,41 +91,38 @@
         </div>
         <div class="section-container">
           <div class="project-description col-5">
+            <span class="eyebrow">Designer</span>
+            <p>Lake Cam</p>
+          </div>
+          <div class="project-description col-5">
             <span class="eyebrow">Role</span>
             <p>Research &amp; Design</p>
           </div>
           <div class="project-description col-5">
-            <span class="eyebrow">Timeline</span>
-            <p>21 Sep → 5 Nov 2026</p>
+            <span class="eyebrow">Context</span>
+            <p>Revised Coursework Project</p>
           </div>
           <div class="project-description col-5">
-            <span class="eyebrow">Status</span>
-            <p>Design Conceptualization</p>
+            <span class="eyebrow">Timeline</span>
+            <p>September–November 2026</p>
           </div>
           <div class="project-description col-5">
             <span class="eyebrow">Platform</span>
             <p>Native Mac App</p>
-          </div>
-          <div class="project-description col-5">
-            <span class="eyebrow">Context</span>
-            <p>Revised Coursework Project</p>
           </div>
         </div>
       </aside>
       <main class="project-full-width">
 
         <section class="full-width-section">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <p class="eyebrow">Problem</p>
-              <h2>
-                Plots without proof or
-                <br>
-                <span class="text-highlight-amber">personality</span>
-              </h2>
+              <p class="eyebrow eyebrow-large">Problem</p>
+              <h2 class="max-w-750">Plots without proof or<br>
+<span class="text-highlight">personality</span></h2>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-2">
               <p>
                 Chart tools promise interactive, data-fed charts without the technical overhead, but often skip checking and struggle with messy spreadsheets, causing fundamental issues that taint the integrity of the data while presenting it as finalized. Business Intelligence platforms keep precision, but maintain a steep learning curve.
@@ -126,50 +137,45 @@
         </section>
 
         <section class="full-width-section background-lumat-texture-purple">
-          <div class="section-container">
-            <div class="width-two-thirds">
-              <div class="width-two-thirds">
-                <p class="eyebrow">Audience</p>
-                <h2 class="h2-sans max-w-650">
-                  Experts in their field,
-                  <br>
-                  <span class="text-highlight-lime">newer to data</span>
-                </h2>
-                <p class="body-copy max-w-756">
-                  Practitioners who need charts that look like their own organization’s, despite data visualization being outside their expertise. Product designers, entrepreneurs, researchers, nonprofit executives, and others who share metrics with stakeholders, yet have to resort to workarounds to complete their tasks correctly.
-                </p>
-              </div>
+          <div class="section-container column-gap-64 reveal-stagger">
+            <div class="section-item col-fill">
+              <p class="eyebrow eyebrow-large">Audience</p>
+              <h2>Experts in their craft,<br>
+<span class="text-highlight">not in&nbsp;data</span></h2>
+              <p class="body-copy">
+                Practitioners who need charts that look like their own organization’s, despite data visualization being outside their expertise. Product designers, entrepreneurs, researchers, nonprofit executives, and others who share metrics with stakeholders, yet have to resort to workarounds to complete their tasks correctly.
+              </p>
             </div>
-            <div class="width-third">
+            <div class="section-item col-480">
               <img src="/assets/lake-cam--lumat--audience--charts.webp" width="480" height="411" alt="Two Lumat chart designs of sample volunteer hours: a ring chart with one ring per region, and a daily tracker grid of coloured squares" loading="lazy" decoding="async" />
             </div>
           </div>
         </section>
 
         <section class="full-width-section">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <p class="eyebrow">Research</p>
-              <h2>Messy files created a <b class="bold">mirage that hid</b> all qualms</h2>
-              <p class="body-copy">Tests were conducted by uploading disorganized spreadsheets into 5 high-profile products that compete in similar problem spaces. While some created clean, albeit templated, visualizations, they all produced charts that looked right, yet showed wrong or nonsensical numbers.</p>
+              <p class="eyebrow eyebrow-large">Research</p>
+              <h2 class="h2-sans h2-sans-tight max-w-650">Messy files created a <span class="text-highlight">mirage that hid</span> all qualms</h2>
+              <p class="body-copy max-w-713">Tests were conducted by uploading disorganized spreadsheets into 5 high-profile products that compete in similar problem spaces. While some created clean, albeit templated, visualizations, they all produced charts that looked right, yet showed wrong or nonsensical numbers.</p>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <h3 class="h3-large h3-semibold">Test results</h3>
               <img src="/assets/lumat-research-test-results.svg" width="2680" height="1018" alt="Test results table for 7 steps in Graphy, Canva, Datawrapper, Piktochart and Flourish. Steps working: 4/6, 1/4, 2/6, 1/3 and 3/6. No tool could brand a chart without a trick or paid plan, and Flourish, the only one to try next month's file, could not do it" loading="lazy" decoding="async" />
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <h3>Additional Findings</h3>
-              <ul class="flex-row gap-medium">
+              <ul class="flex-row gap-small">
                 <li class="big-stat-card col-4">
-                  <p>Tools that explain the rationale behind a chart selection</p>
+                  <p>Tools that explain the rationale behind a chart&nbsp;selection</p>
                   <p class="big-stat">0<span class="big-stat-unit">%</span></p>
                 </li>
                 <li class="big-stat-card col-4">
-                  <p>Tools with pre-emptive warnings before finalizing a chart</p>
+                  <p>Tools with pre-emptive warnings before finalizing a&nbsp;chart</p>
                   <p class="big-stat">0<span class="big-stat-unit">%</span></p>
                 </li>
                 <li class="big-stat-card col-4">
@@ -177,7 +183,7 @@
                   <p class="big-stat">0<span class="big-stat-unit">%</span></p>
                 </li>
                 <li class="big-stat-card background-amber-200 col-4">
-                  <p>Tools that offered charts to data it <b class="bold">could not</b> support</p>
+                  <p>Tools that offered charts to data it <b class="bold">could not</b>&nbsp;support</p>
                   <p class="big-stat">100<span class="big-stat-unit">%</span></p>
                 </li>
               </ul>
@@ -186,13 +192,14 @@
         </section>
 
         <section class="full-width-section no-background">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <p class="eyebrow">Pivots</p>
-              <h2>What changed after research</h2>
+              <p class="eyebrow eyebrow-large">Pivot</p>
+              <h2 class="max-w-750">From determining data to<br>
+<span class="text-highlight">displaying&nbsp;data</span></h2>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container column-gap-80 reveal-stagger">
             <div class="section-item col-2">
               <p>
                 Initially scoped around helping nonprofits decide which impact metrics to track, the tool’s focus shifted after interviews with 4 program managers of varying experience, all describing impact data that had to be rebuilt for each funder instead of sent as one template, and Excel charts that could show the numbers, yet never in their organization’s own colours.
@@ -204,175 +211,128 @@
               </p>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <img src="/assets/lake-cam--lumat--pivots--default-chart-vs-branded-chart.webp" width="2600" height="1572" alt="Split comparison: a default grey bar chart of daily volunteer hours beside the Lumat editor showing a grouped bar chart in lime, sky blue, pink and amber" loading="lazy" decoding="async" />
             </div>
           </div>
         </section>
 
-        <section class="full-width-section">
-          <div class="section-container">
+        <section class="full-width-section background-black">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Ideation</p>
-              <h2>The gaps became core features</h2>
+              <h2>Each gap → <span class="text-highlight">a core feature</span></h2>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <img src="/assets/lake-cam--lumat--decisions--each-gap-to-a-core-feature.webp" width="2672" height="592" alt="Three gaps mapped to features: highlighted cells with zero explanation to error warnings before design; setup screens emulating form filling to going straight into the design editor; arbitrary chart suggestions with no rationale to chart recommendations with justification" loading="lazy" decoding="async" />
             </div>
           </div>
-          <div class="section-container">
-            <div class="section-item col-2">
-              <figure class="figure-card">
-                <img src="/assets/lake-cam--lumat--decisions--chosen-the-table.webp" width="1240" height="806" alt="Wireframe of a Check your columns table listing what the file says, what Lumat reads and a status for each column, with 4 flagged for fixes like Merge or Convert" loading="lazy" decoding="async" />
-                <figcaption>
-                  <span class="main-caption main-caption-small full-width">
-                    Chosen · the table
-                  </span>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="section-item col-2">
-              <figure class="figure-card">
-                <img src="/assets/lake-cam--lumat--decisions--set-aside-one-card-at-a-time.webp" width="1240" height="806" alt="Wireframe of check 2 of 4: Riverside's satisfaction is on a different scale, with before and after bar charts and a Convert to 91% button" loading="lazy" decoding="async" />
-                <figcaption>
-                  <span class="main-caption main-caption-small full-width">
-                    Set aside · one card at a time
-                  </span>
-                </figcaption>
-              </figure>
+          <div class="section-container reveal-stagger">
+            <div class="section-item col-1">
+              <div class="lumat-decision-sheet">
+                <div class="lumat-decision-sheet-text">
+                  <h3>01 · Check data before continuing</h3>
+                  <p>Cost: one more step before the first chart</p>
+                </div>
+                <picture class="lumat-decision-art">
+                  <source media="(max-width: 767px)" srcset="/assets/lake-cam--lumat--decision-sheet-1--one-card-at-a-time.webp" width="1276" height="1066" />
+                  <img src="/assets/lake-cam--lumat--decision-sheet-1--one-card-at-a-time-vs-the-table.webp" width="2600" height="1066" alt="Two wireframe sheets on purple graph paper. One card at a time, crossed out: check 2 of 4 says Riverside's satisfaction is on a different scale, with before and after bar charts and a Convert to 91% button. The table, ticked: Check your columns lists what the file says, what Lumat reads and a status for each column, with 4 flagged for fixes like Merge or Convert." loading="lazy" decoding="async" />
+                </picture>
+                <img class="lumat-decision-art-second" src="/assets/lake-cam--lumat--decision-sheet-1--the-table.webp" width="1276" height="1066" alt="" loading="lazy" decoding="async" />
+              </div>
             </div>
           </div>
-          <div class="section-container">
-            <div class="section-item col-1 caption-row">
-              <h3 class="caption-heading">01 · Check data before continuing</h3>
-              <p>Cost: one more step before the first chart</p>
+          <div class="section-container reveal-stagger">
+            <div class="section-item col-1">
+              <div class="lumat-decision-sheet">
+                <div class="lumat-decision-sheet-text">
+                  <h3>The editor opens first</h3>
+                  <p>Cost: a blank canvas can stall a&nbsp;first-timer</p>
+                </div>
+                <picture class="lumat-decision-art">
+                  <source media="(max-width: 767px)" srcset="/assets/lake-cam--lumat--decision-sheet-2--setup-steps.webp" width="1276" height="1066" />
+                  <img src="/assets/lake-cam--lumat--decision-sheet-2--setup-steps-vs-empty-editor.webp" width="2600" height="1066" alt="Two wireframe sheets on purple graph paper. Setup steps, crossed out: the Bring in your data step reads 36 rows and 10 columns and lists the title, total and blank rows it leaves out of the chart. Empty editor, ticked: the canvas reads Drop a spreadsheet anywhere here, with Choose file and Try a sample file buttons." loading="lazy" decoding="async" />
+                </picture>
+                <img class="lumat-decision-art-second" src="/assets/lake-cam--lumat--decision-sheet-2--empty-editor.webp" width="1276" height="1066" alt="" loading="lazy" decoding="async" />
+              </div>
             </div>
           </div>
-          <div class="section-container">
-            <div class="section-item col-2">
-              <figure class="figure-card">
-                <img src="/assets/lake-cam--lumat--decisions--set-aside-setup-steps.webp" width="1240" height="806" alt="Wireframe of the Bring in your data step: Lumat reads 36 rows and 10 columns and lists the title, total and blank rows it leaves out of the chart" loading="lazy" decoding="async" />
-                <figcaption>
-                  <span class="main-caption main-caption-small full-width">
-                    Set aside · setup steps, screen 1 of 4
-                  </span>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="section-item col-2">
-              <figure class="figure-card">
-                <img src="/assets/lake-cam--lumat--decisions--chosen-empty-editor.webp" width="1240" height="806" alt="Wireframe of an empty Lumat editor whose canvas reads Drop a spreadsheet anywhere here, with Choose file and Try a sample file buttons" loading="lazy" decoding="async" />
-                <figcaption>
-                  <span class="main-caption main-caption-small full-width">
-                    Chosen · straight into an empty editor
-                  </span>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="section-container">
-            <div class="section-item col-1 caption-row">
-              <h3 class="caption-heading">The editor opens first</h3>
-              <p>Cost: a blank canvas can stall a first-timer</p>
-            </div>
-          </div>
-          <div class="section-container">
-            <div class="section-item col-2">
-              <figure class="figure-card">
-                <img src="/assets/lake-cam--lumat--decisions--chosen-5-chart-types-with-reasons.webp" width="1240" height="806" alt="Wireframe of the editor listing Bar, Horizontal bar and Big number, with Line and Donut greyed out beside the reason each does not fit the data" loading="lazy" decoding="async" />
-                <figcaption>
-                  <span class="main-caption main-caption-small full-width">
-                    Chosen · 5 types, each with a reason
-                  </span>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="section-item col-2">
-              <figure class="figure-card">
-                <img src="/assets/lake-cam--lumat--decisions--set-aside-grid-of-18-chart-types.webp" width="1240" height="806" alt="Hand-drawn wireframe of a Choose a chart type grid of 18 options, from bar, line and pie to treemap, gauge and map, shown by name only" loading="lazy" decoding="async" />
-                <figcaption>
-                  <span class="main-caption main-caption-small full-width">
-                    Set aside · a grid of 18 types, redrawn
-                  </span>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="section-container">
-            <div class="section-item col-1 caption-row">
-              <h3 class="caption-heading">02 · 5 opinionated chart types, each with a use case</h3>
-              <p>Untested: greyed-out types may look paid-only</p>
+          <div class="section-container reveal-stagger">
+            <div class="section-item col-1">
+              <div class="lumat-decision-sheet">
+                <div class="lumat-decision-sheet-text">
+                  <h3>02 · 5 opinionated chart types, each with a use case</h3>
+                  <p>Untested: greyed-out types may look&nbsp;paid-only</p>
+                </div>
+                <picture class="lumat-decision-art">
+                  <source media="(max-width: 767px)" srcset="/assets/lake-cam--lumat--decision-sheet-3--grid-of-18-types.webp" width="1276" height="1066" />
+                  <img src="/assets/lake-cam--lumat--decision-sheet-3--grid-of-18-types-vs-5-types-with-reasons.webp" width="2600" height="1066" alt="Two wireframe sheets on purple graph paper. Grid of 18 types, crossed out: a Choose a chart type grid from bar, line and pie to treemap, gauge and map, shown by name only. 5 types, with reasons, ticked: the editor lists Bar, Horizontal bar and Big number, with Line and Donut greyed out beside the reason each does not fit the data." loading="lazy" decoding="async" />
+                </picture>
+                <img class="lumat-decision-art-second" src="/assets/lake-cam--lumat--decision-sheet-3--5-types-with-reasons.webp" width="1276" height="1066" alt="" loading="lazy" decoding="async" />
+              </div>
             </div>
           </div>
         </section>
 
         <section class="full-width-section background-black">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Final screens</p>
-              <h2>The screens answer the gaps from testing</h2>
+              <h2>Each screen solves <span class="text-highlight">one gap</span> from the test</h2>
               <p>The screens below answer the numbered gaps. “Next month’s update” hasn’t been designed yet, since only one tool reached that task in testing, and it failed.</p>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--lumat--final-screens--1-data-check-before-every-chart.webp" width="2480" height="1604" alt="Lumat on the Data tab: a sample table of regions, months, hours, meals and targets with 4 messy cells outlined for review (96 hrs, 03/02/2026, n/a and 0.88), and autofilled column labels in the side panel" loading="lazy" decoding="async" />
+                <div class="lumat-screen-frame">
+                  <img src="/assets/lake-cam--lumat--final-screens--1-data-check-before-every-chart.webp" width="2480" height="1604" alt="Lumat on the Data tab: a sample table of regions, months, hours, meals and targets with 4 messy cells outlined for review (96 hrs, 03/02/2026, n/a and 0.88), and autofilled column labels in the side panel" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    01 · A data check before every chart
-                  </span>
-                  <p>
-                    Problem cells are highlighted in the table for manual correction, and each column is labelled automatically before any chart is made
-                  </p>
+                  <span class="main-caption">01 · A data check before every chart</span>
+                  <span class="figure-card-text">Problem cells are highlighted in the table for manual correction, and each column is labelled automatically before any chart is made</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--lumat--final-screens--2-swap-the-chart-type-keep-the-data.webp" width="2480" height="1603" alt="Lumat on the Design tab: a sample volunteer hours bar chart by region, January to June, with canvas, header, label and legend settings and 3 chart pages in the sidebar" loading="lazy" decoding="async" />
+                <div class="lumat-screen-frame">
+                  <img src="/assets/lake-cam--lumat--final-screens--2-swap-the-chart-type-keep-the-data.webp" width="2480" height="1603" alt="Lumat on the Design tab: a sample volunteer hours bar chart by region, January to June, with canvas, header, label and legend settings and 3 chart pages in the sidebar" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    02 · One page per chart, styled in one panel
-                  </span>
-                  <p>
-                    Bar, ring and dot-grid charts each sit on their own page, and the Design panel sets the canvas, header, labels and legend
-                  </p>
+                  <span class="main-caption">02 · One page per chart, styled in one panel</span>
+                  <span class="figure-card-text">Bar, ring and dot-grid charts each sit on their own page, and the Design panel sets the canvas, header, labels and legend</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--lumat--final-screens--3-brand-kits-apply-in-1-click.webp" width="2480" height="1603" alt="Lumat Brand kit panel with a logo, 4 colour roles with their hex values and 3 type weights, applied to sample meals served bar charts for January to March, a volunteer hours bar chart by region and a sample Sankara wordmark on pink and lime" loading="lazy" decoding="async" />
+                <div class="lumat-screen-frame">
+                  <img src="/assets/lake-cam--lumat--final-screens--3-brand-kits-apply-in-1-click.webp" width="2480" height="1603" alt="Lumat Brand kit panel with a logo, 4 colour roles with their hex values and 3 type weights, applied to sample meals served bar charts for January to March, a volunteer hours bar chart by region and a sample Sankara wordmark on pink and lime" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    03 · Brand kits apply in 1 click
-                  </span>
-                  <p>
-                    Logo and colours are transferable to every chart; bar lengths remain accurate
-                  </p>
+                  <span class="main-caption">03 · Brand kits apply in 1 click</span>
+                  <span class="figure-card-text">Logo and colours are transferable to every chart; bar lengths remain accurate</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--lumat--final-screens--4-next-months-file-coming-soon.webp" width="2480" height="1604" alt="Coming Soon on a soft pink and lime gradient" loading="lazy" decoding="async" />
+                <div class="lumat-screen-frame">
+                  <img src="/assets/lake-cam--lumat--final-screens--4-next-months-file-coming-soon.webp" width="2480" height="1604" alt="Coming Soon on a soft pink and lime gradient" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Next · Next month’s file
-                  </span>
-                  <p>
-                    Not designed yet. When new numbers arrive, the chart will show what changed before updating
-                  </p>
+                  <span class="main-caption">Next · Next month’s file</span>
+                  <span class="figure-card-text">Not designed yet. When new numbers arrive, the chart will show what changed before updating</span>
                 </figcaption>
               </figure>
             </div>
@@ -380,33 +340,29 @@
         </section>
 
         <section class="full-width-section">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Design system</p>
-              <h2>Change the brand once, every chart follows</h2>
+              <h2>Change the brand once, <span class="text-highlight">every chart follows</span></h2>
               <p>Colours are named by role, such as text, warning or brand, so updating the brand kit in a central place applies automatically across all buttons, labels and charts.</p>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <figure class="figure-card">
                 <img src="/assets/lumat-design-system-colours.svg" width="1324" height="444" alt="Colour ramps from 50 to 950 for primary (lime), zinc, sky, pink, amber, violet and teal" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Colour
-                  </span>
+                  <span class="main-caption">Colour</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card">
                 <img src="/assets/lumat-design-system-type.svg" width="640" height="440" alt="Type scale setting Make information visible in 10 styles, from text-3xl bold down to text-xs medium, plus uppercase label sm and label xs" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Type
-                  </span>
+                  <span class="main-caption">Type</span>
                 </figcaption>
               </figure>
             </div>
@@ -414,9 +370,7 @@
               <figure class="figure-card">
                 <img src="/assets/lumat-design-system-spacing.svg" width="640" height="440" alt="Spacing scale in 10 steps from 1 (4) to 16 (64), and radius scale from xs, nearly square, to full, a circle" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Spacing, radius
-                  </span>
+                  <span class="main-caption">Spacing, radius</span>
                 </figcaption>
               </figure>
             </div>
@@ -424,24 +378,24 @@
         </section>
 
         <section class="full-width-section no-background">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <p class="eyebrow">Looking back</p>
-              <h2>Bad charts start with bad data</h2>
+              <p class="eyebrow eyebrow-large">Looking back</p>
+              <h2><span class="text-highlight">Proof</span> over&nbsp;presentation</h2>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-2">
-              <div class="icon-card">
+              <div class="icon-card icon-card-stacked">
                 <img class="icon-card-icon" src="/assets/icon-lightbulb.svg" alt="" loading="lazy" decoding="async" />
                 <div>
-                  <h3 class="h3-large">What's known</h3>
+                  <h3 class="h3-large">What’s known</h3>
                   <p>Across 11 runs by one tester, none of the 4 tools checked gave a warning and none of the 5 explained its chart choice. Only the earlier Brite research involved real people.</p>
                 </div>
               </div>
             </div>
             <div class="section-item col-2">
-              <div class="icon-card">
+              <div class="icon-card icon-card-stacked">
                 <img class="icon-card-icon" src="/assets/icon-lightbulb.svg" alt="" loading="lazy" decoding="async" />
                 <div>
                   <h3 class="h3-large">Still assumed</h3>
@@ -450,9 +404,9 @@
               </div>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-2">
-              <div class="icon-card">
+              <div class="icon-card icon-card-stacked">
                 <img class="icon-card-icon" src="/assets/icon-arrow-right.svg" alt="" loading="lazy" decoding="async" />
                 <div>
                   <h3 class="h3-large">Test plan</h3>
@@ -461,7 +415,7 @@
               </div>
             </div>
             <div class="section-item col-2">
-              <div class="icon-card">
+              <div class="icon-card icon-card-stacked">
                 <img class="icon-card-icon" src="/assets/icon-lightbulb.svg" alt="" loading="lazy" decoding="async" />
                 <div>
                   <h3 class="h3-large">Reflection</h3>
@@ -473,7 +427,7 @@
         </section>
 
         <section class="full-width-section no-background">
-          <div class="section-container justify-start">
+          <div class="section-container justify-start reveal-stagger">
             <div class="section-item col-2">
               <p class="eyebrow">Next case study</p>
               <h2>
@@ -507,5 +461,8 @@
         });
     </script>
     <script defer src="/js/sticky-nav.js"></script>
+    <script defer src="/js/scroll-reveal.js"></script>
+    <script defer src="/js/displacement-background.js"></script>
+    <script defer src="/js/user-cursor.js"></script>
   </body>
 </html>
