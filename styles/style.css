@@ -3918,7 +3918,6 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page .credit-name,
 .project-page main li > div.bold,
 .project-page .breadcrumb-number,
-.project-page aside .project-description.col-5 p,
 .project-page .comparison-table tbody th,
 .project-page .figure-card-note .figure-card-text > b.bold,
 .project-page .top-border-block p > b:only-child {
@@ -4849,10 +4848,17 @@ That’s a wrap, class! 🧑‍🎓✨
   color: #fff;
 }
 
-/* Intro details: the labels (Role, Context...) step back in the lighter
-   neutral, so the values read first */
+/* Intro details, as the Figma meta cards: a heavy label in the light
+   neutral over a regular value */
 .project-page aside .project-description.col-5 .eyebrow {
-  color: var(--neutral-500);
+  color: var(--neutral-400);
+  font-weight: 800;
+}
+.project-page aside .project-description.col-5 p {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--neutral-950);
 }
 
 /* Laptop mockups: on taller desktop windows the hero gets shorter instead of

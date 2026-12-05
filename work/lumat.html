@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="/styles/tab-glow.css" />
     <link rel="stylesheet" href="/styles/displacement-background.css" />
     <link rel="stylesheet" href="/styles/user-cursor.css" />
+    <link rel="stylesheet" href="/styles/project-switcher.css" />
   </head>
 
   <body class="work-page project-page project-1 project-lumat">
@@ -441,6 +442,33 @@
       </main>
     </div>
 
+    <!-- Project switcher -->
+    <div class="project-switcher-blur" aria-hidden="true">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+    <nav class="project-switcher" aria-label="Case studies">
+      <div class="project-switcher-card" aria-hidden="true">
+        <div class="project-switcher-picture">
+          <img data-preview="prev" src="/assets/lake-cam--spriig--hero-orange.webp" alt="" loading="lazy" decoding="async" />
+          <img data-preview="next" src="/assets/lake-cam--monty--hero-screen-product-design-mac-app.webp" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="project-switcher-text">
+          <p data-preview="prev"><span class="project-switcher-card-name">Spriig</span><span class="project-switcher-card-kind">Web and 3D design</span></p>
+          <p data-preview="next"><span class="project-switcher-card-name">Monty</span><span class="project-switcher-card-kind">Mac app</span></p>
+        </div>
+      </div>
+      <div class="project-switcher-bar">
+        <a class="project-switcher-arrow" data-preview="prev" href="/work/spriig" aria-label="Previous case study: Spriig">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14.25 8H2M8.25 1.75 2 8l6.25 6.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+        <p class="project-switcher-name">Lumat</p>
+        <a class="project-switcher-arrow" data-preview="next" href="/work/monty" aria-label="Next case study: Monty">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.75 8H14M7.75 1.75 14 8l-6.25 6.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+        <span class="project-switcher-progress" aria-hidden="true"><i class="is-current"></i><i></i><i></i><i></i></span>
+      </div>
+    </nav>
+
     <!-- Shared footer -->
     <div id="footer-placeholder"></div>
 
@@ -465,5 +493,6 @@
     <script defer src="/js/scroll-reveal.js"></script>
     <script defer src="/js/displacement-background.js"></script>
     <script defer src="/js/user-cursor.js"></script>
+    <script defer src="/js/project-switcher.js"></script>
   </body>
 </html>
