@@ -864,17 +864,35 @@ a.nav-link-primary:hover {
 /* Once the page scrolls, the logo and tabs sit on one dark glass bar, so they
    stay readable over the light sections. js/sticky-nav.js adds .is-scrolled */
 .work-page .nav-branding {
+  position: relative;
+  isolation: isolate;
   border-radius: var(--nav-font);
-  transition: background-color 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .work-page .hero-header.is-scrolled .nav-branding {
   /* The padding is offset by the margin, so nothing moves when the bar appears */
   margin: calc(var(--nav-pad) * -1) calc(var(--nav-pad) * -1) calc(var(--nav-pad) * -1) calc(var(--nav-height) * -0.3);
   padding: var(--nav-pad) var(--nav-pad) var(--nav-pad) calc(var(--nav-height) * 0.3);
+}
+
+/* The glass sits on a layer behind the bar, so the Work menu inside it
+   can blur the page too (a blur on the bar itself would stop that) */
+.work-page .nav-branding::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
   background-color: rgb(9 9 11 / 0.42);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+
+.work-page .hero-header.is-scrolled .nav-branding::before {
+  opacity: 1;
 }
 
 .work-page .hero-header.is-scrolled .nav-branding-group {
