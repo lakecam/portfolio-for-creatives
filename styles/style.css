@@ -837,53 +837,16 @@ a.nav-link-primary:hover {
   outline-offset: 4px;
 }
 
-/* Logo bounce: a jelly hop on hover, and a squish that keeps hopping while the
-   logo is held down. The squish uses "scale" so it can spring back on release. */
+/* The elastic pulse on the logo lives in js/logo-pulse.js. These stop a long
+   press from selecting or dragging the logo, or opening a preview on iPhones */
 .work-page .nav-branding-logo a {
-  -webkit-touch-callout: none; /* Stops the long-press preview on iPhones */
+  -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
 }
 
 .work-page .nav-branding-logo img {
   -webkit-user-drag: none;
-  transform-origin: 50% 100%; /* Squashes against the "floor" */
-  transition: scale 600ms cubic-bezier(0.34, 2.4, 0.64, 1);
-}
-
-@media (hover: hover) {
-  .work-page .nav-branding-logo a:hover img {
-    animation: logo-boing 800ms ease-out;
-  }
-}
-
-.work-page .nav-branding-logo a:active img {
-  scale: 1.1 0.82;
-  transition-duration: 150ms;
-  animation: logo-hold-bounce 560ms ease-in-out 300ms infinite;
-}
-
-@keyframes logo-boing {
-  0%, 100% { transform: translateY(0) scale(1); }
-  16% { transform: translateY(0) scale(1.14, 0.84); }
-  36% { transform: translateY(-24%) scale(0.92, 1.12); }
-  54% { transform: translateY(0) scale(1.09, 0.9); }
-  70% { transform: translateY(-9%) scale(0.97, 1.04); }
-  85% { transform: translateY(0) scale(1.03, 0.97); }
-}
-
-@keyframes logo-hold-bounce {
-  0%, 100% { transform: translateY(0) scale(1); }
-  40% { transform: translateY(-22%) scale(0.92, 1.12); }
-  75% { transform: translateY(0) scale(1.08, 0.9); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .work-page .nav-branding-logo a img {
-    animation: none;
-    transition: none;
-    scale: none;
-  }
 }
 
 .work-page .nav-branding-item {
