@@ -6,7 +6,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Paths start with / so this page still works at any missing address -->
-    <link rel="icon" type="image/svg+xml" href="/assets/branding-images/favicon.svg" />
     <link rel="icon" type="image/png" href="/assets/branding-images/favicon.png" />
     <meta property="og:image" content="https://lakecam.co/screenshot.jpg" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css" />
@@ -14,6 +13,7 @@
     <link rel="stylesheet" href="/styles/primitive.css" />
     <link rel="stylesheet" href="/styles/button-045.css" />
     <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="stylesheet" href="/styles/work-menu.css" />
     <link rel="stylesheet" href="/styles/falling-letters.css" />
   </head>
 
@@ -23,8 +23,8 @@
       <ul class="nav-branding">
         <!-- Logo (standalone LI) -->
         <li class="nav-branding-logo">
-          <a href="/">
-            <img src="/assets/branding-images/lake.svg" alt="Lake Cam" />
+          <a data-elastic-pulse-btn="" href="/">
+            <img data-elastic-pulse-target="" src="/assets/branding-images/lake.svg" alt="Lake Cam" />
           </a>
         </li>
         <li class="nav-branding-item">
@@ -32,8 +32,41 @@
             <li class="nav-branding-item">
               <a href="/" class="nav-link-primary">Home</a>
             </li>
-            <li class="nav-branding-item">
+            <li class="nav-branding-item work-menu-item">
               <a href="/#work" class="nav-link-primary">Work</a>
+              <!-- Projects under Work, see js/work-menu.js -->
+              <div class="work-menu">
+                <ul class="work-menu-list" aria-label="Projects">
+                  <li>
+                    <a href="/work/lumat" class="work-menu-link">
+                      <img class="work-menu-picture" src="/assets/lake-cam--lumat--menu-thumb.webp" alt="" />
+                      <span>Lumat</span>
+                      <span class="work-menu-kind">Mac app</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/work/monty" class="work-menu-link">
+                      <img class="work-menu-picture" src="/assets/lake-cam--monty--menu-thumb.webp" alt="" />
+                      <span>Monty</span>
+                      <span class="work-menu-kind">Mac app</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/work/poba" class="work-menu-link">
+                      <img class="work-menu-picture" src="/assets/lake-cam--poba--menu-thumb.webp" alt="" />
+                      <span>Poba</span>
+                      <span class="work-menu-kind">iOS app</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/work/spriig" class="work-menu-link">
+                      <img class="work-menu-picture" src="/assets/lake-cam--spriig--menu-thumb.webp" alt="" />
+                      <span>Spriig</span>
+                      <span class="work-menu-kind">Web and 3D</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </li>
             <li class="nav-branding-item">
               <a href="/about" class="nav-link-primary">About</a>
@@ -58,5 +91,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script defer src="/js/button-045.js"></script>
     <script defer src="/js/sticky-nav.js"></script>
+    <script defer src="/js/work-menu.js"></script>
+    <script defer src="/js/logo-pulse.js"></script>
   </body>
 </html>

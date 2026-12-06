@@ -1,0 +1,26 @@
+/* ------------------------------------------------------------------- */
+/* Glass Cursor                                                        */
+/* A blob of glass follows the mouse over a cover image and bends the  */
+/* picture beneath it. The canvas sits right on top of the image and   */
+/* only shows while the effect is running, so the plain image is what  */
+/* loads, prints and shows on touch screens.                           */
+/* Needs glass-cursor.js. Safely delete this file if unused.           */
+/* ------------------------------------------------------------------- */
+
+[data-glass-cursor] {
+  position: relative;
+}
+
+.glass-cursor-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-glass-active .glass-cursor-canvas {
+  opacity: 1;
+}

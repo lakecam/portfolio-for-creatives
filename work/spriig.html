@@ -1,16 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>Spriig — Web &amp; 3D Design for Recycled Playgrounds | Lake Cam</title>
+    <title>Spriig: Web &amp; 3D Design for Recycled Playgrounds | Lake Cam</title>
     <meta name="description" content="Website and 3D design by Lake Cam for Spriig, a fictional social enterprise building play structures from recycled chopsticks. Brand by Kayla Do." />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/assets/branding-images/favicon.svg" />
     <link rel="icon" type="image/png" href="/assets/branding-images/favicon.png" />
     <link rel="canonical" href="https://lakecam.co/work/spriig" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Lake Cam" />
-    <meta property="og:title" content="Spriig — Web &amp; 3D Design for Recycled Playgrounds | Lake Cam" />
+    <meta property="og:title" content="Spriig: Web &amp; 3D Design for Recycled Playgrounds | Lake Cam" />
     <meta property="og:description" content="Website and 3D design by Lake Cam for Spriig, a fictional social enterprise building play structures from recycled chopsticks. Brand by Kayla Do." />
     <meta property="og:url" content="https://lakecam.co/work/spriig" />
     <meta property="og:image" content="https://lakecam.co/assets/lake-cam--spriig--social-preview.jpg" />
@@ -23,17 +22,25 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="/styles/primitive.css" />
     <link rel="stylesheet" href="/styles/button-045.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
     <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="stylesheet" href="/styles/work-menu.css" />
+    <link rel="stylesheet" href="/styles/scroll-reveal.css" />
     <link rel="stylesheet" href="/styles/tab-glow.css" />
+    <link rel="stylesheet" href="/styles/user-cursor.css" />
+    <link rel="stylesheet" href="/styles/project-switcher.css" />
+    <link rel="stylesheet" href="/styles/cloth-background.css" />
   </head>
 
-  <body class="work-page project-page project-1">
+  <body class="work-page project-page project-1 project-spriig">
     <header class="hero-header">
       <ul class="nav-branding">
         <!-- Logo (standalone LI) -->
         <li class="nav-branding-logo">
-          <a href="/">
-            <img src="/assets/branding-images/lake-dark.svg" alt="Lake Cam home" />
+          <a data-elastic-pulse-btn="" href="/">
+            <img data-elastic-pulse-target="" src="/assets/branding-images/lake-dark.svg" alt="Lake Cam home" />
           </a>
         </li>
         <li class="nav-branding-item">
@@ -41,8 +48,41 @@
             <li class="nav-branding-item">
               <a href="/" class="nav-link-primary">Home</a>
             </li>
-            <li class="nav-branding-item">
+            <li class="nav-branding-item work-menu-item">
               <a href="/#work" class="nav-link-primary tab-glow" aria-current="page">Work</a>
+              <!-- Projects under Work, see js/work-menu.js -->
+              <div class="work-menu">
+                <ul class="work-menu-list" aria-label="Projects">
+                  <li>
+                    <a href="/work/lumat" class="work-menu-link">
+                      <img class="work-menu-picture" src="/assets/lake-cam--lumat--menu-thumb.webp" alt="" />
+                      <span>Lumat</span>
+                      <span class="work-menu-kind">Mac app</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/work/monty" class="work-menu-link">
+                      <img class="work-menu-picture" src="/assets/lake-cam--monty--menu-thumb.webp" alt="" />
+                      <span>Monty</span>
+                      <span class="work-menu-kind">Mac app</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/work/poba" class="work-menu-link">
+                      <img class="work-menu-picture" src="/assets/lake-cam--poba--menu-thumb.webp" alt="" />
+                      <span>Poba</span>
+                      <span class="work-menu-kind">iOS app</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/work/spriig" class="work-menu-link" aria-current="page">
+                      <img class="work-menu-picture" src="/assets/lake-cam--spriig--menu-thumb.webp" alt="" />
+                      <span>Spriig</span>
+                      <span class="work-menu-kind">Web and 3D</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </li>
             <li class="nav-branding-item">
               <a href="/about" class="nav-link-primary">About</a>
@@ -52,13 +92,23 @@
       </ul>
     </header>
 
-    <section class="hero">
+    <section
+      class="hero" data-user-cursor="You" data-user-cursor-color="#00528f" data-user-cursor-text-color="#ffffff"
+      data-cloth-background="/assets/lake-cam--spriig--hero--background.webp"
+      data-cloth-device="/assets/lake-cam--spriig--hero--device-2560.webp"
+      data-cloth-device-srcset="/assets/lake-cam--spriig--hero--device-1280.webp 1280w, /assets/lake-cam--spriig--hero--device-1920.webp 1920w, /assets/lake-cam--spriig--hero--device-2560.webp 2560w, /assets/lake-cam--spriig--hero--device-3456.webp 3456w, /assets/lake-cam--spriig--hero--device-4320.webp 4320w"
+      data-cloth-backing="#fe9a00"
+    >
       <img
         class="project-hero-image"
         src="/assets/lake-cam--spriig--hero--website-ufo.webp"
+        srcset="/assets/lake-cam--spriig--hero--website-ufo-1280.webp 1280w, /assets/lake-cam--spriig--hero--website-ufo-1920.webp 1920w, /assets/lake-cam--spriig--hero--website-ufo.webp 2560w, /assets/lake-cam--spriig--hero--website-ufo-3456.webp 3456w, /assets/lake-cam--spriig--hero--website-ufo-4320.webp 4320w"
+        sizes="(min-aspect-ratio: 2/1) 100vw, (min-width: 992px) and (max-aspect-ratio: 3/2) 133vw, 199vh"
         alt="Spriig website in a browser on an orange dotted background, open on the Someplace in Space project and its wooden UFO playground render"
-        width="3456"
-        height="1252"
+        width="4320"
+        height="1565"
+        fetchpriority="high"
+        decoding="async"
       />
     </section>
 
@@ -67,18 +117,25 @@
         <div class="section-container">
           <div class="project-title col-2">
             <h1>Spriig</h1>
-            <h3>Turning used chopsticks into playgrounds</h3>
           </div>
           <div class="project-description col-2">
             <p>
-              Brand and web design for Spriig, a fictional social enterprise turning discarded chopsticks into custom play structures, covering the website and 3D models alongside Kayla Do’s brand work.
+              Web and 3D design for Spriig, a fictional social enterprise turning used chopsticks into custom play structures, alongside Kayla Do’s brand&nbsp;work.
             </p>
           </div>
         </div>
         <div class="section-container">
           <div class="project-description col-5">
+            <span class="eyebrow">Designer</span>
+            <p>Lake Cam &amp;
+              <a href="https://kaylado.online">
+                Kayla Do
+              </a>
+            </p>
+          </div>
+          <div class="project-description col-5">
             <span class="eyebrow">Role</span>
-            <p>Web &amp; 3D Design, with Kayla Do</p>
+            <p>Web &amp; 3D Design</p>
           </div>
           <div class="project-description col-5">
             <span class="eyebrow">Context</span>
@@ -86,11 +143,7 @@
           </div>
           <div class="project-description col-5">
             <span class="eyebrow">Timeline</span>
-            <p>Jan → Apr 2026</p>
-          </div>
-          <div class="project-description col-5">
-            <span class="eyebrow">Status</span>
-            <p>Design Concept</p>
+            <p>January–April 2026</p>
           </div>
           <div class="project-description col-5">
             <span class="eyebrow">Platform</span>
@@ -102,25 +155,22 @@
       <main class="project-full-width">
 
         <section class="full-width-section background-spriig-stone">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="width-two-thirds">
               <div class="width-two-thirds">
                 <p class="eyebrow">Problem</p>
-                <h2 class="h2-sans h2-sans-tight max-w-750">
-                  Recycled playgrounds still sell
-                  <br>
-                  <span class="bold">from a catalogue</span>
-                </h2>
+                <h2 class="h2-sans h2-sans-tight max-w-750">Recycled playgrounds still sell<br>
+<span class="text-highlight">from a catalogue</span></h2>
                 <p>Ready to scale beyond the Lower Mainland, Spriig faced competitors who sell recycled playgrounds from catalogues, with little education in their messaging, instead of structures tailored to each client.</p>
               </div>
             </div>
             <div class="width-third">
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-3 left-border-block">
               <div class="medium-stat">01</div>
-              <p>Competitors sell from templates</p>
+              <p>Competitors sell from&nbsp;templates</p>
             </div>
             <div class="section-item col-3 left-border-block">
               <div class="medium-stat">02</div>
@@ -134,30 +184,25 @@
         </section>
 
         <section class="full-width-section no-background">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Context</p>
-              <h2>
-                Boards commission it,
-                <br>
-                <span class="text-highlight-amber bold">children play on it</span>
-              </h2>
+              <h2>Boards commission it,<br>
+<span class="text-highlight">children play on it</span></h2>
             </div>
           </div>
-         <div class="section-container">
+         <div class="section-container reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card">
-                <img src="/assets/lake-cam--spriig--problem-play-structure.webp" width="954" height="900" alt="Lime-green render of a play structure: a long railed ramp climbs to two curved, stacked decks around a column under a leaf-shaped canopy" loading="lazy" decoding="async" />
+                <img class="figure-image-contain" src="/assets/lake-cam--spriig--problem-play-structure.webp" width="614" height="720" alt="Lime-green render of a play structure: a long railed ramp climbs to two curved, stacked decks around a column under a leaf-shaped canopy" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Lime play structure
-                  </span>
-                  Home page hero, rendered by Kayla Do
+                  <span class="main-caption">Lime play structure</span>
+                  <span class="figure-card-text">Home page hero, rendered by Kayla Do</span>
                 </figcaption>
               </figure>
             </div>
             <div class="section-item col-2">
-              <ul>
+              <ul class="step-list step-list-spaced">
                 <li class="problem-coloured-step-orange">
                   <div class="bold">
                     The client
@@ -171,7 +216,7 @@
                     Who commissions it
                   </div>
                   <p>
-                    Municipal governments, park boards, and education boards wanting eco-friendly structures that are high quality and long-lasting.
+                    Municipal governments, park boards, and education boards wanting eco-friendly structures that are high quality and&nbsp;long-lasting.
                   </p>
                 </li>
                 <li class="problem-coloured-step-fuchsia">
@@ -188,19 +233,19 @@
         </section>
 
         <section class="full-width-section background-spriig-stone">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Research</p>
-              <h2>Planners pick the vendor they can defend</h2>
+              <h2>Planners pick the vendor <span class="text-highlight">they can defend</span></h2>
               <p>Desk research on Kompan, Vinciplay, and Playmakers, and a discovery interview with a public-sector urban planner.</p>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <h3 class="caption-heading">Desk research</h3>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-2">
               <div class="project-page-problem-tile problem-tile-white">
                 <p class="eyebrow">Opportunity</p>
@@ -216,7 +261,7 @@
               </div>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-2">
               <div class="project-page-problem-tile problem-tile-white">
                 <p class="eyebrow">Competitors</p>
@@ -232,12 +277,12 @@
               </div>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <h3 class="caption-heading">Discovery interview · public-sector urban planner</h3>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container cards-equal-height reveal-stagger">
             <div class="section-item col-3">
               <div class="project-page-problem-tile problem-tile-white">
                 <p class="eyebrow">Approval</p>
@@ -263,16 +308,16 @@
         </section>
 
         <section class="full-width-section no-background">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Draft personas</p>
-              <h2>One persona picks, one plays</h2>
+              <h2>One persona picks, <span class="text-highlight">one plays</span></h2>
               <p>
                 The proto-personas cover both the junior planner vetting vendors and the parent the playground is for, drafted from research but untested.
               </p>
             </div>
           </div>
-         <div class="section-container">
+         <div class="section-container reveal-stagger">
            <div class="section-item col-2">
              <div class="persona-card">
                <p class="eyebrow">Client · junior planner</p>
@@ -295,7 +340,7 @@
                   <h3>Amy Stanbury</h3>
                 </div>
                 <p>
-                  New to New Westminster, she wants tactile play and less screen time for her six-year-old.
+                  New to New Westminster, she wants tactile play and less screen time for her&nbsp;six-year-old.
                 </p>
               </div>
             </div>
@@ -303,21 +348,21 @@
         </section>
 
         <section class="full-width-section background-spriig-stone">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">UX strategy</p>
-              <h2>Show proof and materials up front</h2>
+              <h2>Show <span class="text-highlight">proof and materials</span> up front</h2>
               <p>
                 Considering junior urban planners are often the first line of vetting a vendor, it was ideal for our digital platforms to articulate Spriig’s technical depth, yet also feel fresh, approachable, and tactile, instead of the sterility of many competitors.
               </p>
             </div>
           </div>
-         <div class="section-container">
+         <div class="section-container ux-strategy-row reveal-stagger">
             <div class="section-item col-2">
-              <img src="/assets/lake-cam--spriig--ux-strategy-sitemap-wireframes.webp" width="816" height="611" alt="Sitemap: Home, planned as blocks from hero and social proof to latest case study, testimonials and call to action, branches to About, Learn, Projects and Contact, each wireframed as labelled content blocks" loading="lazy" decoding="async" />
+              <img src="/assets/lake-cam--spriig--ux-strategy-sitemap-wireframes.webp" width="1220" height="912" alt="Sitemap: Home, planned as blocks from hero and social proof to latest case study, testimonials and call to action, branches to About, Learn, Projects and Contact, each wireframed as labelled content blocks" loading="lazy" decoding="async" />
             </div>
             <div class="section-item col-2">
-              <ul>
+              <ul class="step-list">
                 <li class="problem-coloured-step-light">
                   <p class="eyebrow">Sitemap</p>
                   <div class="bold">
@@ -351,13 +396,13 @@
         </section>
 
         <section class="full-width-section no-background">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Decisions</p>
-              <h2>Three decisions, each tied to a problem</h2>
+              <h2>Three decisions, <span class="text-highlight">each tied to a problem</span></h2>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container align-start reveal-stagger">
             <div class="section-item col-3">
               <div class="project-page-problem-tile problem-tile-white">
                 <p class="eyebrow">Decision 01</p>
@@ -383,48 +428,42 @@
         </section>
 
         <section class="full-width-section background-spriig-stone">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Brand system · led by Kayla Do</p>
-              <h2>Bright colour, grounded in texture</h2>
+              <h2>Bright colour, <span class="text-highlight">grounded in texture</span></h2>
               <p>
                 The mix of the digital and physical was key, with Kayla Do's palette paired with fabric, paper, and wood grain, for a voice that is imaginative, yet also structured and grounded.
               </p>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <figure class="figure-card">
-                <img src="/assets/lake-cam--spriig--visual-identity--colours.svg" width="1272" height="368" alt="Palette swatches: orange #E34E30 and #EB6F4D, green #6C9D23 and #BBD33F, accent blue #2B91C8 and #8FC6E4, tint #EEECDD and #F5F6EE, and six neutrals from #080E11 to #FAF8F4" loading="lazy" decoding="async" />
+                <img class="palette-swatches" src="/assets/lake-cam--spriig--visual-identity--colours.svg" width="1272" height="368" alt="Palette swatches: orange #E34E30 and #EB6F4D, green #6C9D23 and #BBD33F, accent blue #2B91C8 and #8FC6E4, tint #EEECDD and #F5F6EE, and six neutrals from #080E11 to #FAF8F4" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Colour
-                  </span>
-                  Kayla Do's palette, plus a blue added for the web
+                  <span class="main-caption">Colour</span>
+                  <span class="figure-card-text">Kayla Do's palette, plus a blue added for the web</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card">
-                <img src="/assets/kayla-do--spriig--concept-sketches-ufo.webp" width="1272" height="544" alt="White line sketches on a blue grid, linked by arrows from leaf and spiral forms to a UFO pod on a lattice base with a walk-in platform" loading="lazy" decoding="async" />
+                <img class="figure-image-cover figure-image-cover-sketches" src="/assets/kayla-do--spriig--concept-sketches-ufo.webp" width="1272" height="544" alt="White line sketches on a blue grid, linked by arrows from leaf and spiral forms to a UFO pod on a lattice base with a walk-in platform" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Sketches
-                  </span>
-                  Kayla Do's ideation, where the UFO theme started
+                  <span class="main-caption">Sketches</span>
+                  <span class="figure-card-text">Kayla Do's ideation, where the UFO theme started</span>
                 </figcaption>
               </figure>
             </div>
             <div class="section-item col-2">
               <figure class="figure-card">
-                <img src="/assets/lake-cam--spriig--visual-identity--wordmark-graphic-shapes.webp" width="1272" height="800" alt="Spriig wordmark with a ladder-like mark, above four cut-corner shapes in light blue, lime, coral and green" loading="lazy" decoding="async" />
+                <img class="figure-image-cover" src="/assets/lake-cam--spriig--visual-identity--wordmark-graphic-shapes.webp" width="1236" height="800" alt="Spriig wordmark with a ladder-like mark, above four cut-corner shapes in light blue, lime, coral and green" loading="lazy" decoding="async" />
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Wordmark and graphic shapes
-                  </span>
-                  Kayla Do's cut shapes, guiding the eye to content
+                  <span class="main-caption">Wordmark and graphic shapes</span>
+                  <span class="figure-card-text">Kayla Do's cut shapes, guiding the eye to content</span>
                 </figcaption>
               </figure>
             </div>
@@ -432,74 +471,74 @@
         </section>
 
         <section class="full-width-section background-black">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Website</p>
-              <h2>Every page leads to proof, then one contact</h2>
+              <h2>Every page leads to proof, then <span class="text-highlight">one contact</span></h2>
               <p>
                 Spriig needed a friendly, informative website to showcase projects and partners, attract clients, and report on sustainability, with graphic shapes guiding people to content and a call to action closing every page.
               </p>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <figure class="figure-card figure-card-dark">
-                <video src="/assets/lake-cam--spriig--website--home.mp4" poster="/assets/lake-cam--spriig--final-website--home.webp" width="1440" height="900" autoplay muted loop playsinline aria-label="Spriig Home page scrolling from the chopsticks headline and lime play structure past illustrative partner logos, Why us, a case study and a closing call to action"></video>
+                <div class="desktop-stage desktop-stage-wide">
+                  <div class="desktop">
+                    <video src="/assets/lake-cam--spriig--website--home.mp4" poster="/assets/lake-cam--spriig--final-website--home.webp" width="1440" height="900" autoplay muted loop playsinline aria-label="Spriig Home page scrolling from the chopsticks headline and lime play structure past illustrative partner logos, Why us, a case study and a closing call to action"></video>
+                  </div>
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Home
-                  </span>
-                  <span>
-                    Built work and illustrative partner logos up front
-                  </span>
+                  <span class="main-caption">Home</span>
+                  <span class="figure-card-text">Built work and illustrative partner logos up front</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card figure-card-dark">
-                <video src="/assets/lake-cam--spriig--website--about.mp4" poster="/assets/lake-cam--spriig--final-website--about.webp" width="1120" height="700" autoplay muted loop playsinline aria-label="Spriig About page scrolling from a team photo collage through a 2020 to 2026 timeline and team portraits to a call to action"></video>
+                <div class="desktop-stage">
+                  <div class="desktop">
+                    <video src="/assets/lake-cam--spriig--website--about.mp4" poster="/assets/lake-cam--spriig--final-website--about.webp" width="1120" height="700" autoplay muted loop playsinline aria-label="Spriig About page scrolling from a team photo collage through a 2020 to 2026 timeline and team portraits to a call to action"></video>
+                  </div>
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    About
-                  </span>
-                  <span>
-                    Who stands behind the vendor
-                  </span>
+                  <span class="main-caption">About</span>
+                  <span class="figure-card-text">Who stands behind the vendor</span>
                 </figcaption>
               </figure>
             </div>
             <div class="section-item col-2">
               <figure class="figure-card figure-card-dark">
-                <video src="/assets/lake-cam--spriig--website--projects.mp4" poster="/assets/lake-cam--spriig--website--projects.webp" width="1120" height="700" autoplay muted loop playsinline aria-label="Spriig Projects page scrolling from the featured Someplace in Space card through past work, testimonials and a project map to a contact call to action"></video>
+                <div class="desktop-stage">
+                  <div class="desktop">
+                    <video src="/assets/lake-cam--spriig--website--projects.mp4" poster="/assets/lake-cam--spriig--website--projects.webp" width="1120" height="700" autoplay muted loop playsinline aria-label="Spriig Projects page scrolling from the featured Someplace in Space card through past work, testimonials and a project map to a contact call to action"></video>
+                  </div>
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Projects
-                  </span>
-                  <span>
-                    Opens on a featured project, with illustrative testimonials and logos
-                  </span>
+                  <span class="main-caption">Projects</span>
+                  <span class="figure-card-text">Opens on a featured project, with illustrative testimonials and logos</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container figure-row-fill reveal-stagger">
             <div class="section-item col-2">
-              <figure class="figure-card figure-card-dark">
-                <video src="/assets/lake-cam--spriig--website--featured-project.mp4" poster="/assets/lake-cam--spriig--website--featured-project.webp" width="1120" height="700" autoplay muted loop playsinline aria-label="Someplace in Space project page scrolling from the UFO playground render and its location, date and size through context, research and design to a video walkthrough"></video>
+              <figure class="figure-card figure-card-dark figure-card-fill">
+                <div class="desktop-stage">
+                  <div class="desktop">
+                    <video src="/assets/lake-cam--spriig--website--featured-project.mp4" poster="/assets/lake-cam--spriig--website--featured-project.webp" width="1120" height="700" autoplay muted loop playsinline aria-label="Someplace in Space project page scrolling from the UFO playground render and its location, date and size through context, research and design to a video walkthrough"></video>
+                  </div>
+                </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    Featured project
-                  </span>
-                  <span>
-                    Location, date and size up front
-                  </span>
+                  <span class="main-caption">Featured project</span>
+                  <span class="figure-card-text">Location, date and size up front</span>
                 </figcaption>
               </figure>
             </div>
             <div class="section-item col-2">
-              <figure class="figure-card figure-card-dark">
+              <figure class="figure-card figure-card-dark figure-card-fill">
                 <div class="phone-pair">
                   <div class="phone">
                     <div class="phone-screen">
@@ -515,12 +554,8 @@
                   </div>
                 </div>
                 <figcaption>
-                  <span class="main-caption full-width">
-                    On a phone
-                  </span>
-                  <span>
-                    Home and About at phone width
-                  </span>
+                  <span class="main-caption">On a phone</span>
+                  <span class="figure-card-text">Home and About at phone width</span>
                 </figcaption>
               </figure>
             </div>
@@ -528,33 +563,33 @@
         </section>
 
         <section class="full-width-section background-spriig-stone">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Trade show booth</p>
-              <h2>“Yes! These are chopsticks.”</h2>
+              <h2>“Yes! These are <span class="text-highlight">chopsticks.</span>”</h2>
               <p>
                 Since trade shows matter so much for playground equipment, the booth needed a playful, memorable presence, with real playground parts on display and a wall explaining how chopsticks are recycled.
               </p>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <figure class="figure-card">
                 <img src="/assets/lake-cam--spriig--trade-show-booth--full-booth.webp" width="1320" height="825" alt="3D render of the booth: a full-size UFO pod under a “Yes! These are chopsticks.” banner, a chopstick collection bin, and a wood-panelled meeting nook with a table" loading="lazy" decoding="async" />
                 <figcaption>
-                  <div class="main-caption">The full booth</div>
-                  <div class="full-width max-w-720">Banner, UFO section and a seated area for meetings</div>
+                  <span class="main-caption">The full booth</span>
+                  <span class="figure-card-text">Banner, UFO section and a seated area for meetings</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card">
                 <img src="/assets/lake-cam--spriig--trade-show-booth--from-the-aisle.webp" width="636" height="400" alt="Booth from the aisle: a green-and-wood sign wall in front of the UFO pod and banner" loading="lazy" decoding="async" />
                 <figcaption>
-                  <div class="main-caption">From the aisle</div>
-                  <div class="full-width">“Who said chopsticks are just for eating?”</div>
+                  <span class="main-caption">From the aisle</span>
+                  <span class="figure-card-text">“Who said chopsticks are just for eating?”</span>
                 </figcaption>
               </figure>
             </div>
@@ -562,19 +597,19 @@
               <figure class="figure-card">
                 <img src="/assets/lake-cam--spriig--trade-show-booth--process-wall.webp" width="636" height="400" alt="Wooden wall titled “The process”, with 7 numbered pictograms running from loose chopsticks to stacked boards to a finished dome shape" loading="lazy" decoding="async" />
                 <figcaption>
-                  <div class="main-caption">The process wall</div>
-                  <div class="full-width">7 steps turn used chopsticks into play structures</div>
+                  <span class="main-caption">The process wall</span>
+                  <span class="figure-card-text">7 steps turn used chopsticks into play structures</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card">
                 <img src="/assets/lake-cam--spriig--trade-show-booth--side-view.webp" width="636" height="400" alt="Booth from the side: the banner on its post, the UFO pod on a green base and the wooden back wall" loading="lazy" decoding="async" />
                 <figcaption>
-                  <div class="main-caption">Side view</div>
-                  <div class="full-width">Banner and UFO section from the side</div>
+                  <span class="main-caption">Side view</span>
+                  <span class="figure-card-text">Banner and UFO section from the side</span>
                 </figcaption>
               </figure>
             </div>
@@ -582,8 +617,8 @@
               <figure class="figure-card">
                 <img src="/assets/lake-cam--spriig--trade-show-booth--entrance-view.webp" width="636" height="400" alt="Booth entrance under a Spriig-branded wooden arch, with the collection bin and UFO pod to the left and a meeting table before a framed playground render" loading="lazy" decoding="async" />
                 <figcaption>
-                  <div class="main-caption">Entrance view</div>
-                  <div class="full-width">Seated area beside the UFO section</div>
+                  <span class="main-caption">Entrance view</span>
+                  <span class="figure-card-text">Seated area beside the UFO section</span>
                 </figcaption>
               </figure>
             </div>
@@ -591,33 +626,33 @@
         </section>
 
         <section class="full-width-section no-background">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Playground concept</p>
-              <h2>A UFO with its safety case built in</h2>
+              <h2>A UFO with <span class="text-highlight">its safety case</span> built in</h2>
               <p>
                 Following a narrative approach, the playground takes a UFO theme, with a ramp instead of stairs for accessibility, and no fully enclosed walls, for safety.
               </p>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <figure class="figure-card figure-card-ink figure-card-ink-body">
                 <img src="/assets/lake-cam--spriig--playground-concept--ramp-and-deck.webp" width="1320" height="825" alt="3D render of the wooden UFO playground: a railed ramp and a wide slide rise to a round deck built around a tree, with the pod behind" loading="lazy" decoding="async" />
                 <figcaption>
-                  <div class="main-caption">Ramp and deck</div>
-                  <div class="full-width max-w-720">A ramp instead of stairs, and no fully enclosed walls</div>
+                  <span class="main-caption">Ramp and deck</span>
+                  <span class="figure-card-text">A ramp instead of stairs, and no fully enclosed walls</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card figure-card-ink figure-card-ink-body">
                 <img src="/assets/lake-cam--spriig--playground-concept--ufo-pod.webp" width="636" height="400" alt="The UFO pod on splayed legs with a ladder up to it, beside the long deck with swings hanging beneath" loading="lazy" decoding="async" />
                 <figcaption>
-                  <div class="main-caption">The UFO pod</div>
-                  <div class="full-width">Reached by ladder or along the deck</div>
+                  <span class="main-caption">The UFO pod</span>
+                  <span class="figure-card-text">Reached by ladder or along the deck</span>
                 </figcaption>
               </figure>
             </div>
@@ -625,19 +660,19 @@
               <figure class="figure-card figure-card-ink figure-card-ink-body">
                 <img src="/assets/lake-cam--spriig--playground-concept--pod-from-front.webp" width="636" height="400" alt="Head-on view of the pod’s solid lower bowl and slatted dome, with a figure inside and a ladder between its legs" loading="lazy" decoding="async" />
                 <figcaption>
-                  <div class="main-caption">The pod from the front</div>
-                  <div class="full-width">A lookout under an open, slatted dome</div>
+                  <span class="main-caption">The pod from the front</span>
+                  <span class="figure-card-text">A lookout under an open, slatted dome</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card figure-card-ink figure-card-ink-body">
                 <img src="/assets/lake-cam--spriig--playground-concept--slide-side.webp" width="636" height="400" alt="Wide view with the pod at left, the deck circling the tree trunk above swings, and the slide coming down at right" loading="lazy" decoding="async" />
                 <figcaption>
-                  <div class="main-caption">The slide side</div>
-                  <div class="full-width">The deck wraps around a tree</div>
+                  <span class="main-caption">The slide side</span>
+                  <span class="figure-card-text">The deck wraps around a tree</span>
                 </figcaption>
               </figure>
             </div>
@@ -645,8 +680,8 @@
               <figure class="figure-card figure-card-ink figure-card-ink-body">
                 <img src="/assets/lake-cam--spriig--playground-concept--on-the-deck.webp" width="636" height="400" alt="View along the railed deck toward the pod, with a telescope on a tripod and a figure standing by it" loading="lazy" decoding="async" />
                 <figcaption>
-                  <div class="main-caption">On the deck</div>
-                  <div class="full-width">A telescope continues the space theme</div>
+                  <span class="main-caption">On the deck</span>
+                  <span class="figure-card-text">A telescope continues the space theme</span>
                 </figcaption>
               </figure>
             </div>
@@ -654,14 +689,14 @@
         </section>
 
         <section class="full-width-section background-spriig-stone">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Metrics</p>
-              <h2>Untested: measure completed enquiries</h2>
+              <h2>Untested: measure <span class="text-highlight">completed enquiries</span></h2>
               <p>With the concept untested, these metrics would judge its impact, with chopsticks recycled being central to Spriig’s mission.</p>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-3 left-border-block">
               <div class="medium-stat">01</div>
               <p>Chopsticks recycled</p>
@@ -678,15 +713,15 @@
         </section>
 
         <section class="full-width-section no-background">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Looking back</p>
-              <h2>Constraints and feedback made it work</h2>
+              <h2><span class="text-highlight">Constraints and feedback</span> made it work</h2>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container cards-equal-height reveal-stagger">
             <div class="section-item col-2">
-              <div class="icon-card icon-card-bg-lime-200">
+              <div class="icon-card icon-card-compact icon-card-bg-lime-200">
                 <img class="icon-card-icon" src="/assets/icon-lightbulb.svg" alt="" loading="lazy" decoding="async" />
                 <div>
                   <h3>Reflection</h3>
@@ -695,7 +730,7 @@
               </div>
             </div>
             <div class="section-item col-2">
-              <div class="icon-card icon-card-bg-amber-100">
+              <div class="icon-card icon-card-compact icon-card-bg-amber-100">
                 <img class="icon-card-icon" src="/assets/icon-arrow-right.svg" alt="" loading="lazy" decoding="async" />
                 <div>
                   <h3>Test plan and next steps</h3>
@@ -707,13 +742,13 @@
         </section>
 
         <section class="full-width-section background-spriig-stone">
-          <div class="section-container">
+          <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Credits</p>
               <h2>Who made what</h2>
             </div>
           </div>
-          <div class="section-container">
+          <div class="section-container credits-row reveal-stagger">
             <div class="section-item col-2">
               <div class="left-border-block problem-coloured-step-green">
                 <h3 class="credit-name">Lake Cam</h3>
@@ -734,7 +769,7 @@
         </section>
 
         <section class="full-width-section no-background">
-          <div class="section-container justify-start">
+          <div class="section-container justify-start reveal-stagger">
             <div class="section-item col-2">
               <p class="eyebrow">Next study</p>
               <h2>
@@ -748,6 +783,33 @@
 
       </main>
     </div>
+
+    <!-- Project switcher -->
+    <div class="project-switcher-blur" aria-hidden="true">
+      <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+    <nav class="project-switcher" aria-label="Case studies">
+      <div class="project-switcher-card" aria-hidden="true">
+        <div class="project-switcher-picture">
+          <img data-preview="prev" src="/assets/lake-cam--poba--hero-screens-product-design-ios-app.webp" alt="" loading="lazy" decoding="async" />
+          <img data-preview="next" src="/assets/lake-cam--lumat--hero-screen-product-design-mac-app.webp" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="project-switcher-text">
+          <p data-preview="prev"><span class="project-switcher-card-name">Poba</span><span class="project-switcher-card-kind">iOS app</span></p>
+          <p data-preview="next"><span class="project-switcher-card-name">Lumat</span><span class="project-switcher-card-kind">Mac app</span></p>
+        </div>
+      </div>
+      <div class="project-switcher-bar">
+        <a class="project-switcher-arrow" data-preview="prev" href="/work/poba" aria-label="Previous case study: Poba">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14.25 8H2M8.25 1.75 2 8l6.25 6.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+        <p class="project-switcher-name">Spriig</p>
+        <a class="project-switcher-arrow" data-preview="next" href="/work/lumat" aria-label="Next case study: Lumat">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.75 8H14M7.75 1.75 14 8l-6.25 6.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+        <span class="project-switcher-progress" aria-hidden="true"><i></i><i></i><i></i><i class="is-current"></i></span>
+      </div>
+    </nav>
 
     <!-- Shared footer -->
     <div id="footer-placeholder"></div>
@@ -768,5 +830,12 @@
         });
     </script>
     <script defer src="/js/sticky-nav.js"></script>
+    <script defer src="/js/work-menu.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script defer src="/js/logo-pulse.js"></script>
+    <script defer src="/js/scroll-reveal.js"></script>
+    <script defer src="/js/user-cursor.js"></script>
+    <script defer src="/js/project-switcher.js"></script>
+    <script defer src="/js/cloth-background.js"></script>
   </body>
 </html>

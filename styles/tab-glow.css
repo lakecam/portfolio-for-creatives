@@ -40,7 +40,7 @@
 
 .tab-glow::after {
   inset: -4px;
-  padding: 5px;
+  padding: 4px;
   filter: blur(6px);
   opacity: 0.85;
 }

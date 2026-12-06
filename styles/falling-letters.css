@@ -86,7 +86,7 @@
 }
 
 .error-home-link .button-045__inner {
-  padding: 0.625rem 1rem;
+  padding: .5rem 1rem;
   background: var(--neutral-950); /* Stays readable when letters pile up behind it */
 }
 

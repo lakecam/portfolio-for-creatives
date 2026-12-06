@@ -1,0 +1,343 @@
+/* ------------------------------------------------------------------- */
+/* Project Switcher                                                    */
+/* A glass pill at the bottom of each case study with the previous     */
+/* and next projects. Hovering an arrow shows a preview card above.    */
+/* Needs project-switcher.js. Without it, the pill always shows and    */
+/* the arrows are plain links. Safely delete this file if unused.      */
+/* ------------------------------------------------------------------- */
+
+/* Each project's colour for the progress line */
+.project-lumat .project-switcher { --switcher-accent: #7ccf00; }
+.project-monty .project-switcher { --switcher-accent: #d6b300; }
+.project-poba .project-switcher { --switcher-accent: #00bcff; }
+.project-spriig .project-switcher { --switcher-accent: #fe9a00; }
+
+.project-switcher {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 40; /* Under the navbar */
+  transform: translateX(-50%);
+  font-family: var(--font-body);
+  color: #27272a;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 200ms ease-out;
+}
+
+/* Hidden until the project details have scrolled out of the way */
+.js .project-switcher:not(.is-shown) {
+  opacity: 0;
+  transform: translateX(-50%) translateY(16px);
+  pointer-events: none;
+}
+
+/* ================================================= */
+/* The pill                                          */
+/* ================================================= */
+
+.project-switcher-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 167px;
+  box-sizing: border-box;
+  padding: 4px;
+  border-radius: 40px;
+  background: rgba(250, 250, 250, 0.24);
+  border: 0.25px solid #e4e4e7;
+  box-shadow: 0 0 2px 1px rgba(63, 63, 71, 0.04);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+}
+
+/* Beats the site's a:link colour */
+.project-switcher .project-switcher-arrow {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(239, 239, 240, 0.64);
+  border: 0.25px solid #f4f4f5;
+  color: #95959f;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 150ms ease-out,
+    background-color 150ms ease-out,
+    scale 150ms ease-out;
+}
+
+/* 44px touch target around the 40px circle */
+.project-switcher-arrow::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+}
+
+.project-switcher-arrow svg {
+  width: 16px;
+  height: 16px;
+  transition: translate 150ms ease-out;
+}
+
+.project-switcher-arrow:active {
+  scale: 0.96;
+}
+
+.project-switcher-arrow:focus-visible {
+  color: #27272a;
+  outline: 2px solid #27272a;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-switcher-arrow:hover {
+    color: #27272a;
+    background: rgba(228, 228, 231, 0.8);
+  }
+
+  /* The arrow leans the way it goes */
+  .project-switcher-arrow[data-preview="prev"]:hover svg { translate: -1.5px 0; }
+  .project-switcher-arrow[data-preview="next"]:hover svg { translate: 1.5px 0; }
+}
+
+.project-switcher-name {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.14px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* One short mark per project, the current one stretched in its colour */
+.project-switcher-progress {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  display: flex;
+  gap: 1px;
+  width: 62px;
+  height: 3px;
+  translate: -50% 0;
+}
+
+.project-switcher-progress i {
+  flex: none;
+  width: 4px;
+  height: 100%;
+  border-radius: 100px;
+  background: rgba(39, 39, 42, 0.2);
+}
+
+.project-switcher-progress i.is-current {
+  flex: 1 0 0;
+  background: var(--switcher-accent);
+}
+
+/* ================================================= */
+/* Preview card                                      */
+/* ================================================= */
+
+.project-switcher-card {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  width: 240px;
+  box-sizing: border-box;
+  padding: 8px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18));
+  border: 0.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+    0 0 0 0.5px rgba(24, 24, 27, 0.08),
+    0 8px 24px -6px rgba(24, 24, 27, 0.14),
+    0 24px 48px -16px rgba(24, 24, 27, 0.16);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 6px;
+  transition:
+    opacity 130ms ease-in,
+    translate 130ms ease-in;
+}
+
+.project-switcher.is-open .project-switcher-card {
+  opacity: 1;
+  translate: -50% 0;
+  transition:
+    opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    translate 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.project-switcher-picture {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f4f4f5;
+}
+
+.project-switcher-picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.project-switcher-picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+/* Name and kind of each neighbour, stacked; the one being previewed shows */
+.project-switcher-text {
+  display: grid;
+  padding: 10px 6px 4px;
+  overflow: hidden;
+}
+
+.project-switcher-text p {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  opacity: 0;
+  transition:
+    opacity 200ms ease-out,
+    translate 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.project-switcher-text p[data-preview="prev"] { translate: -10px 0; }
+.project-switcher-text p[data-preview="next"] { translate: 10px 0; }
+
+.project-switcher[data-preview="prev"] .project-switcher-card [data-preview="prev"],
+.project-switcher[data-preview="next"] .project-switcher-card [data-preview="next"] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.project-switcher-card-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.15px;
+}
+
+.project-switcher-card-kind {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #52525c;
+  white-space: nowrap;
+}
+
+/* ================================================= */
+/* Progressive blur behind the pill                  */
+/* ================================================= */
+
+/* Eight layers, each blurring twice as much as the one above it and
+   masked to its own band, so the page softens towards the bottom */
+.project-switcher-blur {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 39;
+  height: 86px;
+  pointer-events: none;
+  transition: opacity 200ms ease-out;
+}
+
+.js .project-switcher-blur:not(.is-shown) {
+  opacity: 0;
+}
+
+.project-switcher-blur div {
+  position: absolute;
+  inset: 0;
+}
+
+.project-switcher-blur div:nth-child(1) {
+  -webkit-backdrop-filter: blur(0.09px);
+  backdrop-filter: blur(0.09px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12.5%, #000 25%, transparent 37.5%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12.5%, #000 25%, transparent 37.5%);
+}
+.project-switcher-blur div:nth-child(2) {
+  -webkit-backdrop-filter: blur(0.19px);
+  backdrop-filter: blur(0.19px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 12.5%, #000 25%, #000 37.5%, transparent 50%);
+  mask-image: linear-gradient(to bottom, transparent 12.5%, #000 25%, #000 37.5%, transparent 50%);
+}
+.project-switcher-blur div:nth-child(3) {
+  -webkit-backdrop-filter: blur(0.38px);
+  backdrop-filter: blur(0.38px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%);
+  mask-image: linear-gradient(to bottom, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%);
+}
+.project-switcher-blur div:nth-child(4) {
+  -webkit-backdrop-filter: blur(0.75px);
+  backdrop-filter: blur(0.75px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 37.5%, #000 50%, #000 62.5%, transparent 75%);
+  mask-image: linear-gradient(to bottom, transparent 37.5%, #000 50%, #000 62.5%, transparent 75%);
+}
+.project-switcher-blur div:nth-child(5) {
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 50%, #000 62.5%, #000 75%, transparent 87.5%);
+  mask-image: linear-gradient(to bottom, transparent 50%, #000 62.5%, #000 75%, transparent 87.5%);
+}
+.project-switcher-blur div:nth-child(6) {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 62.5%, #000 75%, #000 87.5%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 62.5%, #000 75%, #000 87.5%, transparent 100%);
+}
+.project-switcher-blur div:nth-child(7) {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 75%, #000 87.5%);
+  mask-image: linear-gradient(to bottom, transparent 75%, #000 87.5%);
+}
+.project-switcher-blur div:nth-child(8) {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 87.5%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 87.5%, #000 100%);
+}
+
+/* A soft white fade on top */
+.project-switcher-blur div:nth-child(9) {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-switcher,
+  .project-switcher *,
+  .project-switcher-blur {
+    transition: none;
+  }
+}

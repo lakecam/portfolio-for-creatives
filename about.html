@@ -1,16 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>About Lake Cam — Product Design &amp; Design Systems</title>
+    <title>About Lake Cam: Product Design &amp; Design Systems</title>
     <meta name="description" content="Lake Cam is a product designer in Vancouver, from Borneo, Malaysia. He led the design system and feature design at Westland Insurance Group for three years." />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/assets/branding-images/favicon.svg" />
     <link rel="icon" type="image/png" href="/assets/branding-images/favicon.png" />
     <link rel="canonical" href="https://lakecam.co/about" />
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Lake Cam" />
-    <meta property="og:title" content="About Lake Cam — Product Design &amp; Design Systems" />
+    <meta property="og:title" content="About Lake Cam: Product Design &amp; Design Systems" />
     <meta property="og:description" content="Lake Cam is a product designer in Vancouver, from Borneo, Malaysia. He led the design system and feature design at Westland Insurance Group for three years." />
     <meta property="og:url" content="https://lakecam.co/about" />
     <meta property="og:image" content="https://lakecam.co/screenshot.jpg" />
@@ -24,7 +23,8 @@
     <link rel="stylesheet" href="/styles/primitive.css" />
     <link rel="stylesheet" href="/styles/button-045.css" />
     <link rel="stylesheet" href="/styles/tab-glow.css" />
-    <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="stylesheet" href="/styles/style.css?v=20261205" />
+    <link rel="stylesheet" href="/styles/work-menu.css" />
   </head>
 
   <body class="work-page about-page">
@@ -33,8 +33,8 @@
       <ul class="nav-branding">
         <!-- Logo (standalone LI) -->
         <li class="nav-branding-logo">
-          <a href="/">
-            <img src="/assets/branding-images/lake.svg" alt="Lake Cam home" />
+          <a data-elastic-pulse-btn="" href="/">
+            <img data-elastic-pulse-target="" src="/assets/branding-images/lake.svg" alt="Lake Cam home" />
           </a>
         </li>
         <li class="nav-branding-item">
@@ -42,8 +42,41 @@
             <li class="nav-branding-item">
               <a href="/" class="nav-link-primary">Home</a>
             </li>
-            <li class="nav-branding-item">
+            <li class="nav-branding-item work-menu-item">
               <a href="/#work" class="nav-link-primary">Work</a>
+              <!-- Projects under Work, see js/work-menu.js -->
+              <div class="work-menu">
+                <ul class="work-menu-list" aria-label="Projects">
+                  <li>
+                    <a href="/work/lumat" class="work-menu-link">
+                      <img class="work-menu-picture" src="/assets/lake-cam--lumat--menu-thumb.webp" alt="" />
+                      <span>Lumat</span>
+                      <span class="work-menu-kind">Mac app</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/work/monty" class="work-menu-link">
+                      <img class="work-menu-picture" src="/assets/lake-cam--monty--menu-thumb.webp" alt="" />
+                      <span>Monty</span>
+                      <span class="work-menu-kind">Mac app</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/work/poba" class="work-menu-link">
+                      <img class="work-menu-picture" src="/assets/lake-cam--poba--menu-thumb.webp" alt="" />
+                      <span>Poba</span>
+                      <span class="work-menu-kind">iOS app</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/work/spriig" class="work-menu-link">
+                      <img class="work-menu-picture" src="/assets/lake-cam--spriig--menu-thumb.webp" alt="" />
+                      <span>Spriig</span>
+                      <span class="work-menu-kind">Web and 3D</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </li>
             <li class="nav-branding-item">
               <a href="/about" class="nav-link-primary tab-glow" aria-current="page">About</a>
@@ -60,7 +93,8 @@
       <li class="about-grid-image">
         <figure class="about-image">
           <img src="/assets/lake-cam--about--photo-stack.webp" width="1163" height="1305" alt="Lake Cam in a pale yellow checked shirt against a blue backdrop, on top of a fanned stack of photos" />
-          <img class="about-beanie" src="/assets/lake-cam--about--beanie.webp" width="572" height="542" alt="" />
+          <img class="about-beanie about-float" src="/assets/lake-cam--about--beanie.webp" width="572" height="542" alt="" draggable="false" style="--float-time: 5s; --float-delay: -1.5s; --wobble: 2deg; --bob: -12px" />
+          <img class="about-hibiscus about-float" src="/assets/lake-cam--about--hibiscus.webp" width="640" height="628" alt="" draggable="false" style="--float-time: 6.4s; --float-delay: -3.1s; --wobble: -3deg; --bob: -9px" />
         </figure>
       </li>
       <li class="about-grid-text">
@@ -70,15 +104,11 @@
           </h1>
 
           <p>
-            Originally from Borneo, Malaysia, now based in Vancouver. I led design system and features design at Westland Insurance, specifically in aligning design standards across product, branding and marketing.
+            Originally from Borneo, Malaysia, I’m now based in Vancouver. Recently, I oversaw the design system at Westland Insurance, and aligned visual standards across product, brand and marketing. Equally interested in strategy and granular pixel work, I have a fascination for creating modular scalable interfaces. Lately, I’ve been exploring the indie development scene; in this age of AI, designing software that feels homemade appeals to me.
           </p>
 
           <p>
-            Equally interested in high-level strategic decisions and granular pixel work, I have a deep fascination for design systems, and creating modular scalable interfaces. Recently, I’ve been super into the indie development scene, and the idea of making software that feels homemade.
-          </p>
-
-          <p>
-            Outside of work, I enjoy spending time with my partner, Ben and our three dogs, rewatching old seasons of Survivor, playing social strategy board games, and singing old Malaysian songs.
+            Outside of work, I enjoy spending time with my partner, Ben and our three dogs, rewatching old Survivor seasons, playing social strategy board games, and singing old Malaysian songs.
           </p>
 
           <div class="about-social">
@@ -116,38 +146,38 @@
           <ul class="resume-list">
             <li class="resume-item">
               <h3>Product Designer</h3>
-              <p class="resume-place">Westland Insurance Group</p>
+              <p class="resume-place">Westland Insurance&nbsp;Group</p>
               <p class="resume-dates">Sep 2022 → Nov 2025</p>
-              <p class="resume-detail">Lead product designer, building client-facing software and establishing the UX practice for one of Canada’s largest insurance brokers. Owned the design system and its sub-brands end-to-end, which cut feature design cost and reduced QA testing post-development.</p>
+              <p class="resume-detail">Lead product designer, building client-facing software and establishing the UX practice for one of Canada’s largest insurance brokers. Owned the design system and its sub-brands end-to-end, which cut feature design cost and reduced QA testing&nbsp;post-development.</p>
             </li>
             <li class="resume-item">
               <h3>Communications &amp; Graphics Coordinator</h3>
-              <p class="resume-place">UBC School of Kinesiology</p>
-              <p class="resume-dates">Jan → Aug 2020</p>
+              <p class="resume-place">UBC School of&nbsp;Kinesiology</p>
+              <p class="resume-dates">Jan 2020 → Aug 2020</p>
               <p class="resume-detail">Marketing materials, campaigns, stakeholder liaison and social media tracking for the school ranked second globally and first in Canada.</p>
             </li>
             <li class="resume-item">
               <h3>Product Designer</h3>
               <p class="resume-place">Pattern (now Borderless AI)</p>
-              <p class="resume-dates">Jun → Oct 2019</p>
+              <p class="resume-dates">Jun 2019 → Oct 2019</p>
               <p class="resume-detail">Designed Pattern’s software, website and marketing assets in its early days, and hand-coded the first version of the website before moving it to Webflow.</p>
             </li>
             <li class="resume-item">
-              <h3>Emerging Media Developer</h3>
-              <p class="resume-place">University of British Columbia</p>
+              <h3>Emerging Media&nbsp;Developer</h3>
+              <p class="resume-place">University of British&nbsp;Columbia</p>
               <p class="resume-dates">Oct 2018 → Apr 2019</p>
               <p class="resume-detail">Designed, developed and implemented augmented reality software for the Departments of Geography and Sociology.</p>
             </li>
             <li class="resume-item">
               <h3>Communications Assistant</h3>
-              <p class="resume-place">UBC Faculty of Medicine</p>
+              <p class="resume-place">UBC Faculty of&nbsp;Medicine</p>
               <p class="resume-dates">Sep 2018 → Apr 2019</p>
-              <p class="resume-detail">Designed a communications strategy with the Development &amp; Alumni Engagement division to raise charitable donations in the six- to seven-figure range.</p>
+              <p class="resume-detail">Designed a communications strategy with the Development &amp; Alumni Engagement division to raise charitable donations in the six- to seven-figure&nbsp;range.</p>
             </li>
             <li class="resume-item">
               <h3>Communications Assistant</h3>
-              <p class="resume-place">Bike Cooperative · Summer contract</p>
-              <p class="resume-dates">Jul → Aug 2018</p>
+              <p class="resume-place">Bike Cooperative · Summer&nbsp;contract</p>
+              <p class="resume-dates">Jul 2018 → Aug 2018</p>
               <p class="resume-detail">Designed digital media on bicycle maintenance to promote more sustainable mobility.</p>
             </li>
             <li class="resume-item">
@@ -155,12 +185,6 @@
               <p class="resume-place">UBC Department of Asian Studies</p>
               <p class="resume-dates">Sep 2017 → Apr 2018</p>
               <p class="resume-detail">Audited the department’s communications channels and built mobile-first newsletters in HTML and CSS, lifting social media engagement by 233%.</p>
-            </li>
-            <li class="resume-item">
-              <h3>UX Researcher</h3>
-              <p class="resume-place">UBC Immersive Technology Lab</p>
-              <p class="resume-dates">Aug 2017 → Jan 2018</p>
-              <p class="resume-detail">Designed the user research plan for an animal dissection software in VR, alongside researchers, designers, 3D modellers and developers.</p>
             </li>
           </ul>
         </div>
@@ -172,12 +196,12 @@
           <ul class="resume-list">
             <li class="resume-item">
               <h3>Interactive Design</h3>
-              <p class="resume-place">Bachelor of Design · Capilano University</p>
+              <p class="resume-place">Bachelor of Design · Capilano&nbsp;University</p>
               <p class="resume-dates">Sep 2025 → Apr 2027</p>
             </li>
             <li class="resume-item">
               <h3>Interaction Design</h3>
-              <p class="resume-place">Diploma · Capilano University</p>
+              <p class="resume-place">Diploma · Capilano&nbsp;University</p>
               <p class="resume-dates">Sep 2023 → Apr 2025</p>
             </li>
             <li class="resume-item">
@@ -205,7 +229,13 @@
           </ul>
         </div>
 
-        <img class="about-diamond" src="/assets/lake-cam--about--diamond.webp" width="683" height="894" alt="" loading="lazy" />
+        <div class="about-shelf">
+          <img class="about-diamond about-float" src="/assets/lake-cam--about--diamond.webp" width="683" height="894" alt="" loading="lazy" draggable="false" style="--float-time: 6s; --float-delay: 0s; --wobble: 2deg; --bob: -12px" />
+          <img class="about-tamagotchi about-float" src="/assets/lake-cam--about--tamagotchi.webp" width="492" height="640" alt="" loading="lazy" draggable="false" style="--float-time: 5.2s; --float-delay: -2.4s; --wobble: -2.5deg; --bob: -10px" />
+          <img class="about-die about-float" src="/assets/lake-cam--about--die.webp" width="635" height="640" alt="" loading="lazy" draggable="false" style="--float-time: 4.6s; --float-delay: -0.8s; --wobble: 4deg; --bob: -8px" />
+          <img class="about-cassette about-float" src="/assets/lake-cam--about--cassette.webp" width="600" height="384" alt="" loading="lazy" draggable="false" style="--float-time: 7s; --float-delay: -4.2s; --wobble: -1.5deg; --bob: -11px" />
+          <img class="about-dog-bone about-float" src="/assets/lake-cam--about--dog-bone.webp" width="447" height="640" alt="" loading="lazy" draggable="false" style="--float-time: 5.8s; --float-delay: -1.9s; --wobble: 3.5deg; --bob: -7px" />
+        </div>
       </li>
     </ul>
 
@@ -278,5 +308,8 @@
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script defer src="/js/button-045.js"></script>
     <script defer src="/js/sticky-nav.js"></script>
+    <script defer src="/js/work-menu.js"></script>
+    <script defer src="/js/logo-pulse.js"></script>
+    <script defer src="/js/about-float.js"></script>
   </body>
 </html>
