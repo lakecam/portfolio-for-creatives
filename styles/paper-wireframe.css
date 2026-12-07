@@ -35,33 +35,18 @@
 }
 
 /* No cards around the paper: the sheets sit straight on the dark section */
-.lumat-decision-card:has(img[data-paper-wireframe]),
-.lumat-decision-card:has(img[data-paper-wireframe]) .lumat-decision-options,
 .figure-card:has(> img[data-paper-wireframe], > .paper-wireframe) {
   padding-inline: 0;
   border-radius: 0;
   background: none;
 }
-.lumat-decision-card:has(img[data-paper-wireframe]) .lumat-decision-options {
-  padding-block: 1rem;
-}
 img[data-paper-wireframe],
-.figure-card img[data-paper-wireframe],
-.lumat-decision-options img[data-paper-wireframe] {
+.figure-card img[data-paper-wireframe] {
   border: 0;
   border-radius: 0;
 }
-.lumat-decision-card:has(img[data-paper-wireframe]) .lumat-decision-text {
-  padding-inline: 0;
-}
 .project-page .figure-card:has(> img[data-paper-wireframe], > .paper-wireframe) figcaption {
   padding-inline: 0;
-}
-
-/* A set-aside sheet stays full colour: it only steps back and tilts */
-.js .is-visible .decision-set-aside:has(img[data-paper-wireframe]) {
-  opacity: 1;
-  filter: none;
 }
 
 /* White text on the dark section */
@@ -81,11 +66,4 @@ img[data-paper-wireframe],
   border-radius: 999px;
   background: transparent;
   color: #fff;
-}
-.project-page main :is(
-  .lumat-decision-card:has(img[data-paper-wireframe]),
-  .figure-card:has(> img[data-paper-wireframe], > .paper-wireframe)
-) figcaption > .pill.pill-black {
-  background: #fff;
-  color: #0a0a0a;
 }

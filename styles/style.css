@@ -203,12 +203,6 @@ svg {
   display: flex;
 }
 
-.spacebetween-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 /* Puts the box on its own line and adds space underneath */
 .margin-bottom {
   display: block; /* Makes it a block so it stacks nicely */
@@ -292,10 +286,6 @@ svg {
 
 .padding-ultra {
   padding: var(--padding-small); /* smaller, mobile-safe default */
-}
-
-.padding-left-small {
-  padding-left: var(--padding-small);
 }
 
 /* ----------------------------- */
@@ -1116,7 +1106,6 @@ a.nav-link-primary:hover {
   justify-content: flex-start;
 }
 
-
 /* 
 
 ██     ██  ██████  ██████  ██   ██     ██████   █████   ██████  ███████ 
@@ -1217,13 +1206,6 @@ a.nav-link-primary:hover {
   white-space: nowrap;
 }
 
-.work-section-divider {
-  width: 100%;
-  margin: 0;
-  border: 0;
-  border-top: 1px solid var(--color-border-work);
-}
-
 /* Each homepage project: hero image, then the title and summary side by side */
 .work-project {
   display: grid;
@@ -1265,13 +1247,6 @@ a.nav-link-primary:hover {
   --btn-glow: rgba(173, 236, 64, 0.4);
 }
 
-.work-project-media {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
 /* The tile is a window: it stays still while the image moves up to it */
 .work-project-tile {
   grid-column: 1 / -1;
@@ -1310,16 +1285,6 @@ a.nav-link-primary:hover {
 /* Keyboard users get the same move when the image link has focus */
 .work-project-tile:has(a:focus-visible) .work-project-tile-hero {
   scale: 1.06;
-}
-
-.work-project-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 507 / 490;
-  object-fit: cover;
-  border-radius: 8px;
-  background: #ececee;
 }
 
 .work-project-meta,
@@ -1421,37 +1386,6 @@ a.nav-link-primary:hover {
   padding-block: calc(var(--shape-size) * 0.3) calc(var(--shape-size) * 0.42);
 }
 
-.about-card {
-  position: relative;
-  z-index: 2; /* above the shapes, so they show through the glass */
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  width: var(--card-width);
-  padding: clamp(1.5rem, 4vw, 3.5rem);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: clamp(1rem, 2.4vw, 2rem);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.62),
-    rgba(255, 255, 255, 0.34)
-  );
-  backdrop-filter: blur(28px) saturate(1.5);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1.5rem 3.5rem -1.5rem rgba(9, 9, 11, 0.18),
-    0 0.125rem .25rem rgba(9, 9, 11, 0.04);
-}
-
-.about-card .work-project-title {
-  margin-bottom: 0.25rem;
-}
-
-.about-card .work-project-summary {
-  font-size: clamp(1rem, 1.1vw, 1.125rem);
-  color: var(--color-text-work-ink);
-}
-
 @media (hover: hover) {
   /* Hovering a card pulls its image closer through the frame */
   .work-project:hover .work-project-tile-hero {
@@ -1479,17 +1413,6 @@ a.nav-link-primary:hover {
   }
 }
 
-/* Smaller screens: one big image on top, two smaller ones below */
-@media (max-width: 75rem) {
-  .work-project-media {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .work-project-image:first-child {
-    grid-column: 1 / -1;
-  }
-}
-
 /* Tablets and down: the text stacks under the images */
 @media (max-width: 56.25rem) {
   .work-project-meta,
@@ -1511,10 +1434,6 @@ a.nav-link-primary:hover {
 
   .work-section-heading {
     margin-bottom: 0.5rem;
-  }
-
-  .work-project-media {
-    gap: 0.5rem;
   }
 
   .work-project-meta {
@@ -1597,7 +1516,6 @@ a.nav-link-primary:hover {
   visibility: visible; /* Make overlay visible on hover */
   opacity: 1; /* Set opacity on hover */
 }
-
 
 /* 
 
@@ -2051,7 +1969,7 @@ a.nav-link-primary:hover {
 
 /* Footer on the dark page: light text and dark glass orbs */
 .about-page .footer-fineprint {
-  font-weight: 300;
+  font-weight: 400; /* 300 was too thin at this size on the dark page */
   color: rgb(255 255 255 / 0.6);
 }
 
@@ -2401,10 +2319,6 @@ a.nav-link-primary:hover {
   justify-content: space-between;
 }
 
-.project-page-problem-tile.problem-tile-monty {
-  background: var(--yellow-200);
-}
-
 .project-page-problem-tile.problem-tile-white {
   background: #ffffff;
   min-height: auto;
@@ -2449,18 +2363,11 @@ a.nav-link-primary:hover {
   height: 1lh;
 }
 
-.small-stat {
-  font-size: 2rem;
-}
-
 .big-stat-card {
   color: #09090b;
   border-radius: 16px;
   padding: var(--padding-small);
   background: var(--neutral-200);
-}
-.big-stat-card.big-stat-card-purple {
-  background: var(--purple-200);
 }
 
 .big-stat-unit {
@@ -2478,15 +2385,8 @@ a.nav-link-primary:hover {
   border: 1px solid rgba(255, 252, 63, 0.5);
   text-align: center;
 }
-
-.background-white {
-  background: #ffffff;
-}
 .background-black {
   background: #0a0a0a;
-}
-.background-darkgray {
-  background: #373737;
 }
 .background-neutral-900 {
   background: var(--neutral-900);
@@ -2495,15 +2395,9 @@ a.nav-link-primary:hover {
 .background-black p,
 .background-black h2,
 .background-black h3,
-.background-darkgray p,
-.background-darkgray h2,
-.background-darkgray h3,
 .background-neutral-900 p,
 .background-neutral-900 h2,
 .background-neutral-900 h3,
-.background-poba-blue p,
-.background-poba-blue h2,
-.background-poba-blue h3,
 .background-poba-audience p,
 .background-poba-audience h2 {
   color: #fff;
@@ -2533,10 +2427,6 @@ a.nav-link-primary:hover {
   background: url("/assets/lake-cam--poba--hero--making-friends-via-board-games-app.webp"), var(--accent2-500);
   /*background: blue;*/
   color: #fff;
-}
-
-.icon-card-bg-lime-300 {
-  background: var(--lime-300);
 }
 
 .icon-card-bg-black {
@@ -2664,59 +2554,10 @@ a.nav-link-primary:hover {
   color: #fff;
 }
 
-/* Decision pairs: once a pair has scrolled in, the set-aside option
-   steps back and the chosen one steps forward. Hover brings the
-   set-aside one back so it can still be read in full.
-   Needs scroll-reveal.js to add .is-visible to the row. */
-.decision-chosen,
-.decision-set-aside {
-  transition:
-    translate 800ms var(--decision-spring),
-    scale 800ms var(--decision-spring),
-    rotate 800ms var(--decision-spring),
-    opacity 400ms ease,
-    filter 400ms ease,
-    box-shadow 400ms ease;
-}
-
 :root {
   /* Bouncier spring for the pick (Motion's spring easing generator, 0.5s, bounce 0.35) */
   --decision-spring: linear(0, 0.045, 0.1549, 0.2982, 0.4515, 0.5985, 0.7289, 0.8375, 0.9226, 0.9851, 1.0275, 1.053, 1.0653, 1.068, 1.064, 1.056, 1.046, 1.0356, 1.0257, 1.0171, 1.01, 1.0044, 1.0004, 0.9978, 0.9962, 0.9955, 1);
   --decision-delay: 700ms; /* Waits for both cards to land first */
-}
-
-.js .is-visible .decision-chosen {
-  translate: 0 -0.5rem;
-  transition-delay: var(--decision-delay);
-}
-
-.js .is-visible .decision-set-aside {
-  scale: 0.96;
-  rotate: -1.5deg;
-  opacity: 0.7;
-  filter: grayscale(0.8);
-  transition-delay: var(--decision-delay);
-}
-
-/* Tilt away from the chosen card */
-.js .is-visible > :last-child .decision-set-aside {
-  rotate: 1.5deg;
-}
-
-.js .is-visible .decision-set-aside:hover,
-.js .is-visible .decision-set-aside:focus-within {
-  scale: 1;
-  rotate: 0deg;
-  opacity: 1;
-  filter: none;
-  transition-delay: 0ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .decision-chosen,
-  .decision-set-aside {
-    transition: none;
-  }
 }
 
 .journey-map-container {
@@ -2740,16 +2581,6 @@ a.nav-link-primary:hover {
   justify-content: center;
 }
 
-@media (min-width: 768px) {
-  .journey-map-caption-box {
-    border-top: 1px solid var(--neutral-200);
-    margin-top: var(--gap-medium);
-  }
-  .journey-map-caption-box-inner {
-    margin-top: calc(-1 * var(--gap-medium));
-  }
-}
-
 /* User flow: the title and description sit above the grey box, on its left edge */
 .user-flow-container {
   background: var(--neutral-50);
@@ -2763,9 +2594,6 @@ a.nav-link-primary:hover {
   .user-flow-container {
     padding: 1.5rem 1rem;
   }
-}
-.user-flow-card-wrapper {
-  height: 11rem;
 }
 
 /* Title inside the box on the left, who it's for on the right, and one
@@ -2809,19 +2637,6 @@ a.nav-link-primary:hover {
   color: #262626;
   text-align: center;
   text-wrap: balance;
-}
-
-.problem-coloured-step-lime {
-  border-left: 4px solid var(--lime-300);
-  padding-left: var(--gap-small);
-}
-.problem-coloured-step-pink {
-  border-left: 4px solid var(--pink-300);
-  padding-left: var(--gap-small);
-}
-.problem-coloured-step-yellow {
-  border-left: 4px solid var(--yellow-400);
-  padding-left: var(--gap-small);
 }
 .problem-coloured-step-orange {
   border-left: 4px solid var(--amber-500);
@@ -2976,11 +2791,6 @@ a.nav-link-primary:hover {
   height: fit-content;
   font-weight: bold;
 }
-
-.pill.pill-black {
-  background: #000;
-  color: #fff;
-}
 .pill.pill-warm {
   background: #f3ece6;
   color: #525252;
@@ -2988,23 +2798,6 @@ a.nav-link-primary:hover {
 .pill.pill-red {
   background: #fde7ef;
   color: #c2255c;
-}
-
-.boxy-pill,
-.boxy-pill-fuchsia{
-  background: var(--yellow-300);
-  border-radius: var(--radius-sm);
-  padding-left: 0.75rem;
-  padding-right: 0.75rem;
-  padding-top: .25rem;
-  padding-bottom: .25rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  text-transform: uppercase;
-}
-
-.boxy-pill-fuchsia {
-  background: var(--fuchsia-200);
 }
 
 .left-border-block {
@@ -3037,25 +2830,8 @@ a.nav-link-primary:hover {
 .hero.hero-lumat {
   background: var(--lime-300);
 }
-
-.background-fuchsia-200 {
-  background: var(--fuchsia-200);
-}
 .background-amber-200 {
   background: var(--amber-200);
-}
-.background-amber-50 {
-  background: var(--amber-50);
-}
-.background-blue-50 {
-  background: var(--blue-50);
-}
-.background-emerald-50 {
-  background: var(--emerald-50);
-}
-.background-poba-blue {
-  background: #0A60B8;
-  color: #fff;
 }
 .background-poba-audience {
   background: url("/assets/lake-cam--poba--audience--background.webp") center / cover;
@@ -3145,33 +2921,6 @@ a.nav-link-primary:hover {
   .background-poba-cream-pattern,
   .background-poba-pink-pattern {
     --shape-scale: 0.5;
-  }
-}
-
-/* Test plan: small label on the left, the detail on the right */
-.test-plan {
-  display: grid;
-  grid-template-columns: 9.5rem 1fr;
-  align-items: baseline;
-  margin: 0;
-}
-.test-plan dt,
-.test-plan dd {
-  margin: 0;
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--neutral-200);
-}
-.test-plan dt {
-  padding-right: 1rem;
-  color: var(--neutral-500);
-}
-.test-plan dd {
-  color: var(--neutral-700);
-}
-
-@media (max-width: 37.5rem) {
-  .test-plan {
-    grid-template-columns: 7.5rem 1fr;
   }
 }
 
@@ -3307,16 +3056,8 @@ a.nav-link-primary:hover {
   
   
 }
-/* Full-size artwork: fills the section instead of tiling */
-.background-lumat-texture {
-  background: url("/assets/lumat-texture.svg") center / cover no-repeat;
-}
 .background-lumat-texture-purple {
   background: url("/assets/lumat-texture-purple.svg") center / cover no-repeat;
-}
-
-.background-spriig-texture {
-  background: url("/assets/lake-cam--spriig--texture.webp");
 }
 
 /* Previous/Next Arrow Styles */
@@ -3512,10 +3253,6 @@ to keep your styles reusable and consistent.
 
 /* Medium devices (tablets, 768px and up) */
 
-@media (min-width: 768px) {
-  /* TODO: Adjust  layout for tablets */
-}
-
 /* Large devices (desktops, 992px and up) */
 
 /* Switch from mobile to desktop navigation */
@@ -3704,7 +3441,6 @@ to keep your styles reusable and consistent.
   .about {
     max-width: 50rem;
   }
-
 
   .about-grid {
     padding: var(--padding-jumbo);
@@ -3928,9 +3664,8 @@ That’s a wrap, class! 🧑‍🎓✨
   font-weight: 700;
 }
 
-/* H3: subheadings and card titles, plus the subtitle beside the H1 */
-.project-page main h3,
-.project-page .project-description .project-subtitle {
+/* H3: subheadings and card titles */
+.project-page main h3 {
   font-size: var(--type-h3-size);
   font-weight: 600;
   line-height: var(--type-h3-leading);
@@ -3988,6 +3723,13 @@ That’s a wrap, class! 🧑‍🎓✨
   text-transform: none;
 }
 
+/* Body text stops at about 75 characters a line. Allo is narrow, so
+   the wide columns ran past 100 and got hard to read */
+.project-page main p:not(.eyebrow, .big-stat),
+.about-intro p {
+  max-width: 34rem;
+}
+
 /* Subcaption: small print */
 .project-page .comparison-table tbody th span,
 .project-page .footer-fineprint {
@@ -4002,7 +3744,6 @@ That’s a wrap, class! 🧑‍🎓✨
    write the copy in normal case and let this rule set the capitals. */
 .project-page .eyebrow,
 .project-page main h3.caption-heading,
-.project-page .test-plan dt,
 .project-page .comparison-table thead th,
 .project-page .pill,
 .project-page .before-after-label {
@@ -4047,7 +3788,6 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page .max-w-636 { max-width: 39.5rem; }
 .project-page .max-w-650 { max-width: 40.5rem; }
 .project-page .max-w-750 { max-width: 47rem; }
-.project-page .max-w-756 { max-width: 47rem; }
 .project-page .max-w-763 { max-width: 47.5rem; }
 .project-page .max-w-805 { max-width: 50.5rem; }
 .project-page .width-two-thirds > .width-two-thirds {
@@ -4059,9 +3799,6 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page .project-page-problem-tile,
 .project-page .big-stat-card {
   padding: 1.5rem;
-}
-.project-page .test-plan {
-  grid-template-columns: 10.5rem 1fr;
 }
 @media (min-width: 992px) {
   /* 24px gutters between columns; text still starts on the 1300px content edge */
@@ -4091,10 +3828,6 @@ That’s a wrap, class! 🧑‍🎓✨
     padding-left: 2rem;
     padding-right: 2rem;
   }
-  .project-page .caption-row {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
   .project-page .research-split > .section-item:first-child {
     flex: 786 1 0;
   }
@@ -4103,8 +3836,6 @@ That’s a wrap, class! 🧑‍🎓✨
   }
 }
 .project-page .max-w-383 { max-width: 24rem; }
-.project-page .max-w-720 { max-width: 45rem; }
-.project-page .max-w-none { max-width: none; }
 .project-page .left-border-block:has(> .test-plan) {
   padding-left: 1.5rem;
 }
@@ -4187,7 +3918,6 @@ That’s a wrap, class! 🧑‍🎓✨
   }
 }
 
-
 .project-page .background-poba-cream-pattern .eyebrow.eyebrow-poba-large {
   color: #3f3f46;
 }
@@ -4217,10 +3947,6 @@ That’s a wrap, class! 🧑‍🎓✨
   }
   .project-page .poba-split-row > .section-item:last-child {
     flex: 626 1 0;
-  }
-  /* Poba: the two test plans sit 32px apart */
-  .project-page .section-container.poba-test-plans {
-    column-gap: 0.5rem;
   }
 }
 /* Poba audience: three photos hang off the section edges */
@@ -4284,19 +4010,12 @@ That’s a wrap, class! 🧑‍🎓✨
   }
 }
 
-/* Poba test plans: no side rule, heading 24px above the rows */
-.poba-test-block h3 {
-  margin-bottom: 1.5rem;
-}
-
-
 .project-page .eyebrow.monty-eyebrow-large:not(.eyebrow-amber) {
   color: #3f3f46;
 }
 .project-page main p.monty-body-ink {
   color: #09090b;
 }
-
 
 /* Audience: faint grid, dark vignette and a tilted halftone photo */
 .full-width-section.monty-audience {
@@ -4600,71 +4319,6 @@ That’s a wrap, class! 🧑‍🎓✨
   margin-bottom: 1rem;
 }
 
-/* Lumat decision cards: both options and the trade-off sit in one card */
-.lumat-decision-card {
-  padding: 0.5rem;
-  border-radius: 16px;
-  background: #f4f4f5;
-}
-.lumat-decision-options {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  padding: 1.5rem;
-  border-radius: 12px;
-  background: #fff;
-}
-.lumat-decision-options figure {
-  min-width: 0;
-}
-.lumat-decision-options img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 602 / 403;
-  object-fit: cover;
-  object-position: top;
-  border: 1px solid #e4e4e7;
-  border-radius: 8px;
-  transition: box-shadow 400ms ease var(--decision-delay);
-}
-/* Same title and caption as a figure card, so the cards around it match */
-.lumat-decision-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.75rem 1rem 0.5rem;
-}
-.project-page main .lumat-decision-text h3 {
-  margin: 0;
-  color: #262626;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.5rem;
-  letter-spacing: 0;
-  text-transform: none;
-  text-box: normal;
-}
-.project-page main .lumat-decision-text p {
-  margin: 0;
-  color: #262626;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-}
-@media (min-width: 992px) {
-  .lumat-decision-options {
-    flex-direction: row;
-    align-items: center;
-  }
-  .lumat-decision-options figure {
-    flex: 1 1 0;
-  }
-}
-/* A set-aside option on the left tilts the other way */
-.js .is-visible .lumat-decision-options > .decision-set-aside:first-child:not(:hover):not(:focus-within) {
-  rotate: -1.5deg;
-}
-
 /* Lumat decisions: both sketches on one purple grid sheet, as in Poba decision 02; stacked on phones */
 .lumat-decision-sheet {
   display: flex;
@@ -4718,8 +4372,7 @@ That’s a wrap, class! 🧑‍🎓✨
   height: auto;
 }
 @media (max-width: 37.5rem) {
-  .lumat-screen-frame,
-  .lumat-decision-options {
+  .lumat-screen-frame {
     padding: 1rem;
   }
 }
@@ -4802,12 +4455,6 @@ That’s a wrap, class! 🧑‍🎓✨
     text-wrap: pretty;
   }
 }
-
-/* Intro: the subtitle leads the text beside the case study name */
-.project-page aside .project-title + .project-description p.project-subtitle {
-  margin-bottom: 1rem;
-  color: #09090b;
-}
 .project-page aside .section-container:has(> .project-title) {
   align-items: flex-start;
 }
@@ -4821,8 +4468,7 @@ That’s a wrap, class! 🧑‍🎓✨
 /* Variants: .figure-card-dark, -ink, -ink-body (colour only) and             */
 /* .figure-card-note (one sentence with a bold lead-in, no title).            */
 /* -------------------------------------------------------------------------- */
-.figure-card figcaption,
-.lumat-decision-options figcaption {
+.figure-card figcaption {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -4830,22 +4476,16 @@ That’s a wrap, class! 🧑‍🎓✨
   row-gap: 0.25rem;
   padding: 0.75rem 0.5rem 0.5rem;
 }
-.figure-card figcaption > *,
-.lumat-decision-options figcaption > * {
+.figure-card figcaption > * {
   grid-column: 1 / -1;
   margin: 0;
 }
-.figure-card figcaption > .main-caption:has(+ .pill),
-.lumat-decision-options figcaption > .main-caption:has(+ .pill) {
+.figure-card figcaption > .main-caption:has(+ .pill) {
   grid-column: 1;
 }
-.figure-card figcaption > .pill,
-.lumat-decision-options figcaption > .pill {
+.figure-card figcaption > .pill {
   grid-column: 2;
   justify-self: end;
-}
-.lumat-decision-options figcaption {
-  padding-inline: 0;
 }
 @media (min-width: 992px) {
   .project-page .figure-card figcaption {
@@ -4881,20 +4521,11 @@ That’s a wrap, class! 🧑‍🎓✨
 
 /* Card status (Chosen, Set aside, Dropped): plain eyebrow text beside the
    title, no pill background. Chosen is dark, the others grey. */
-.figure-card figcaption > .pill,
-.lumat-decision-options figcaption > .pill {
+.figure-card figcaption > .pill {
   padding: 0;
   border-radius: 0;
   background: none;
   color: #71717b;
-}
-.figure-card figcaption > .pill.pill-black,
-.lumat-decision-options figcaption > .pill.pill-black {
-  background: none;
-  color: #09090b;
-}
-.figure-card-dark figcaption > .pill.pill-black {
-  color: #fff;
 }
 
 /* Intro details, as the Figma meta cards: a heavy label in the light
