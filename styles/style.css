@@ -854,7 +854,7 @@ a.nav-link-primary:hover {
 .work-page .nav-branding-group {
   display: flex;
   padding: var(--nav-pad);
-  background: rgb(2 74 112 / 0.4);
+  background: rgb(2 74 112 / 0.8); /* Deep enough for white tabs over the bright shader */
   border-radius: var(--nav-font); /* 20px on large screens */
   transition: background-color 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -1241,8 +1241,8 @@ a.nav-link-primary:hover {
 }
 .work-project-blue {
   --accent: #00bcff;
-  --btn-top: #5cd6ff;
-  --btn-bottom: #0094e6;
+  --btn-top: #00bcff;
+  --btn-bottom: #00bcff;
   --btn-ink: var(--neutral-950); /* White was too faint on the light blue */
   --btn-glow: rgba(0, 148, 230, 0.35);
 }
@@ -1662,7 +1662,7 @@ a.nav-link-primary:hover {
 }
 
 .about-panel-courses {
-  --panel-title: var(--purple-300);
+  --panel-title: var(--pink-300);
   --panel-line: var(--violet-400);
   background:
     url("/assets/lake-cam--about--glow-purple.webp") right -56px top -16px / 376px no-repeat,
@@ -3351,7 +3351,7 @@ to keep your styles reusable and consistent.
   /* Same dark glass as the phone bar, so the white tabs stay readable
      over the bright yellow and green heroes */
   .project-page .nav-branding-group {
-    background: rgb(9 9 11 / 0.55);
+    background: rgb(9 9 11 / 0.65);
   }
   
   .project-hero-image {

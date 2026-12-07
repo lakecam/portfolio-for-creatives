@@ -45,7 +45,7 @@
   padding: var(--nav-pad);
   list-style: none;
   border-radius: var(--nav-font);
-  background: rgb(2 74 112 / 0.4);
+  background: rgb(2 74 112 / 0.8);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   transform-origin: top center;
