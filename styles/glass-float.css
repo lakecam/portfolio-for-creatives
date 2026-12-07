@@ -1,0 +1,98 @@
+/* ------------------------------------------------------------------- */
+/* Glass Float                                                         */
+/* Frosted glass icons that bob in the empty space beside a section.   */
+/* Visitors can pick them up and drop them anywhere.                   */
+/* Icons from Nucleo (nucleoapp.com), recoloured in Monty yellow.      */
+/* Needs glass-float.js. Safely delete this file if unused.            */
+/* ------------------------------------------------------------------- */
+
+.full-width-section:has(> .glass-float-layer) {
+  position: relative;
+}
+
+.glass-float-layer {
+  display: none;
+}
+
+/* Only where the margins are wide enough to hold them */
+@media (min-width: 1280px) {
+  .glass-float-layer {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+
+/* --size is the icon's width at a 1728px wide window; it shrinks with the window */
+.glass-float {
+  position: absolute;
+  --width: min(calc(var(--size) * 1px), calc(var(--size) * 0.0579vw));
+  width: var(--width);
+  height: auto;
+  margin: calc(var(--width) / -2) 0 0 calc(var(--width) / -2);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 5px 12px rgb(140 133 26 / 0.18));
+  transform: rotate(var(--tilt, 0deg));
+  animation: glass-float var(--float-time, 6s) ease-in-out var(--float-delay, 0s) infinite;
+}
+
+.background-black .glass-float {
+  filter: drop-shadow(0 5px 12px rgb(140 133 26 / 0.35));
+}
+
+/* Icons out in the side margins need the full width */
+@media (max-width: 1599px) {
+  .glass-float-edge {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .glass-float:hover {
+    animation:
+      glass-float var(--float-time, 6s) ease-in-out var(--float-delay, 0s) infinite,
+      glass-jiggle 0.6s ease-in-out infinite;
+  }
+}
+
+.glass-float.is-dragging {
+  cursor: grabbing;
+  animation-play-state: paused;
+}
+
+@keyframes glass-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(calc(var(--tilt, 0deg) - 1deg));
+  }
+  50% {
+    transform: translateY(var(--bob, -10px)) rotate(calc(var(--tilt, 0deg) + 2deg));
+  }
+}
+
+@keyframes glass-jiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+    scale: 1.05;
+  }
+  25% {
+    rotate: 5deg;
+  }
+  75% {
+    rotate: -5deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-float,
+  .glass-float:hover {
+    animation: none;
+  }
+}
