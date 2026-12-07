@@ -78,6 +78,14 @@ if (switcher) {
     const overFooter = footer && footer.getBoundingClientRect().top < window.innerHeight - 40;
 
     const shown = clearOfDetails && !overFooter;
+
+    // The preview pictures only load once the pill first shows
+    if (shown) {
+      switcher.querySelectorAll("img[data-src]").forEach((img) => {
+        img.src = img.dataset.src;
+        img.removeAttribute("data-src");
+      });
+    }
     switcher.classList.toggle("is-shown", shown);
     if (blur) blur.classList.toggle("is-shown", shown);
 

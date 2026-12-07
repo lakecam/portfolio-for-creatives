@@ -287,8 +287,16 @@
           document.getElementById("footer-placeholder").innerHTML = data;
           document.getElementById("copyright-years").textContent = new Date().getFullYear();
           
-          // Needed for the footer clouds
-          import("/js/cloud-atlas.js");
+          // Needed for the footer clouds. They load once the footer is close,
+          // so three.js doesn't slow down the top of the page
+          const footer = document.getElementById("footer-placeholder");
+          const cloudObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+              cloudObserver.disconnect();
+              import("/js/cloud-atlas.js");
+            }
+          }, { rootMargin: "100% 0px" });
+          cloudObserver.observe(footer);
         });
     </script>
 

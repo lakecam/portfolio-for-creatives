@@ -588,8 +588,9 @@ function startDisplacementBackground(host) {
   device.alt = "";
   device.decoding = "async";
   if (host.dataset.displacementDeviceSrcset) {
-    device.srcset = host.dataset.displacementDeviceSrcset;
+    // Sizes goes first, or the browser fetches the biggest file before it knows
     device.sizes = still.sizes;
+    device.srcset = host.dataset.displacementDeviceSrcset;
   }
   device.src = deviceSrc;
 

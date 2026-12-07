@@ -2084,8 +2084,9 @@ function startClothBackground(host) {
   device.alt = "";
   device.decoding = "async";
   if (host.dataset.clothDeviceSrcset) {
-    device.srcset = host.dataset.clothDeviceSrcset;
+    // Sizes goes first, or the browser fetches the biggest file before it knows
     device.sizes = still.sizes;
+    device.srcset = host.dataset.clothDeviceSrcset;
   }
   device.src = deviceSrc;
 
