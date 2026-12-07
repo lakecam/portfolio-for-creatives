@@ -735,6 +735,13 @@ a.nav-link-primary:hover {
   background: var(--color-bg-hero-fallback); /* Shown if the browser can't run the shader */
 }
 
+/* Case study heroes show their own colour while the big hero image loads,
+   instead of a black screen */
+.project-lumat .hero { background: #b9f350; }
+.project-monty .hero { background: #fdfb43; }
+.project-poba .hero { background: #0a60b7; }
+.project-spriig .hero { background: #fd6b00; }
+
 .work-page .hero-headline,
 .work-page .hero-header a.nav-link-primary {
   color: var(--color-text-on-hero);
@@ -2834,7 +2841,10 @@ a.nav-link-primary:hover {
   background: var(--amber-200);
 }
 .background-poba-audience {
-  background: url("/assets/lake-cam--poba--audience--background.webp") center / cover;
+  /* A light dark wash over the photo so the white text stays readable */
+  background:
+    linear-gradient(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.3)),
+    url("/assets/lake-cam--poba--audience--background.webp") center / cover;
   color: #fff;
 }
 .background-poba-cream {
@@ -4531,7 +4541,7 @@ That’s a wrap, class! 🧑‍🎓✨
 /* Intro details, as the Figma meta cards: a heavy label in the light
    neutral over a regular value */
 .project-page aside .project-description.col-5 .eyebrow {
-  color: var(--neutral-400);
+  color: var(--neutral-500); /* 400 was too faint on white */
   font-weight: 800;
 }
 .project-page aside .project-description.col-5 p {
