@@ -2,10 +2,11 @@
    Lazy Video
    ----------------------------------------------------------------
    Videos with a data-src only start downloading once they come
-   near the screen. Until then the poster image shows, so the page
-   looks the same but loads faster.
+   near the screen, and so does a poster in data-poster. The poster
+   shows until the video plays, so the page looks the same but
+   loads faster.
 
-   Usage: <video data-src="clip.mp4" poster="clip.webp" autoplay muted loop playsinline>
+   Usage: <video data-src="clip.mp4" data-poster="clip.webp" autoplay muted loop playsinline>
 ---------------------------------------------------------------- */
 
 const lazyVideos = document.querySelectorAll("video[data-src]");
@@ -16,6 +17,10 @@ const videoObserver = new IntersectionObserver(
       if (!entry.isIntersecting) return;
 
       const video = entry.target;
+      if (video.dataset.poster) {
+        video.poster = video.dataset.poster;
+        video.removeAttribute("data-poster");
+      }
       video.src = video.dataset.src;
       video.removeAttribute("data-src");
       videoObserver.unobserve(video);

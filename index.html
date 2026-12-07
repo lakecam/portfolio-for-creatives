@@ -310,7 +310,10 @@
     ></script>
     <script defer src="./js/button-045.js"></script>
     <script defer src="./js/logo-loader.js"></script>
-    <script type="module" src="./js/hero-shader.js"></script>
+    <script>
+      // The shader library is a big download, so it waits until the page has loaded
+      window.addEventListener("load", () => import("./js/hero-shader.js"));
+    </script>
 
     <script defer src="/js/sticky-nav.js"></script>
     <script defer src="/js/mobile-nav.js"></script>
