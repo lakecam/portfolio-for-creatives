@@ -1,9 +1,9 @@
 /* ------------------------------------------------------------------- */
 /* Mobile Nav                                                           */
-/* Past the phone breakpoint the tab bar is swapped for a hamburger    */
-/* button, so the logo never has to shrink to make room for the tabs.  */
-/* Needs js/mobile-nav.js. Without it the button does nothing and the  */
-/* menu sits open as a plain list, still fine for a screen reader.     */
+/* On phones the tab bar is swapped for a hamburger that opens a       */
+/* full-screen glass menu with big sliding links.                      */
+/* Adapted from Osmo Supply's Bold Full Screen Navigation.             */
+/* Needs js/mobile-nav.js. Desktop never shows any of it.              */
 /* ------------------------------------------------------------------- */
 
 .nav-hamburger-item {
@@ -13,76 +13,68 @@
   pointer-events: auto;
 }
 
+/* --------------------------------- Hamburger --------------------------------- */
+
 .nav-hamburger {
   position: relative;
-  width: var(--nav-height); /* 44px or more, the same height as the logo row */
-  height: var(--nav-height);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.75rem; /* 44px tap target */
+  height: 2.75rem;
   padding: 0;
   border: none;
-  border-radius: var(--nav-font);
-  background: rgb(9 9 11 / 0.6); /* Dark enough for the white bars on any hero */
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  cursor: pointer;
-  transition: background-color 200ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-/* On the dark scrolled bar the button needs no glass of its own */
-.hero-header.is-scrolled .nav-hamburger {
   background: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  color: var(--color-text-on-hero);
+  font: inherit;
+  cursor: pointer;
+  overflow: hidden;
 }
 
-.nav-hamburger:active {
-  background: rgb(9 9 11 / 0.75);
+/* Dark bars on the heroes that use the dark logo, so they match it */
+.nav-branding:has(img[src*="lake-dark"]) .nav-hamburger {
+  color: #09090b;
+}
+
+/* White on the dark scrolled bar and on the open menu */
+.hero-header.is-scrolled .nav-hamburger,
+[data-navigation-status="active"] .nav-hamburger {
+  color: #ffffff;
 }
 
 .nav-hamburger-bar {
   position: absolute;
-  left: 50%;
-  width: 1.125rem;
+  width: 1.75rem;
   height: 0.125rem;
-  margin-left: -0.5625rem;
-  border-radius: 0.125rem;
-  background: #ffffff;
+  background-color: currentColor;
+  transform: translate(0, 0) rotate(0.001deg);
   transition:
-    translate 160ms cubic-bezier(0.23, 1, 0.32, 1),
-    rotate 160ms cubic-bezier(0.23, 1, 0.32, 1),
-    opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    transform 0.5s cubic-bezier(0.7, 0, 0.3, 1),
+    background-color 0.3s;
 }
 
 .nav-hamburger-bar:nth-child(1) {
-  top: calc(50% - 0.375rem);
-  translate: 0 -50%;
-}
-
-.nav-hamburger-bar:nth-child(2) {
-  top: 50%;
-  translate: 0 -50%;
+  transform: translate(0, -0.45rem) scale(1, 1) rotate(0.001deg);
 }
 
 .nav-hamburger-bar:nth-child(3) {
-  top: calc(50% + 0.375rem);
-  translate: 0 -50%;
+  transform: translate(0, 0.45rem) scale(1, 1) rotate(0.001deg);
 }
 
-/* The three bars meet in the middle and open into an X */
-.nav-hamburger[aria-expanded="true"] .nav-hamburger-bar:nth-child(1) {
-  translate: 0 calc(0.375rem - 50%);
-  rotate: 45deg;
+/* Open: the middle bar slides out and the other two cross */
+[data-navigation-status="active"] .nav-hamburger-bar:nth-child(1) {
+  transform: translate(0, 0) rotate(45deg) scale(1, 1);
 }
 
-.nav-hamburger[aria-expanded="true"] .nav-hamburger-bar:nth-child(2) {
-  opacity: 0;
+[data-navigation-status="active"] .nav-hamburger-bar:nth-child(2) {
+  transform: translate(-150%, 0) rotate(0.001deg) scale(1, 1);
 }
 
-.nav-hamburger[aria-expanded="true"] .nav-hamburger-bar:nth-child(3) {
-  translate: 0 calc(-0.375rem - 50%);
-  rotate: -45deg;
+[data-navigation-status="active"] .nav-hamburger-bar:nth-child(3) {
+  transform: translate(0, 0) rotate(-45deg) scale(1, 1);
 }
 
-/* White ring with a dark edge, so it shows on the yellow and white heroes too */
+/* White ring with a dark edge, so it shows on every hero */
 .nav-hamburger:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 2px;
@@ -90,7 +82,6 @@
 }
 
 @media (max-width: 37.5rem) {
-  /* The panel hangs off the whole bar, under the button on the right */
   .work-page .nav-branding {
     column-gap: 0;
   }
@@ -100,76 +91,123 @@
     padding: 0;
   }
 
+  /* Logo and button sit above the menu */
   .nav-hamburger-item {
     display: block;
+    position: relative;
+    z-index: 2;
     margin-left: auto;
   }
 
-  /* The tab bar becomes a dark glass panel under the button. It keeps its
-     own dark fill on every page and when scrolled, so the labels always read */
-  .work-page .hero-header .nav-branding .nav-branding-group {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    z-index: 1;
-    flex-direction: column;
-    align-items: stretch;
-    width: 11.5rem;
-    margin-top: 0.5rem;
-    padding: 0.375rem;
-    border-radius: var(--nav-font);
-    background: rgb(9 9 11 / 0.78);
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.08),
-      0 12px 32px rgb(0 0 0 / 0.28);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
-    transform-origin: top right;
-    translate: 0 -6px;
-    scale: 0.97;
-    visibility: hidden;
-    opacity: 0;
-    transition:
-      opacity 130ms ease-in,
-      visibility 0s linear 130ms,
-      translate 130ms ease-in,
-      scale 130ms ease-in;
+  .work-page .nav-branding-logo {
+    position: relative;
+    z-index: 2;
   }
 
-  .work-page .hero-header .nav-branding.is-menu-open .nav-branding-group {
-    visibility: visible;
+  .work-page [data-navigation-status="active"] .nav-branding-logo img {
+    filter: brightness(0) invert(1);
     opacity: 1;
-    translate: 0 0;
-    scale: 1;
+  }
+
+  /* --------------------------------- Tile --------------------------------- */
+
+  /* The tab bar becomes a full-screen sheet of frosted glass that wipes down */
+  .work-page .hero-header .nav-branding .nav-branding-group {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    border-radius: 0;
+    background: rgb(9 9 11 / 0.55);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    backdrop-filter: blur(24px) saturate(1.4);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
+    visibility: hidden;
     transition:
-      opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),
-      visibility 0s,
-      translate 200ms cubic-bezier(0.23, 1, 0.32, 1),
-      scale 200ms cubic-bezier(0.23, 1, 0.32, 1);
+      clip-path 1s cubic-bezier(0.9, 0, 0.1, 1),
+      visibility 0s linear 1s;
+  }
+
+  .work-page .hero-header [data-navigation-status="active"] .nav-branding-group {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    visibility: visible;
+    transition:
+      clip-path 1s cubic-bezier(0.9, 0, 0.1, 1),
+      visibility 0s;
   }
 
   .work-page .hero-header .nav-branding-group .nav-branding-item {
+    display: flex;
+    justify-content: center;
     padding: 0;
+    overflow: hidden;
   }
 
-  /* Full-width rows, 44px tall, left-aligned, instead of the desktop pill of tabs */
+  /* The case study list under Work stays a desktop thing */
+  .work-page .hero-header .nav-branding-group .work-menu {
+    display: none;
+  }
+
+  /* Big links that slide up into place, one after another */
   .work-page .hero-header .nav-branding-group a.nav-link-primary {
-    width: 100%;
-    height: 2.75rem;
-    padding: 0 0.875rem;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    border-radius: calc(var(--nav-font) * 0.7);
-    font-size: 1rem;
-    color: #ffffff;
+    display: block;
+    width: auto;
+    height: auto;
+    padding: 0 0.075em;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: #f4f4f4;
+    font-size: calc(4vw + 4vh);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
     text-box: normal;
+    transform: translateY(100%) rotate(5deg);
+    transition: transform 0.75s cubic-bezier(0.7, 0, 0.3, 1);
+  }
+
+  .work-page .hero-header .nav-branding-group a.nav-link-primary::before,
+  .work-page .hero-header .nav-branding-group a.nav-link-primary::after {
+    display: none; /* No tab glow on the big links */
+  }
+
+  .work-page .hero-header .nav-branding-group a.nav-link-primary[aria-current="page"] {
+    color: var(--nav-current, #fffc3f);
+  }
+
+  .work-page .hero-header .nav-branding-group > .nav-branding-item:nth-child(1) a.nav-link-primary { transition-delay: 0.15s; }
+  .work-page .hero-header .nav-branding-group > .nav-branding-item:nth-child(2) a.nav-link-primary { transition-delay: 0.1s; }
+  .work-page .hero-header .nav-branding-group > .nav-branding-item:nth-child(3) a.nav-link-primary { transition-delay: 0.05s; }
+  .work-page .hero-header .nav-branding-group > .nav-branding-item:nth-child(4) a.nav-link-primary { transition-delay: 0s; }
+
+  .work-page .hero-header [data-navigation-status="active"] .nav-branding-group a.nav-link-primary {
+    transform: translateY(0%) rotate(0.001deg);
+  }
+
+  .work-page .hero-header [data-navigation-status="active"] .nav-branding-group > .nav-branding-item:nth-child(1) a.nav-link-primary { transition-delay: 0.3s; }
+  .work-page .hero-header [data-navigation-status="active"] .nav-branding-group > .nav-branding-item:nth-child(2) a.nav-link-primary { transition-delay: 0.35s; }
+  .work-page .hero-header [data-navigation-status="active"] .nav-branding-group > .nav-branding-item:nth-child(3) a.nav-link-primary { transition-delay: 0.4s; }
+  .work-page .hero-header [data-navigation-status="active"] .nav-branding-group > .nav-branding-item:nth-child(4) a.nav-link-primary { transition-delay: 0.45s; }
+
+  .work-page .hero-header .nav-branding-group a.nav-link-primary:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
   }
 }
 
+/* The current page's link takes the project's highlight colour */
+.project-lumat { --nav-current: #bbf451; }
+.project-poba { --nav-current: #f2b9ff; }
+.project-spriig { --nav-current: #fcb48a; }
+
 @media (prefers-reduced-motion: reduce) {
   .nav-hamburger-bar,
-  .work-page .nav-branding-group {
+  .work-page .hero-header .nav-branding .nav-branding-group,
+  .work-page .hero-header .nav-branding-group a.nav-link-primary {
     transition: none;
   }
 }
