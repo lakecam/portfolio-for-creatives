@@ -128,3 +128,53 @@
   min-width: calc(100% + 2px);
   min-height: calc(100% + 2px);
 }
+
+/* Capstone placeholder: the same page with a sign instead of the 404,
+   over a pink grid (see shape-grid.css) */
+/* The sign sits in the top half so the letters pile up under it */
+.capstone-page .section-resource {
+  justify-content: flex-start;
+  padding-top: clamp(7rem, 22svh, 13rem);
+  isolation: isolate;
+  --grid-line: rgb(251 100 182 / 0.14);
+  --grid-hover: var(--pink-400);
+  --grid-cell: clamp(36px, 4vw, 64px);
+}
+
+.capstone-page .shape-grid-canvas {
+  z-index: -1;
+}
+
+.capstone-sign {
+  position: relative;
+  z-index: 0;
+  text-align: center;
+  user-select: none;
+}
+
+.capstone-eyebrow {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neutral-400);
+}
+
+.capstone-title {
+  margin: 0;
+  font-family: var(--font-hero);
+  font-size: clamp(3.5rem, 9vw, 8.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--pink-400);
+  text-wrap: balance;
+}
+
+.capstone-note {
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
+  color: var(--neutral-400);
+}

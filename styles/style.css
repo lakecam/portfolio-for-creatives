@@ -1254,6 +1254,39 @@ a.nav-link-primary:hover {
   --btn-glow: rgba(173, 236, 64, 0.4);
 }
 
+.work-project-pink {
+  --accent: var(--pink-400);
+  --btn-top: var(--pink-300);
+  --btn-bottom: var(--pink-400);
+  --btn-ink: var(--neutral-950);
+  --btn-glow: rgba(251, 100, 182, 0.4);
+}
+
+/* Capstone tile: a pink grid with a sign until the case study is ready */
+.capstone-tile {
+  background: var(--pink-400);
+  --grid-line: rgb(255 255 255 / 0.28);
+  --grid-cell: clamp(28px, 3.6vw, 52px);
+}
+
+.capstone-tile-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  translate: -50% -50%;
+  white-space: nowrap;
+  padding: 0.75rem 1.5rem;
+  border-radius: 100em;
+  background: var(--neutral-950);
+  color: var(--pink-300);
+  font-family: var(--font-accent);
+  font-size: clamp(0.75rem, 1.2vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 /* The tile is a window: it stays still while the image moves up to it */
 .work-project-tile {
   grid-column: 1 / -1;

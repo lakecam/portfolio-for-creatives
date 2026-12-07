@@ -14,7 +14,7 @@ function initFalling2DMatterJS() {
   const canvasWidth = canvas.clientWidth + 2;
   const canvasHeight = canvas.clientHeight + 2;
   const canvasWallDepth = canvasWidth / 4;
-  const smileyAmount = 15; // Amount of objects added to the canvas
+  const smileyAmount = Number(canvas.dataset.letters) || 15; // Amount of objects, data-letters can change it
   const smileySize = canvasWidth / 7.5; // Size of objects
   const smileySizeTexture = 256; // Size of object texture in pixels
   const smileySizeScale = smileySize / smileySizeTexture;

@@ -25,12 +25,13 @@
     <link rel="preload" href="/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./styles/primitive.css" />
     <link rel="stylesheet" href="./styles/button-045.css" />
-    <link rel="stylesheet" href="./styles/style.css?v=20261212" />
+    <link rel="stylesheet" href="./styles/style.css?v=20261214" />
     <link rel="stylesheet" href="./styles/work-menu.css" />
     <link rel="stylesheet" href="./styles/mobile-nav.css" />
     <link rel="stylesheet" href="./styles/hero-shader.css" />
     <link rel="stylesheet" href="./styles/tab-glow.css" />
     <link rel="stylesheet" href="./styles/logo-loader.css" />
+    <link rel="stylesheet" href="./styles/shape-grid.css" />
 
     <script type="application/ld+json">
       {
@@ -121,6 +122,13 @@
                       <img class="work-menu-picture" src="/assets/lake-cam--spriig--menu-thumb.webp" alt="" />
                       <span>Spriig</span>
                       <span class="work-menu-kind">Web and 3D</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/work/capstone" class="work-menu-link">
+                      <img class="work-menu-picture" src="/assets/lake-cam--capstone--menu-thumb.webp" alt="" />
+                      <span>Capstone</span>
+                      <span class="work-menu-kind">In progress</span>
                     </a>
                   </li>
                 </ul>
@@ -262,6 +270,35 @@
         </div>
       </article>
 
+      <!-- PROJECT 5: capstone, still being built -->
+      <article class="work-project work-project-pink">
+        <div class="work-project-tile">
+          <a href="/work/capstone" aria-label="Capstone: under construction">
+            <div class="work-project-tile-hero capstone-tile" data-shape-grid aria-hidden="true">
+              <span class="capstone-tile-label">Under construction</span>
+            </div>
+          </a>
+        </div>
+        <div class="work-project-meta">
+          <h3 class="work-project-title">Capstone</h3>
+          <p class="work-project-date">In progress</p>
+        </div>
+        <div class="work-project-body">
+          <p class="work-project-summary">
+            My capstone project, still being built. The case study goes up here once it's done.
+          </p>
+          <a
+            class="work-project-link button-045"
+            data-button-045=""
+            href="/work/capstone"
+            aria-label="See work: Capstone, under construction"
+            ><span class="button-045__inner" data-button-045-inner=""
+              ><span class="button-045__text">See Work</span></span
+            ></a
+          >
+        </div>
+      </article>
+
       <!-- K and X under the last project -->
       <div class="work-about">
         <canvas class="work-shape work-shape-k" aria-hidden="true"></canvas>
@@ -318,6 +355,7 @@
     <script defer src="/js/sticky-nav.js"></script>
     <script defer src="/js/mobile-nav.js"></script>
     <script defer src="/js/work-menu.js"></script>
+    <script defer src="/js/shape-grid.js"></script>
     <script defer src="./js/logo-pulse.js"></script>
   </body>
 </html>

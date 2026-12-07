@@ -1,0 +1,21 @@
+/* ------------------------------------------------------------------- */
+/* Shape Grid                                                          */
+/* A drifting square grid that lights up under the mouse. The canvas   */
+/* fills its box, so give the box a size and a background colour.      */
+/* Needs shape-grid.js. Safely delete this file if unused.             */
+/* ------------------------------------------------------------------- */
+
+[data-shape-grid] {
+  --grid-line: rgb(255 255 255 / 0.3);
+  --grid-hover: #ffffff;
+  --grid-cell: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.shape-grid-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
