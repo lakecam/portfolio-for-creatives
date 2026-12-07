@@ -1269,6 +1269,25 @@ a.nav-link-primary:hover {
   --grid-cell: clamp(28px, 3.6vw, 52px);
 }
 
+/* Sign in the strip above the screen, so the tile reads as a placeholder */
+.capstone-tile-label {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  z-index: 2;
+  translate: -50% -50%;
+  white-space: nowrap;
+  padding: 0.5rem 1.25rem;
+  border-radius: 100em;
+  background: var(--neutral-950);
+  color: var(--pink-300);
+  font-family: var(--font-accent);
+  font-size: clamp(0.6875rem, 1vw, 0.875rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 /* The app screen sits on the grid and runs off the bottom, like the other tiles */
 .capstone-tile-screen {
   position: absolute;
