@@ -25,27 +25,17 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: var(--color-text-on-hero);
+  color: #ffffff; /* Always sits on the dark glass bar */
   font: inherit;
   cursor: pointer;
   overflow: hidden;
 }
 
-/* Dark bars on the heroes that use the dark logo, so they match it */
-.nav-branding:has(img[src*="lake-dark"]) .nav-hamburger {
-  color: #09090b;
-}
-
-/* White on the dark scrolled bar and on the open menu */
-.hero-header.is-scrolled .nav-hamburger,
-[data-navigation-status="active"] .nav-hamburger {
-  color: #ffffff;
-}
-
 .nav-hamburger-bar {
   position: absolute;
-  width: 1.75rem;
-  height: 0.125rem;
+  width: 1.375rem;
+  height: 0.25rem;
+  border-radius: 0.0625rem; /* Same soft corner as the logo's blocks */
   background-color: currentColor;
   transform: translate(0, 0) rotate(0.001deg);
   transition:
@@ -54,11 +44,11 @@
 }
 
 .nav-hamburger-bar:nth-child(1) {
-  transform: translate(0, -0.45rem) scale(1, 1) rotate(0.001deg);
+  transform: translate(0, -0.4375rem) scale(1, 1) rotate(0.001deg);
 }
 
 .nav-hamburger-bar:nth-child(3) {
-  transform: translate(0, 0.45rem) scale(1, 1) rotate(0.001deg);
+  transform: translate(0, 0.4375rem) scale(1, 1) rotate(0.001deg);
 }
 
 /* Open: the middle bar slides out and the other two cross */
@@ -86,6 +76,22 @@
     column-gap: 0;
   }
 
+  /* Logo and button always sit on the dark glass bar, the same one the
+     desktop nav slides into once the page scrolls */
+  .work-page .hero-header .nav-branding {
+    margin: calc(var(--nav-pad) * -1) calc(var(--nav-pad) * -1) calc(var(--nav-pad) * -1) calc(var(--nav-height) * -0.3);
+    padding: var(--nav-pad) var(--nav-pad) var(--nav-pad) calc(var(--nav-height) * 0.3);
+  }
+
+  .work-page .hero-header .nav-branding::before {
+    opacity: 1;
+  }
+
+  .work-page .hero-header .nav-branding-logo img {
+    filter: brightness(0) invert(1);
+    opacity: 1;
+  }
+
   .work-page .nav-branding > .nav-branding-item {
     position: static;
     padding: 0;
@@ -102,11 +108,6 @@
   .work-page .nav-branding-logo {
     position: relative;
     z-index: 2;
-  }
-
-  .work-page [data-navigation-status="active"] .nav-branding-logo img {
-    filter: brightness(0) invert(1);
-    opacity: 1;
   }
 
   /* --------------------------------- Tile --------------------------------- */
@@ -162,8 +163,8 @@
     box-shadow: none;
     color: #f4f4f4;
     font-size: calc(4vw + 4vh);
-    font-weight: 400;
-    letter-spacing: -0.04em;
+    font-weight: 600; /* Same weight as the desktop tabs */
+    letter-spacing: -0.03em;
     line-height: 1.1;
     text-box: normal;
     transform: translateY(100%) rotate(5deg);
