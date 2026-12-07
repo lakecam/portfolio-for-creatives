@@ -152,16 +152,6 @@
   user-select: none;
 }
 
-.capstone-eyebrow {
-  margin: 0 0 1.5rem;
-  font-family: var(--font-accent);
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--neutral-400);
-}
-
 .capstone-title {
   margin: 0;
   font-family: var(--font-hero);
