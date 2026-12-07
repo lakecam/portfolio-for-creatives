@@ -78,12 +78,18 @@
 
   /* Logo and button always sit on the dark glass bar, the same one the
      desktop nav slides into once the page scrolls */
+  /* Same gap to the screen edge on both sides, and the hamburger's bars
+     sit as far in from the right as the logo does from the left
+     (the button is wider than its bars, so it gets less padding) */
   .work-page .hero-header .nav-branding {
-    margin: calc(var(--nav-pad) * -1) calc(var(--nav-pad) * -1) calc(var(--nav-pad) * -1) calc(var(--nav-height) * -0.3);
-    padding: var(--nav-pad) var(--nav-pad) var(--nav-pad) calc(var(--nav-height) * 0.3);
+    margin: calc(var(--nav-pad) * -1) -0.75rem;
+    padding: var(--nav-pad) 0.1875rem var(--nav-pad) 0.875rem;
   }
 
+  /* A little darker than the desktop bar so the white logo and
+     button stay readable over the bright yellow Monty hero */
   .work-page .hero-header .nav-branding::before {
+    background-color: rgb(9 9 11 / 0.55);
     opacity: 1;
   }
 
@@ -204,6 +210,14 @@
 .project-lumat { --nav-current: #bbf451; }
 .project-poba { --nav-current: #f2b9ff; }
 .project-spriig { --nav-current: #fcb48a; }
+
+/* High contrast mode drops background colours, which would hide the bars */
+@media (forced-colors: active) {
+  .nav-hamburger-bar {
+    background-color: ButtonText;
+    forced-color-adjust: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .nav-hamburger-bar,
