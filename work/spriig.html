@@ -34,7 +34,7 @@
     <link rel="stylesheet" href="/styles/project-switcher.css" />
     <link rel="stylesheet" href="/styles/cloth-background.css" />
     <link rel="stylesheet" href="/styles/lazy-video.css" />
-    <link rel="stylesheet" href="/styles/playground-3d.css" />
+    <link rel="stylesheet" href="/styles/playground-3d.css?v=20261207" />
   </head>
 
   <body class="work-page project-page project-1 project-spriig">
@@ -661,19 +661,17 @@
               <figure class="figure-card figure-card-ink figure-card-ink-body">
                 <model-viewer
                   class="playground-3d"
-                  src="/assets/lake-cam--spriig--playground-3d.glb?v=20261207"
+                  src="/assets/lake-cam--spriig--playground-3d.glb?v=20261207b"
                   alt="3D model of the Spriig playground: a round deck, a bridge to the UFO pod on its legs, a long ramp and the rubber safety surface, set among trees on the grass"
                   camera-controls
                   disable-zoom
                   touch-action="pan-y"
                   loading="lazy"
-                  camera-orbit="35deg 64deg 34m"
+                  camera-target="-1.5m 2m 0m"
+                  camera-orbit="0deg 80deg 22m"
                   min-camera-orbit="auto 0deg 1.5m"
                   max-camera-orbit="auto 90deg 60m"
-                  environment-image="/assets/lake-cam--spriig--playground-3d-light.hdr"
                   tone-mapping="neutral"
-                  exposure="0.85"
-                  shadow-intensity="1"
                   interaction-prompt="none"
                 >
                   <span class="playground-3d-hint" aria-hidden="true">Drag to turn, right-drag to move, double-click to focus</span>

@@ -36,7 +36,7 @@ document.querySelectorAll(".playground-3d").forEach((viewer) => {
       const { x, y, z } = hit.position;
       viewer.cameraTarget = `${x}m ${y}m ${z}m`;
     } else {
-      viewer.cameraTarget = "auto auto auto";
+      viewer.cameraTarget = viewer.getAttribute("camera-target");
       viewer.cameraOrbit = viewer.getAttribute("camera-orbit");
     }
   });

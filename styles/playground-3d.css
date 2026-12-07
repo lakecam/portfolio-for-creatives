@@ -3,7 +3,8 @@
 /* The Spriig playground model inside a figure card. Drag to turn it,  */
 /* click then scroll (or pinch) to zoom. Uses the model-viewer         */
 /* library, loaded from cdnjs on the Spriig page.                      */
-/* Lit by the Courtyard HDRI by Greg Zaal, Poly Haven (CC0).           */
+/* The light is baked into the model, so the sky here is only a        */
+/* backdrop.                                                           */
 /* Needs playground-3d.js. Safely delete this file if unused.          */
 /* ------------------------------------------------------------------- */
 
@@ -13,8 +14,8 @@
   height: auto; /* model-viewer sets a fixed height by default */
   aspect-ratio: 1320 / 825; /* Same shape as the renders below it */
   border-radius: 12px;
-  background: #e7e2d8;
-  --poster-color: #e7e2d8;
+  background: linear-gradient(#cfd8e2, #eef0ee 70%);
+  --poster-color: transparent;
   cursor: grab;
 }
 
