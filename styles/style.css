@@ -1269,22 +1269,16 @@ a.nav-link-primary:hover {
   --grid-cell: clamp(28px, 3.6vw, 52px);
 }
 
-.capstone-tile-label {
+/* The app screen sits on the grid and runs off the bottom, like the other tiles */
+.capstone-tile-screen {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 16%;
+  left: 7%;
   z-index: 1;
-  translate: -50% -50%;
-  white-space: nowrap;
-  padding: 0.75rem 1.5rem;
-  border-radius: 100em;
-  background: var(--neutral-950);
-  color: var(--pink-300);
-  font-family: var(--font-accent);
-  font-size: clamp(0.75rem, 1.2vw, 1rem);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  width: 86%;
+  height: auto;
+  border-radius: clamp(0.75rem, 1.4vw, 1.25rem);
+  box-shadow: 0 1.5rem 4rem rgb(80 7 36 / 0.35);
 }
 
 /* The tile is a window: it stays still while the image moves up to it */
