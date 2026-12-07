@@ -1,6 +1,10 @@
 /* ----------------------------------------------------------------
    Playground 3D
    ----------------------------------------------------------------
+   The 3D viewer (model-viewer) is a big script, so it only loads
+   once the model comes near the screen. Until then the card shows
+   a still render of the same view.
+
    Scrolling over the model would zoom it instead of moving down the
    page. So zoom starts off, turns on once the model is clicked or
    tapped, and turns off again when the pointer leaves it.
@@ -12,7 +16,28 @@
      • CSS: styles/playground-3d.css
 ---------------------------------------------------------------- */
 
-document.querySelectorAll(".playground-3d").forEach((viewer) => {
+const viewerScript = "https://cdnjs.cloudflare.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js";
+const viewers = document.querySelectorAll(".playground-3d");
+
+const viewerObserver = new IntersectionObserver(
+  (entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+
+    const script = document.createElement("script");
+    script.type = "module";
+    script.src = viewerScript;
+    document.head.append(script);
+    viewerObserver.disconnect();
+  },
+  {
+    // Starts loading a screen ahead so it's ready by the time it's seen
+    rootMargin: "100% 0px",
+  },
+);
+
+viewers.forEach((viewer) => {
+  viewerObserver.observe(viewer);
+
   const zoomOn = () => {
     viewer.removeAttribute("disable-zoom");
     viewer.classList.add("is-zooming");
