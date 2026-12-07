@@ -1,12 +1,21 @@
 /* ------------------------------------------------------------------- */
 /* Playground 3D                                                       */
-/* The Spriig playground model inside a figure card. Drag to turn it,  */
+/* The Spriig playground model, set straight on the page with no card  */
+/* around it so it reads as an object, not a picture. Drag to turn it, */
 /* click then scroll (or pinch) to zoom. Uses the model-viewer         */
 /* library, loaded from cdnjs on the Spriig page.                      */
-/* The light is baked into the model, so the sky here is only a        */
-/* backdrop.                                                           */
 /* Needs playground-3d.js. Safely delete this file if unused.          */
 /* ------------------------------------------------------------------- */
+
+.playground-3d-stage figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  color: #262626;
+}
+
+.playground-3d-stage .figure-card-text {
+  display: block;
+}
 
 .playground-3d {
   position: relative;
@@ -14,8 +23,7 @@
   width: 100%;
   height: auto; /* model-viewer sets a fixed height by default */
   aspect-ratio: 1320 / 825; /* Same shape as the renders below it */
-  border-radius: 12px;
-  background: linear-gradient(#cfd8e2, #eef0ee 70%);
+  background: transparent;
   --poster-color: transparent;
   cursor: grab;
 }
@@ -49,8 +57,27 @@
   opacity: 0;
 }
 
+/* Touch screens get the shorter hint */
+.playground-3d-hint .hint-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .playground-3d-hint .hint-mouse {
+    display: none;
+  }
+
+  .playground-3d-hint .hint-touch {
+    display: inline;
+  }
+}
+
 @media (max-width: 600px) {
-  .playground-3d {
-    aspect-ratio: 4 / 3;
+  .playground-3d-hint {
+    right: 50%;
+    bottom: 0.25rem;
+    transform: translateX(50%);
+    font-size: 0.75rem;
+    white-space: nowrap;
   }
 }

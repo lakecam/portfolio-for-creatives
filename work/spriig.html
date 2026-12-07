@@ -34,7 +34,7 @@
     <link rel="stylesheet" href="/styles/project-switcher.css" />
     <link rel="stylesheet" href="/styles/cloth-background.css" />
     <link rel="stylesheet" href="/styles/lazy-video.css" />
-    <link rel="stylesheet" href="/styles/playground-3d.css?v=20261207b" />
+    <link rel="stylesheet" href="/styles/playground-3d.css?v=20261207d" />
   </head>
 
   <body class="work-page project-page project-1 project-spriig">
@@ -658,24 +658,24 @@
           </div>
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <figure class="figure-card figure-card-ink figure-card-ink-body">
+              <figure class="playground-3d-stage">
                 <model-viewer
                   class="playground-3d"
                   src="/assets/lake-cam--spriig--playground-3d.glb?v=20261207b"
-                  poster="/assets/lake-cam--spriig--playground-3d-poster.webp"
+                  poster="/assets/lake-cam--spriig--playground-3d-poster.webp?v=20261207c"
                   alt="3D model of the Spriig playground: a round deck, a bridge to the UFO pod on its legs, a long ramp and the rubber safety surface, set among trees on the grass"
                   camera-controls
                   disable-zoom
                   touch-action="pan-y"
                   loading="lazy"
-                  camera-target="-1.5m 2m 0m"
-                  camera-orbit="0deg 80deg 22m"
+                  camera-target="0m 1m 0m"
+                  camera-orbit="-30deg 64deg 50m"
                   min-camera-orbit="auto 0deg 1.5m"
                   max-camera-orbit="auto 90deg 60m"
                   tone-mapping="neutral"
                   interaction-prompt="none"
                 >
-                  <span class="playground-3d-hint" aria-hidden="true">Drag to turn, right-drag to move, double-click to focus</span>
+                  <span class="playground-3d-hint" aria-hidden="true"><span class="hint-mouse">Drag to turn, right-drag to move, double-click to focus</span><span class="hint-touch">Drag to turn, pinch to zoom</span></span>
                 </model-viewer>
                 <figcaption>
                   <span class="main-caption">The playground in 3D</span>
