@@ -397,6 +397,13 @@ function startGlassCursor(host) {
   });
 }
 
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.querySelectorAll("[data-glass-cursor]").forEach(startGlassCursor);
+// Mouse only, so touch screens skip the WebGL setup and its extra images.
+// It waits for the page to load so the hero image shows first.
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hasMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+if (!reduceMotion && hasMouse) {
+  const start = () => document.querySelectorAll("[data-glass-cursor]").forEach(startGlassCursor);
+  if (document.readyState === "complete") start();
+  else window.addEventListener("load", start, { once: true });
 }

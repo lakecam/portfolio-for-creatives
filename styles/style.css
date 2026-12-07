@@ -1229,7 +1229,7 @@ a.nav-link-primary:hover {
   --accent: #fe9a00;
   --btn-top: #fe9a00;
   --btn-bottom: #e17100;
-  --btn-ink: var(--neutral-50);
+  --btn-ink: var(--neutral-950); /* White was too faint on the orange */
   --btn-glow: rgba(254, 154, 0, 0.4);
 }
 .work-project-yellow {
@@ -1243,7 +1243,7 @@ a.nav-link-primary:hover {
   --accent: #00bcff;
   --btn-top: #5cd6ff;
   --btn-bottom: #0094e6;
-  --btn-ink: #ffffff;
+  --btn-ink: var(--neutral-950); /* White was too faint on the light blue */
   --btn-glow: rgba(0, 148, 230, 0.35);
 }
 .work-project-green {
@@ -3348,8 +3348,10 @@ to keep your styles reusable and consistent.
   .project-page .hero {
     min-height: 33vw;
   }
+  /* Same dark glass as the phone bar, so the white tabs stay readable
+     over the bright yellow and green heroes */
   .project-page .nav-branding-group {
-    background: rgb(63 63 71 / 0.2);
+    background: rgb(9 9 11 / 0.55);
   }
   
   .project-hero-image {
