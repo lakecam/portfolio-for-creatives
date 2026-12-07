@@ -1,0 +1,139 @@
+/* ------------------------------------------------------------------- */
+/* Mobile Nav                                                           */
+/* Past the phone breakpoint the tab bar is swapped for a hamburger    */
+/* button, so the logo never has to shrink to make room for the tabs.  */
+/* Needs js/mobile-nav.js. Without it the button does nothing and the  */
+/* menu sits open as a plain list, still fine for a screen reader.     */
+/* ------------------------------------------------------------------- */
+
+.nav-hamburger-item {
+  display: none;
+  /* The header turns off clicks everywhere except what opts back in
+     (styles/style.css, Work Page Header); this is the hamburger's turn */
+  pointer-events: auto;
+}
+
+.nav-hamburger {
+  position: relative;
+  width: calc(var(--nav-height) * 0.76);
+  height: calc(var(--nav-height) * 0.76);
+  padding: 0;
+  border: none;
+  border-radius: calc(var(--nav-font) * 0.8);
+  background: rgb(2 74 112 / 0.4);
+  cursor: pointer;
+  transition: background-color 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hero-header.is-scrolled .nav-hamburger {
+  background: transparent;
+}
+
+.nav-hamburger-bar {
+  position: absolute;
+  left: 25%;
+  width: 50%;
+  height: 0.125rem;
+  border-radius: 0.125rem;
+  background: var(--color-text-on-hero);
+  transition:
+    translate 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    rotate 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.nav-hamburger-bar:nth-child(1) {
+  top: 34%;
+}
+
+.nav-hamburger-bar:nth-child(2) {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.nav-hamburger-bar:nth-child(3) {
+  top: 66%;
+}
+
+/* The three bars meet in the middle and open into an X */
+.nav-hamburger[aria-expanded="true"] .nav-hamburger-bar:nth-child(1) {
+  top: 50%;
+  translate: 0 -50%;
+  rotate: 45deg;
+}
+
+.nav-hamburger[aria-expanded="true"] .nav-hamburger-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-hamburger[aria-expanded="true"] .nav-hamburger-bar:nth-child(3) {
+  top: 50%;
+  translate: 0 -50%;
+  rotate: -45deg;
+}
+
+.nav-hamburger:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 37.5rem) {
+  .work-page .nav-branding > .nav-branding-item {
+    position: relative;
+  }
+
+  .nav-hamburger-item {
+    display: block;
+  }
+
+  /* The tab bar becomes the menu's dropdown panel, same treatment as the
+     Work menu in work-menu.css: hidden until .is-menu-open shows it */
+  .work-page .nav-branding-group {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 1;
+    flex-direction: column;
+    align-items: stretch;
+    width: max-content;
+    min-width: 9rem;
+    margin-top: calc(var(--nav-pad) * 2 + 0.375rem);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    transform-origin: top right;
+    translate: 0 -6px;
+    scale: 0.97;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 130ms ease-in,
+      visibility 0s linear 130ms,
+      translate 130ms ease-in,
+      scale 130ms ease-in;
+  }
+
+  .work-page .nav-branding.is-menu-open .nav-branding-group {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transition:
+      opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),
+      visibility 0s,
+      translate 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      scale 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  /* Full-width rows, left-aligned, instead of the desktop pill of tabs */
+  .work-page .hero-header a.nav-link-primary {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-hamburger-bar,
+  .work-page .nav-branding-group {
+    transition: none;
+  }
+}

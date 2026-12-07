@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="./styles/button-045.css" />
     <link rel="stylesheet" href="./styles/style.css" />
     <link rel="stylesheet" href="./styles/work-menu.css" />
+    <link rel="stylesheet" href="./styles/mobile-nav.css" />
     <link rel="stylesheet" href="./styles/hero-shader.css" />
     <link rel="stylesheet" href="./styles/tab-glow.css" />
     <link rel="stylesheet" href="./styles/logo-loader.css" />
@@ -74,8 +75,15 @@
             <img data-elastic-pulse-target="" src="assets/branding-images/lake.svg" alt="Lake Cam home" />
           </a>
         </li>
+        <li class="nav-hamburger-item">
+          <button type="button" class="nav-hamburger" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+            <span class="nav-hamburger-bar"></span>
+            <span class="nav-hamburger-bar"></span>
+            <span class="nav-hamburger-bar"></span>
+          </button>
+        </li>
         <li class="nav-branding-item">
-          <ul class="nav-branding-group">
+          <ul class="nav-branding-group" id="nav-menu">
             <li class="nav-branding-item">
               <a href="/" class="nav-link-primary tab-glow" aria-current="page"
                 >Home</a
@@ -291,6 +299,7 @@
     <script type="module" src="./js/hero-shader.js"></script>
 
     <script defer src="/js/sticky-nav.js"></script>
+    <script defer src="/js/mobile-nav.js"></script>
     <script defer src="/js/work-menu.js"></script>
     <script defer src="./js/logo-pulse.js"></script>
   </body>
