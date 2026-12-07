@@ -30,3 +30,39 @@ const videoObserver = new IntersectionObserver(
 lazyVideos.forEach((video) => {
   videoObserver.observe(video);
 });
+
+// Every looping video gets a small pause button, so anyone who finds the
+// movement distracting can stop it. With reduced motion turned on they
+// start paused on the poster instead.
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+document.querySelectorAll("video[loop]").forEach((video) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "video-pause";
+  video.after(button);
+
+  // "autoplay" holds whether it should be playing, since it may not have loaded yet
+  function update() {
+    const paused = !video.autoplay;
+    button.setAttribute("aria-label", paused ? "Play video" : "Pause video");
+    button.classList.toggle("is-paused", paused);
+  }
+
+  if (reduceMotion) {
+    video.autoplay = false;
+    video.pause();
+  }
+
+  button.addEventListener("click", () => {
+    video.autoplay = !video.autoplay;
+    if (video.autoplay) {
+      video.play();
+    } else {
+      video.pause();
+    }
+    update();
+  });
+
+  update();
+});

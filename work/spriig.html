@@ -26,7 +26,7 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="stylesheet" href="/styles/style.css?v=20261208" />
     <link rel="stylesheet" href="/styles/work-menu.css" />
     <link rel="stylesheet" href="/styles/mobile-nav.css" />
     <link rel="stylesheet" href="/styles/scroll-reveal.css" />
@@ -34,9 +34,11 @@
     <link rel="stylesheet" href="/styles/user-cursor.css" />
     <link rel="stylesheet" href="/styles/project-switcher.css" />
     <link rel="stylesheet" href="/styles/cloth-background.css" />
+    <link rel="stylesheet" href="/styles/lazy-video.css" />
   </head>
 
   <body class="work-page project-page project-1 project-spriig">
+    <a class="skip-link" href="#content">Skip to content</a>
     <header class="hero-header">
       <ul class="nav-branding" data-navigation-status="not-active">
         <!-- Logo (standalone LI) -->
@@ -104,7 +106,7 @@
       </ul>
     </header>
 
-    <section
+    <section id="content"
       class="hero" data-user-cursor="You" data-user-cursor-color="#00528f" data-user-cursor-text-color="#ffffff"
       data-cloth-background="/assets/lake-cam--spriig--hero--background.webp"
       data-cloth-device="/assets/lake-cam--spriig--hero--device-2560.webp"

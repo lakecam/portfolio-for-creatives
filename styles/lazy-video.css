@@ -1,0 +1,63 @@
+/* ------------------------------------------------------------------- */
+/* Lazy Video                                                          */
+/* The small pause / play button js/lazy-video.js adds to each looping */
+/* video. Safely delete this file if unused.                           */
+/* ------------------------------------------------------------------- */
+
+:has(> .video-pause) {
+  position: relative;
+}
+
+.video-pause {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem; /* 44px tap target */
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 50%;
+  background: rgb(9 9 11 / 0.7);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Pause icon: two bars */
+.video-pause::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.875rem;
+  border-inline: 0.25rem solid currentColor;
+}
+
+/* Play icon: a triangle */
+.video-pause.is-paused::before {
+  width: 0.75rem;
+  height: 0.875rem;
+  margin-left: 0.125rem;
+  border: none;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.video-pause:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgb(9 9 11 / 0.7);
+}
+
+@media (forced-colors: active) {
+  .video-pause::before {
+    border-color: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  .video-pause.is-paused::before {
+    background: ButtonText;
+  }
+}

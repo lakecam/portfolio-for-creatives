@@ -75,7 +75,7 @@
   background: #0a60b8;
 }
 .project-poba main .icon-card-bg-black {
-  background: #e12afb;
+  background: #c21bdc; /* Darker than the Figma magenta so white text stays readable */
 }
 .project-poba main .icon-card-bg-poba h3,
 .project-poba main .icon-card-bg-black h3 {

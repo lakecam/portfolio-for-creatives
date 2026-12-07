@@ -656,7 +656,8 @@ a:hover {
 
 /* Focus — when a link is focused (keyboard navigation) */
 a:focus {
-  outline: 1px solid var(--color-accent-primary);
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
 }
 
 /* Active — when the link is actively being clicked or tapped */
@@ -2428,7 +2429,7 @@ a.nav-link-primary:hover {
   background: var(--neutral-100);
 }
 .persona-card .eyebrow {
-  color: #727272;
+  color: #666666;
 }
 .persona-card h3 {
   color: #0a0a0a;
@@ -2986,7 +2987,7 @@ a.nav-link-primary:hover {
 }
 .pill.pill-red {
   background: #fde7ef;
-  color: #d6336c;
+  color: #c2255c;
 }
 
 .boxy-pill,
@@ -3183,6 +3184,38 @@ a.nav-link-primary:hover {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it, then it jumps
+   past the navbar to the page's content */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #09090b;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.work-page a.skip-link,
+.work-page a.skip-link:hover {
+  color: #ffffff;
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* The skip link lands here; no ring on the whole section */
+#content:focus {
+  outline: none;
 }
 .comparison-table {
   padding: 0.5rem;
@@ -3795,7 +3828,7 @@ That’s a wrap, class! 🧑‍🎓✨
   color: #262626;
 }
 :where(.project-page main) .eyebrow {
-  color: #71717b;
+  color: #66666f; /* A touch darker than zinc 500 so it reads on the cream sections */
 }
 .project-page .background-black {
   background: var(--neutral-900);

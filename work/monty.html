@@ -26,7 +26,7 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="stylesheet" href="/styles/style.css?v=20261208" />
     <link rel="stylesheet" href="/styles/work-menu.css" />
     <link rel="stylesheet" href="/styles/mobile-nav.css" />
     <link rel="stylesheet" href="/styles/scroll-reveal.css" />
@@ -37,6 +37,7 @@
   </head>
 
   <body class="work-page project-page project-1 project-monty">
+    <a class="skip-link" href="#content">Skip to content</a>
     <header class="hero-header">
       <ul class="nav-branding" data-navigation-status="not-active">
         <!-- Logo (standalone LI) -->
@@ -104,7 +105,8 @@
       </ul>
     </header>
 
-    <section class="hero" data-user-cursor="You" data-user-cursor-color="#4f51f8" data-user-cursor-text-color="#ffffff">
+    <section id="content"
+      class="hero" data-user-cursor="You" data-user-cursor-color="#4f51f8" data-user-cursor-text-color="#ffffff">
       <img
         class="project-hero-image"
         src="/assets/lake-cam--monty--hero--personal-context-management-app.webp"
