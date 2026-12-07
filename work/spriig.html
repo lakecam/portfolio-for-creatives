@@ -34,6 +34,7 @@
     <link rel="stylesheet" href="/styles/project-switcher.css" />
     <link rel="stylesheet" href="/styles/cloth-background.css" />
     <link rel="stylesheet" href="/styles/lazy-video.css" />
+    <link rel="stylesheet" href="/styles/playground-3d.css" />
   </head>
 
   <body class="work-page project-page project-1 project-spriig">
@@ -658,6 +659,32 @@
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <figure class="figure-card figure-card-ink figure-card-ink-body">
+                <model-viewer
+                  class="playground-3d"
+                  src="/assets/lake-cam--spriig--playground-3d.glb"
+                  alt="3D model of the Spriig playground: a round deck, a bridge to the UFO pod on its legs, a long ramp and the rubber safety surface"
+                  camera-controls
+                  disable-zoom
+                  touch-action="pan-y"
+                  loading="lazy"
+                  camera-orbit="35deg 62deg 20m"
+                  min-camera-orbit="auto 10deg 6m"
+                  max-camera-orbit="auto 85deg 28m"
+                  shadow-intensity="1"
+                  interaction-prompt="none"
+                >
+                  <span class="playground-3d-hint" aria-hidden="true">Drag to turn, click to zoom</span>
+                </model-viewer>
+                <figcaption>
+                  <span class="main-caption">The playground in 3D</span>
+                  <span class="figure-card-text">Turn it around to see the deck, the bridge and the pod</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="section-container reveal-stagger">
+            <div class="section-item col-1">
+              <figure class="figure-card figure-card-ink figure-card-ink-body">
                 <img src="/assets/lake-cam--spriig--playground-concept--ramp-and-deck.webp" width="1320" height="825" alt="3D render of the wooden UFO playground: a railed ramp and a wide slide rise to a round deck built around a tree, with the pod behind" loading="lazy" decoding="async" />
                 <figcaption>
                   <span class="main-caption">Ramp and deck</span>
@@ -859,5 +886,7 @@
     <script defer src="/js/project-switcher.js"></script>
     <script defer src="/js/cloth-background.js"></script>
     <script defer src="/js/lazy-video.js"></script>
+    <script type="module" src="https://cdnjs.cloudflare.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+    <script defer src="/js/playground-3d.js"></script>
   </body>
 </html>

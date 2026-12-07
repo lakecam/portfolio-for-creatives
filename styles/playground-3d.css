@@ -1,0 +1,53 @@
+/* ------------------------------------------------------------------- */
+/* Playground 3D                                                       */
+/* The Spriig playground model inside a figure card. Drag to turn it,  */
+/* click then scroll (or pinch) to zoom. Uses the model-viewer         */
+/* library, loaded from cdnjs on the Spriig page.                      */
+/* Needs playground-3d.js. Safely delete this file if unused.          */
+/* ------------------------------------------------------------------- */
+
+.playground-3d {
+  display: block;
+  width: 100%;
+  height: auto; /* model-viewer sets a fixed height by default */
+  aspect-ratio: 1320 / 825; /* Same shape as the renders below it */
+  border-radius: 12px;
+  background: #e7e2d8;
+  --poster-color: #e7e2d8;
+  cursor: grab;
+}
+
+.playground-3d:active {
+  cursor: grabbing;
+}
+
+.playground-3d:focus-visible {
+  outline: 2px solid #262626;
+  outline-offset: 2px;
+}
+
+/* Small hint in the corner, hidden once zoom is on */
+.playground-3d-hint {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(9 9 11 / 0.7);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.playground-3d.is-zooming .playground-3d-hint {
+  opacity: 0;
+}
+
+@media (max-width: 600px) {
+  .playground-3d {
+    aspect-ratio: 4 / 3;
+  }
+}
