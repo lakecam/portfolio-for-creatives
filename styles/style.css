@@ -1178,6 +1178,15 @@ a.nav-link-primary:hover {
   font-display: swap;
 }
 
+/* Dai Viet by Nguyen Chanh Dai (SIL Open Font License, see fonts/DaiViet-OFL.txt) */
+@font-face {
+  font-family: "Dai Viet";
+  src: url("../fonts/DaiViet.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 .work-section {
   --work-gutter: clamp(1rem, 5.1vw, 5.5rem); /* Same side spacing as the hero */
   position: relative;
@@ -1775,12 +1784,11 @@ a.nav-link-primary:hover {
 
 .about-intro h1 {
   margin: 0 0 2rem;
-}
-
-.about-intro h1 img {
-  display: block;
-  width: min(100%, 37rem);
-  height: auto;
+  font-family: "Dai Viet", cursive;
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--neutral-50);
 }
 
 .about-intro p {
