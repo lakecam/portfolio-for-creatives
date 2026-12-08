@@ -4800,6 +4800,146 @@ That’s a wrap, class! 🧑‍🎓✨
   margin-top: var(--space-head);
 }
 
+/* Spriig research: desk research as a list beside the playground photo,
+   then the interview's three points along a line */
+.spriig-research-orange { --research-colour: #eb6f4d; --research-halo: rgb(235 111 77 / 0.2); }
+.spriig-research-blue { --research-colour: #2b91c8; --research-halo: rgb(43 145 200 / 0.2); }
+.spriig-research-green { --research-colour: #6c9d23; --research-halo: rgb(108 157 35 / 0.2); }
+.project-page main .section-item > h3.spriig-research-label {
+  margin: 0 0 1.5rem;
+  color: #3f3f47;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.spriig-research-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.spriig-research-list li {
+  position: relative;
+  padding-left: 2.125rem; /* 18px glyph and 16px beside it */
+}
+.spriig-research-list li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  background: var(--research-colour);
+  -webkit-mask: url("/assets/glyph-spriig-bullet.svg") center / contain no-repeat;
+  mask: url("/assets/glyph-spriig-bullet.svg") center / contain no-repeat;
+}
+.project-page main :is(.spriig-research-list, .spriig-interview) h4 {
+  margin: 0 0 1rem;
+  color: #09090b;
+}
+.project-page main .spriig-research-list h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.project-page main :is(.spriig-research-list, .spriig-interview) h4 + p {
+  margin: 0;
+  color: #52525c;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.spriig-research-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 2rem;
+}
+/* The interview's label sits right on top of its three points */
+.project-page main .spriig-interview-head h3.spriig-research-label {
+  margin-bottom: 0.5rem;
+}
+/* The line runs behind the interview's labels, and a dot marks each point */
+.project-page .section-container.spriig-interview {
+  align-items: flex-start;
+  gap: 2.5rem;
+}
+.project-page main .spriig-interview p.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.project-page main .spriig-interview p.eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #d4d4d8;
+}
+.project-page main .spriig-interview h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.project-page main .spriig-interview h4::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 4px 0 1.75rem;
+  border-radius: 50%;
+  background: var(--research-colour);
+  box-shadow: 0 0 0 6px var(--research-halo);
+}
+@media (min-width: 992px) {
+  .project-page main .section-item > h3.spriig-research-label {
+    margin-bottom: 3rem;
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+  .project-page .section-container.spriig-research-desk {
+    align-items: center;
+    gap: 6rem;
+  }
+  .project-page .spriig-research-desk > .section-item:first-child {
+    flex: 564 1 0;
+  }
+  .project-page .spriig-research-desk > .section-item:last-child {
+    flex: 640 1 0;
+  }
+  .spriig-research-list {
+    gap: 3rem;
+  }
+  .spriig-research-photo {
+    width: 109.375%; /* The torn paper reaches past the column, 40px left and 20px right */
+    max-width: none;
+    margin: 0 0 0 -6.25%;
+  }
+  .project-page main .section-container.spriig-interview-head {
+    margin-top: 4rem; /* 96px under the desk research, with the row's own padding */
+  }
+  .project-page main .spriig-interview-head h3.spriig-research-label {
+    margin-bottom: 1rem; /* 48px to the points with the row's own 32px */
+  }
+  .project-page .section-container.spriig-interview {
+    gap: 3rem;
+  }
+  .project-page main .spriig-interview > .section-item {
+    flex: 1 1 0;
+  }
+  /* Carry the line across the gap to the next label */
+  .project-page main .spriig-interview > .section-item:not(:last-child) p.eyebrow::after {
+    margin-right: -3rem;
+  }
+  .project-page main .spriig-interview h4 {
+    font-size: 1.5rem;
+  }
+}
+
 /* Spriig metrics: three paper slabs thrown on the table, overlapping */
 .spriig-slabs {
   position: relative;
