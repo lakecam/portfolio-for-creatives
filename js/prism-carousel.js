@@ -41,7 +41,7 @@ const SETTINGS = {
   dispersion: 1, // Colour split when moving fast
   interval: 4.5, // Seconds between turns
   dpr: 2,
-  reserve: 124, // Room under the cards for the caption and buttons
+  reserve: 104, // Room under the cards for the caption and buttons
 };
 
 const SLOTS = 11;
@@ -522,8 +522,9 @@ function createPrism(THREE, root, stage, sources, onActive) {
       if (Math.abs(key - pos) > 8) colors.delete(key);
     }
 
-    // The caption sits just under the middle card
+    // The caption sits just under the middle card, as wide as it
     root.style.setProperty("--prism-caption-y", `${height / 2 - lift + activeH / 2 + 16}px`);
+    root.style.setProperty("--prism-card-width", `${metrics().widths[0]}px`);
     renderer.render(scene, camera);
 
     if (busy || dragging || press || pointerInside) {

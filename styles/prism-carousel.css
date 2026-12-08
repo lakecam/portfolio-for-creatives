@@ -9,7 +9,7 @@
 .prism-carousel {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 10;
   min-height: 22rem;
   max-height: 44rem;
   overflow: hidden;
@@ -21,7 +21,7 @@
 @media (max-width: 37.5rem) {
   .prism-carousel {
     aspect-ratio: auto;
-    height: calc((100vw - 2rem) / 1.2 + 7.75rem);
+    height: calc((100vw - 2rem) / 1.2 + 6.5rem);
     min-height: 0;
   }
 
@@ -30,6 +30,10 @@
     max-width: none;
     height: 100%;
     object-fit: cover;
+  }
+
+  .prism-carousel .prism-carousel-bar {
+    width: var(--prism-card-width, 100%);
   }
 }
 
@@ -67,7 +71,7 @@
 .prism-carousel:not(.is-still) .prism-carousel-items li:first-child,
 .prism-carousel.is-still .prism-carousel-items li.is-current {
   position: absolute;
-  inset: 0 0 7.75rem;
+  inset: 0 0 6.5rem;
   display: grid;
   place-items: center;
 }
@@ -97,26 +101,26 @@
   border: 0;
 }
 
-/* Caption and buttons, just under the middle card */
+/* Caption on the left and buttons on the right, just under the
+   middle card and as wide as it */
 .prism-carousel-bar {
   position: absolute;
-  top: var(--prism-caption-y, calc(100% - 7.25rem));
-  left: 0;
-  right: 0;
+  top: var(--prism-caption-y, calc(100% - 6.25rem));
+  left: 50%;
+  width: var(--prism-card-width, 62%);
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  padding-inline: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
 .prism-carousel-caption {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 0.125rem;
-  text-align: center;
+  min-width: 0;
 }
 
 /* Same caption as the figure cards: a caps title, a smaller line under */
@@ -133,13 +137,14 @@
 
 .prism-carousel-controls {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: 0.875rem;
+  gap: 0.25rem;
   pointer-events: auto;
 }
 
 .prism-carousel-count {
-  min-width: 3.25rem;
+  min-width: 2.25rem;
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   text-align: center;
