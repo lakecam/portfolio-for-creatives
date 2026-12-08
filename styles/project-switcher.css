@@ -204,8 +204,20 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity 200ms ease-out;
+  visibility: hidden;
+}
+
+/* The picture for the arrow being previewed fades in */
+.project-switcher[data-preview="prev"] .project-switcher-picture [data-preview="prev"],
+.project-switcher[data-preview="next"] .project-switcher-picture [data-preview="next"] {
+  visibility: visible;
+  animation: switcher-picture-in 200ms ease-out;
+}
+
+@keyframes switcher-picture-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Name and kind of each neighbour, stacked; the one being previewed shows */
@@ -339,5 +351,6 @@
   .project-switcher *,
   .project-switcher-blur {
     transition: none;
+    animation: none;
   }
 }
