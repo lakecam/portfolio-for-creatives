@@ -4315,7 +4315,7 @@ That’s a wrap, class! 🧑‍🎓✨
 /* Section heading sits 64px above what follows it */
 .project-page .section-container.monty-section-head {
   padding-bottom: 0;
-  margin-bottom: 4rem;
+  margin-bottom: 2rem; /* plus the 32px every row gets on top: 64px in all */
 }
 .project-page .monty-section-head > .section-item {
   padding-bottom: 0;
@@ -4337,7 +4337,6 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page .section-container.monty-card-rows {
   padding-top: 0;
   padding-bottom: 0;
-  margin-bottom: 2rem;
 }
 .project-page .monty-card-rows > .section-item {
   margin-top: 0;
@@ -4415,7 +4414,6 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page .section-container.monty-screens-head {
   padding-top: 0;
   padding-bottom: 0;
-  margin-bottom: 2rem;
 }
 .project-page .monty-card-rows + .section-container.monty-screens-head {
   padding-top: 2rem;
