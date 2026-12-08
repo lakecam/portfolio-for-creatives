@@ -30,6 +30,7 @@ const threeUrl = "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.
 
 const SETTINGS = {
   aspect: 1.6, // Card shape, the same as the renders
+  phoneAspect: 1.2, // Taller cards on phones, cropped from the middle
   size: 0.84, // How much of the height the middle card can fill
   neighborScale: 0.66, // Size of the cards beside it
   gap: 14,
@@ -305,13 +306,15 @@ function createPrism(THREE, root, stage, sources, onActive) {
   };
 
   // Card sizes for the current width and height. Narrow screens give
-  // the middle card more of the width.
+  // the middle card more of the width, and on phones it fills it.
   const metrics = () => {
+    const phone = width < 600;
+    const aspect = phone ? SETTINGS.phoneAspect : SETTINGS.aspect;
     const room = Math.max(height - SETTINGS.reserve, height * 0.5);
-    const share = 0.62 + 0.22 * smooth((900 - width) / 500);
-    const activeH = Math.min(room * SETTINGS.size, (width * share) / SETTINGS.aspect);
+    const share = phone ? 1 : 0.62 + 0.22 * smooth((900 - width) / 500);
+    const activeH = Math.min(room * (phone ? 1 : SETTINGS.size), (width * share) / aspect);
     const neighborH = activeH * SETTINGS.neighborScale;
-    const widths = [activeH * SETTINGS.aspect, neighborH * 0.72, neighborH * 0.24, neighborH * 0.08, 0];
+    const widths = [activeH * aspect, neighborH * 0.72, neighborH * 0.24, neighborH * 0.08, 0];
     return { activeH, neighborH, widths, gap: SETTINGS.gap, lift: (height - room) / 2 };
   };
 

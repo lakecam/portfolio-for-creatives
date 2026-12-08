@@ -16,6 +16,23 @@
   color: #262626;
 }
 
+/* Phones: the picture fills the width, taller and cropped from the
+   middle. Swipe to move. */
+@media (max-width: 37.5rem) {
+  .prism-carousel {
+    aspect-ratio: auto;
+    height: calc((100vw - 2rem) / 1.2 + 7.75rem);
+    min-height: 0;
+  }
+
+  .prism-carousel .prism-carousel-items img {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
 .prism-carousel:focus-visible {
   outline: 2px solid #262626;
   outline-offset: 4px;
