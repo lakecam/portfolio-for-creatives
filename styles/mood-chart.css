@@ -2,15 +2,17 @@
 /* Mood chart                                                          */
 /* A journey map drawn as a line chart: each step sits lower than the  */
 /* last as the mood drops, with its quote pinned to the line. The line */
-/* draws in from the left when the chart comes into view. Based on     */
-/* React Bits Pro's annotated line chart block (stats-20).             */
+/* draws in from the left when the chart comes into view, and a line   */
+/* follows the pointer from step to step. Based on React Bits Pro's    */
+/* annotated line chart block (stats-20), finished like Bklit's charts. */
 /* Needs mood-chart.js. Safely delete this file if unused.             */
 /* ------------------------------------------------------------------- */
 
 .mood-chart {
   --plot: 30rem; /* Height of the chart area above the step names */
   --note-room: 8.5rem; /* Space kept above the highest point for its note */
-  --draw: 1.8s; /* How long the line takes to cross the chart */
+  --draw: 1.1s; /* How long the line takes to cross the chart */
+  --ease: cubic-bezier(0.85, 0, 0.15, 1);
   position: relative;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -20,16 +22,59 @@
   list-style: none;
 }
 
-/* Hairlines behind the line, and the baseline under it */
-.mood-chart::before {
+/* Dashed hairlines behind the line, fading out at both sides */
+.mood-chart::before,
+.mood-chart::after {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: var(--plot);
-  border-bottom: 1px solid #d4d4d8;
-  background-image: linear-gradient(#f0f0f1 1px, transparent 1px);
-  background-size: 100% 25%;
+  left: 0;
+  width: 100%;
   pointer-events: none;
+}
+.mood-chart::before {
+  top: 0;
+  height: var(--plot);
+  background-image: linear-gradient(#e4e4e7 1px, transparent 1px);
+  background-size: 100% 25%;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent),
+    linear-gradient(90deg, #000 50%, transparent 50%);
+  -webkit-mask-size: 100% 100%, 6px 100%;
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent),
+    linear-gradient(90deg, #000 50%, transparent 50%);
+  mask-size: 100% 100%, 6px 100%;
+  mask-composite: intersect;
+}
+
+/* The baseline */
+.mood-chart::after {
+  top: calc(var(--plot) - 1px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4d4d8 8%, #d4d4d8 92%, transparent);
+}
+
+/* Drops from the step nearest the pointer to the baseline */
+.mood-chart-cross {
+  position: absolute;
+  top: var(--cross-y, 0px);
+  left: 0;
+  width: 1px;
+  height: calc(var(--plot) - var(--cross-y, 0px));
+  background-image: linear-gradient(#a1a1aa 50%, transparent 50%);
+  background-size: 1px 6px;
+  opacity: 0;
+  transform: translateX(var(--cross-x, 0));
+  transition:
+    opacity 0.2s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.mood-chart.is-hovering .mood-chart-cross {
+  opacity: 1;
 }
 
 .mood-chart-line {
@@ -46,9 +91,10 @@
 }
 .mood-chart-stroke {
   fill: none;
-  stroke: #18181b;
-  stroke-width: 2.5;
+  stroke: #f5e30b;
+  stroke-width: 3;
   stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(255, 249, 77, 0.9));
 }
 
 .mood-chart-step {
@@ -71,13 +117,20 @@
   position: absolute;
   width: 1rem;
   height: 1rem;
-  border: 3px solid #18181b;
+  border: 3px solid #fff;
   border-radius: 50%;
-  background: #fff;
+  background: #fff94d;
+  box-shadow:
+    0 0 0 1px #e8d60a,
+    0 0 12px rgba(255, 249, 77, 0.9);
   transform: translate(-50%, -50%);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .mood-chart-step.is-low .mood-chart-dot {
-  border-color: #c2255c;
+  background: #c2255c;
+  box-shadow:
+    0 0 0 1px #c2255c,
+    0 0 12px rgba(194, 37, 92, 0.45);
 }
 .mood-chart-note {
   position: absolute;
@@ -99,6 +152,23 @@
   line-height: 1.4;
   text-align: center;
   color: #18181b;
+  transition:
+    opacity 0.25s ease,
+    translate 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+/* While hovering, the nearest step comes forward and the rest step back */
+.mood-chart.is-hovering .mood-chart-step:not(.is-active) .mood-chart-note,
+.mood-chart.is-hovering .mood-chart-step:not(.is-active) .mood-chart-label {
+  opacity: 0.5;
+}
+.mood-chart-step.is-active .mood-chart-note {
+  translate: 0 -0.25rem;
+  box-shadow: 0 16px 32px -14px rgba(24, 24, 27, 0.28);
+}
+.mood-chart-step.is-active .mood-chart-dot {
+  transform: translate(-50%, -50%) scale(1.3);
 }
 
 /* Step name and what happens, under the chart */
@@ -108,6 +178,7 @@
   align-items: center;
   padding-top: 1.5rem;
   text-align: center;
+  transition: opacity 0.25s ease;
 }
 .mood-chart-label .breadcrumb-number {
   margin-top: 0;
@@ -134,7 +205,7 @@
 }
 .mood-chart.is-drawn .mood-chart-line {
   clip-path: inset(-2rem 0 -2rem 0);
-  transition: clip-path var(--draw) cubic-bezier(0.45, 0, 0.25, 1);
+  transition: clip-path var(--draw) var(--ease);
 }
 .mood-chart.is-drawn .mood-chart-pin {
   transition:
@@ -150,7 +221,9 @@
     row-gap: 2rem;
   }
   .mood-chart::before,
+  .mood-chart::after,
   .mood-chart-line,
+  .mood-chart-cross,
   .mood-chart-dot {
     display: none;
   }
@@ -200,7 +273,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mood-chart.is-drawn .mood-chart-line,
-  .mood-chart.is-drawn .mood-chart-pin {
+  .mood-chart.is-drawn .mood-chart-pin,
+  .mood-chart-cross {
     transition: none;
   }
 }

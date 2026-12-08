@@ -25,7 +25,7 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="/styles/style.css?v=20261231d" />
+    <link rel="stylesheet" href="/styles/style.css?v=20261231e" />
     <link rel="stylesheet" href="/styles/work-menu.css" />
     <link rel="stylesheet" href="/styles/mobile-nav.css" />
     <link rel="stylesheet" href="/styles/scroll-reveal.css" />
@@ -33,11 +33,11 @@
     <link rel="stylesheet" href="/styles/user-cursor.css" />
     <link rel="stylesheet" href="/styles/project-switcher.css?v=20261208" />
     <link rel="stylesheet" href="/styles/glass-float.css" />
-    <link rel="stylesheet" href="/styles/keycaps.css" />
-    <link rel="stylesheet" href="/styles/pipeline.css" />
+    <link rel="stylesheet" href="/styles/keycaps.css?v=20261231e" />
+    <link rel="stylesheet" href="/styles/pipeline.css?v=20261231e" />
     <link rel="stylesheet" href="/styles/story-player.css" />
     <link rel="stylesheet" href="/styles/magic-transform.css" />
-    <link rel="stylesheet" href="/styles/mood-chart.css" />
+    <link rel="stylesheet" href="/styles/mood-chart.css?v=20261231e" />
   </head>
 
   <body class="work-page project-page project-1 project-monty">
@@ -291,8 +291,17 @@
                     <stop offset="0" stop-color="#fff94d" stop-opacity="0.55" />
                     <stop offset="1" stop-color="#fff94d" stop-opacity="0" />
                   </linearGradient>
+                  <linearGradient id="mood-chart-sides">
+                    <stop offset="0" stop-color="#fff" stop-opacity="0" />
+                    <stop offset="0.12" stop-color="#fff" />
+                    <stop offset="0.88" stop-color="#fff" />
+                    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                  </linearGradient>
+                  <mask id="mood-chart-edges" maskContentUnits="objectBoundingBox">
+                    <rect width="1" height="1" fill="url(#mood-chart-sides)" />
+                  </mask>
                 </defs>
-                <path class="mood-chart-fill" />
+                <path class="mood-chart-fill" mask="url(#mood-chart-edges)" />
                 <path class="mood-chart-stroke" />
               </svg>
               <li class="mood-chart-step" style="--mood: 6">
@@ -721,6 +730,6 @@
     <script defer src="/js/pipeline.js"></script>
     <script defer src="/js/story-player.js"></script>
     <script defer src="/js/magic-transform.js"></script>
-    <script defer src="/js/mood-chart.js"></script>
+    <script defer src="/js/mood-chart.js?v=20261231e"></script>
   </body>
 </html>

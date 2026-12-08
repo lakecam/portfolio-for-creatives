@@ -2,12 +2,15 @@
    Mood chart
    ----------------------------------------------------------------
    Based on the annotated line chart block (stats-20) from React
-   Bits Pro, written in plain JS so it works without React.
+   Bits Pro, written in plain JS so it works without React. The
+   grid, timing and hover line follow Bklit's charts.
 
    Draws a smooth line through the dot of each step, with a soft
    fill under it, and redraws it when the chart changes size. The
    first time the chart scrolls into view the line draws in from
-   the left and each quote pops up as the line reaches it.
+   the left and each quote pops up as the line reaches it. With a
+   mouse, a dashed line snaps to the nearest step and brings its
+   quote forward.
 
    Without JS the dots and quotes still show, just with no line.
    Reduced motion shows everything at once.
@@ -23,6 +26,21 @@
 
 (() => {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  // How far into the draw the line reaches a given share of the width,
+  // for the same cubic-bezier(0.85, 0, 0.15, 1) the CSS uses
+  const bezier = (a, b, t) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+  const reachedAt = (share) => {
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 20; i++) {
+      const mid = (lo + hi) / 2;
+      if (bezier(0, 1, mid) < share) lo = mid;
+      else hi = mid;
+    }
+    return bezier(0.85, 0.15, lo);
+  };
 
   // Smooth curve through the points that never overshoots them
   // (monotone cubic, the same one the original block uses)
@@ -60,13 +78,18 @@
     const stroke = chart.querySelector(".mood-chart-stroke");
     const steps = [...chart.querySelectorAll(".mood-chart-step")];
     const dots = steps.map((step) => step.querySelector(".mood-chart-dot"));
+    const cross = document.createElement("span");
+    cross.className = "mood-chart-cross";
+    cross.setAttribute("aria-hidden", "true");
+    chart.prepend(cross);
+    let points = [];
 
     const draw = () => {
       const box = svg.getBoundingClientRect();
       if (!box.width || !box.height) return;
       svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
 
-      const points = dots.map((dot) => {
+      points = dots.map((dot) => {
         const r = dot.getBoundingClientRect();
         return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top];
       });
@@ -77,11 +100,43 @@
       fill.setAttribute("d", `${line}L${last[0]},${box.height}L${first[0]},${box.height}Z`);
 
       // Each quote shows as the line reaches its dot
-      const time = parseFloat(getComputedStyle(chart).getPropertyValue("--draw")) || 1.8;
+      const time = parseFloat(getComputedStyle(chart).getPropertyValue("--draw")) || 1.1;
       steps.forEach((step, i) => {
-        step.style.setProperty("--delay", `${((points[i][0] / box.width) * time).toFixed(2)}s`);
+        step.style.setProperty("--delay", `${(reachedAt(points[i][0] / box.width) * time).toFixed(2)}s`);
       });
     };
+
+    // Hover line: drop from the step nearest the pointer
+    let active = null;
+    const show = (event) => {
+      if (!mouse.matches || !points.length) return;
+      const x = event.clientX - svg.getBoundingClientRect().left;
+      let nearest = 0;
+      points.forEach((point, i) => {
+        if (Math.abs(point[0] - x) < Math.abs(points[nearest][0] - x)) nearest = i;
+      });
+      if (active === steps[nearest]) return;
+      if (active) active.classList.remove("is-active");
+      active = steps[nearest];
+      active.classList.add("is-active");
+      // Jump straight to the first step, then glide between steps
+      const entering = !chart.classList.contains("is-hovering");
+      if (entering) cross.style.transition = "none";
+      cross.style.setProperty("--cross-x", `${points[nearest][0]}px`);
+      cross.style.setProperty("--cross-y", `${points[nearest][1]}px`);
+      if (entering) {
+        cross.getBoundingClientRect();
+        cross.style.transition = "";
+      }
+      chart.classList.add("is-hovering");
+    };
+    const hide = () => {
+      if (active) active.classList.remove("is-active");
+      active = null;
+      chart.classList.remove("is-hovering");
+    };
+    chart.addEventListener("pointermove", show);
+    chart.addEventListener("pointerleave", hide);
 
     draw();
     new ResizeObserver(draw).observe(chart);
