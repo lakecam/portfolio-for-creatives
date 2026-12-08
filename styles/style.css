@@ -4813,7 +4813,7 @@ That’s a wrap, class! 🧑‍🎓✨
 /* Phones: 16px from the screen edge to the content, and tighter cards,
    so screenshots and text get the width instead of the padding */
 @media (max-width: 37.5rem) {
-  .project-page .section-container > :is(.section-item, .width-two-thirds, .width-third, .project-title, .project-description):not(.left-border-block) {
+  .project-page .section-container > :is(.section-item, .width-two-thirds, .width-third, .project-title, .project-description):not(.left-border-block, .spriig-problem-card) {
     padding-left: 0;
     padding-right: 0;
   }
