@@ -234,7 +234,7 @@
 .project-poba main .poba-status-card p.poba-status-card-label {
   margin-bottom: 0.75rem;
   color: #52525c;
-  font-size: 0.8125rem;
+  font-size: 0.875rem; /* Same size as the eyebrows */
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
