@@ -19,6 +19,43 @@
   background: #fff;
 }
 
+/* A whole row to itself, as short as the cards below */
+.keycaps-stage-wide {
+  aspect-ratio: 1728 / 560;
+}
+
+/* Bigger keys when the card has the row to itself */
+@media (min-width: 37.5625rem) {
+  .keycaps-stage-wide {
+    --key: 5.5rem;
+    --travel: 6px;
+    gap: 2.5rem;
+  }
+  .keycaps-stage-wide .keycap-top {
+    font-size: 2rem;
+  }
+  .keycaps-stage-wide .keycap-wide .keycap-top {
+    font-size: 1.625rem;
+  }
+  .keycaps-stage-wide .keycaps-or {
+    font-size: 1.75rem;
+  }
+  .keycaps-stage-wide .keycaps-menu-bar {
+    gap: 2rem;
+    padding: 1.5rem 2.25rem;
+    border-radius: 24px;
+  }
+  .keycaps-stage-wide .keycaps-menu-bar span {
+    width: 26px;
+    height: 26px;
+  }
+  .keycaps-stage-wide .keycaps-menu-bar .keycaps-target {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+}
+
 .keycaps-row {
   display: flex;
   align-items: center;
@@ -138,6 +175,9 @@
     --key: 2.625rem;
     --travel: 3px;
     gap: 1.25rem;
+  }
+  .keycaps-stage-wide {
+    aspect-ratio: 816 / 640;
   }
   .keycaps-row {
     gap: 0.875rem;

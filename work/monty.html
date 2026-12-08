@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="/styles/pipeline.css" />
     <link rel="stylesheet" href="/styles/story-player.css" />
     <link rel="stylesheet" href="/styles/magic-transform.css" />
-    <link rel="stylesheet" href="/styles/timeline.css" />
+    <link rel="stylesheet" href="/styles/mood-chart.css" />
   </head>
 
   <body class="work-page project-page project-1 project-monty">
@@ -282,71 +282,85 @@
             </div>
           </div>
 
-          <div class="section-container journey-map-container monty-journey timeline reveal-stagger">
-            <div class="section-item col-5">
-              <div class="figure-card journey-map-card-wrapper">
-                <div class="journey-map-card">
-                  <div>
-                    <span class="pill pill-warm">Cautious</span>
-                    <div>“Hope I remember what it’s for.”</div>
+          <div class="section-container monty-card-rows reveal-stagger">
+            <div class="section-item col-1">
+              <ol class="mood-chart" aria-label="Five steps, each one leaving the designer in a worse mood than the last">
+              <svg class="mood-chart-line" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mood-chart-fade" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#fff94d" stop-opacity="0.55" />
+                    <stop offset="1" stop-color="#fff94d" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path class="mood-chart-fill" />
+                <path class="mood-chart-stroke" />
+              </svg>
+              <li class="mood-chart-step" style="--mood: 6">
+                <div class="mood-chart-point">
+                  <div class="mood-chart-pin">
+                    <span class="mood-chart-dot" aria-hidden="true"></span>
+                    <p class="mood-chart-note"><span class="pill pill-warm">Cautious</span><span>“Hope I remember what it’s for.”</span></p>
                   </div>
                 </div>
-              </div>
-              <div class="breadcrumb-number">1</div>
-              <div class="eyebrow">Save</div>
-              <p>Saves a screenshot to a makeshift folder.</p>
-            </div>
-            <div class="section-item col-5">
-              <div class="figure-card journey-map-card-wrapper">
-                <div class="journey-map-card">
-                  <div>
-                    <span class="pill pill-warm">Flummoxed</span>
-                    <div>“header_final or v2?”</div>
+                <div class="mood-chart-label">
+                  <div class="breadcrumb-number" aria-hidden="true">1</div>
+                  <div class="eyebrow">Save</div>
+                  <p>Saves a screenshot to a makeshift folder.</p>
+                </div>
+              </li>
+              <li class="mood-chart-step" style="--mood: 30">
+                <div class="mood-chart-point">
+                  <div class="mood-chart-pin">
+                    <span class="mood-chart-dot" aria-hidden="true"></span>
+                    <p class="mood-chart-note"><span class="pill pill-warm">Flummoxed</span><span>“header_final or v2?”</span></p>
                   </div>
                 </div>
-              </div>
-              <div class="breadcrumb-number">2</div>
-              <div class="eyebrow">Rename</div>
-              <p>Agonizes over the ‘right’ file naming pattern.</p>
-            </div>
-            <div class="section-item col-5">
-              <div class="figure-card journey-map-card-wrapper">
-                <div class="journey-map-card">
-                  <div>
-                    <span class="pill pill-warm">Frustrated</span>
-                    <div>“What did I even call it?”</div>
+                <div class="mood-chart-label">
+                  <div class="breadcrumb-number" aria-hidden="true">2</div>
+                  <div class="eyebrow">Rename</div>
+                  <p>Agonizes over the ‘right’ file naming pattern.</p>
+                </div>
+              </li>
+              <li class="mood-chart-step" style="--mood: 58">
+                <div class="mood-chart-point">
+                  <div class="mood-chart-pin">
+                    <span class="mood-chart-dot" aria-hidden="true"></span>
+                    <p class="mood-chart-note"><span class="pill pill-warm">Frustrated</span><span>“What did I even call it?”</span></p>
                   </div>
                 </div>
-              </div>
-              <div class="breadcrumb-number">3</div>
-              <div class="eyebrow">Search</div>
-              <p>Forgets the name and searches frantically.</p>
-            </div>
-            <div class="section-item col-5">
-              <div class="figure-card journey-map-card-wrapper">
-                <div class="journey-map-card">
-                  <div>
-                    <span class="pill pill-red">Tired</span>
-                    <div>“More prep than work.”</div>
+                <div class="mood-chart-label">
+                  <div class="breadcrumb-number" aria-hidden="true">3</div>
+                  <div class="eyebrow">Search</div>
+                  <p>Forgets the name and searches frantically.</p>
+                </div>
+              </li>
+              <li class="mood-chart-step is-low" style="--mood: 74">
+                <div class="mood-chart-point">
+                  <div class="mood-chart-pin">
+                    <span class="mood-chart-dot" aria-hidden="true"></span>
+                    <p class="mood-chart-note"><span class="pill pill-red">Tired</span><span>“More prep than work.”</span></p>
                   </div>
                 </div>
-              </div>
-              <div class="breadcrumb-number">4</div>
-              <div class="eyebrow">Re-read</div>
-              <p>Re-reads the brief across 4&nbsp;apps.</p>
-            </div>
-            <div class="section-item col-5">
-              <div class="figure-card journey-map-card-wrapper">
-                <div class="journey-map-card">
-                  <div>
-                    <span class="pill pill-red">Resigned</span>
-                    <div>“Design is just messy.”</div>
+                <div class="mood-chart-label">
+                  <div class="breadcrumb-number" aria-hidden="true">4</div>
+                  <div class="eyebrow">Re-read</div>
+                  <p>Re-reads the brief across 4&nbsp;apps.</p>
+                </div>
+              </li>
+              <li class="mood-chart-step is-low" style="--mood: 94">
+                <div class="mood-chart-point">
+                  <div class="mood-chart-pin">
+                    <span class="mood-chart-dot" aria-hidden="true"></span>
+                    <p class="mood-chart-note"><span class="pill pill-red">Resigned</span><span>“Design is just messy.”</span></p>
                   </div>
                 </div>
-              </div>
-              <div class="breadcrumb-number">5</div>
-              <div class="eyebrow">Deliver</div>
-              <p>Delivers late or misses a detail.</p>
+                <div class="mood-chart-label">
+                  <div class="breadcrumb-number" aria-hidden="true">5</div>
+                  <div class="eyebrow">Deliver</div>
+                  <p>Delivers late or misses a detail.</p>
+                </div>
+              </li>
+              </ol>
             </div>
           </div>
         </section>
@@ -439,17 +453,9 @@
             </div>
           </div>
           <div class="section-container monty-card-rows reveal-stagger">
-            <div class="section-item width-two-thirds">
+            <div class="section-item col-1">
               <figure class="figure-card figure-card-note">
-                <img src="/assets/lake-cam--monty--interaction--one-shortcut.webp" width="1728" height="640" alt="Command Shift S and Command Space set aside, as Save As, Duplicate and Spotlight already use them, and Option Space chosen instead" loading="lazy" decoding="async" />
-                <figcaption>
-                  <span class="figure-card-text">One shortcut, set by the user, starts a capture. Search can share it or keep its own.</span>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="section-item width-third">
-              <figure class="figure-card figure-card-note">
-                <div class="keycaps-stage" role="img" aria-label="Option Space keys, or a click on Monty's yellow icon in the menu bar">
+                <div class="keycaps-stage keycaps-stage-wide" role="img" aria-label="Option Space keys, or a click on Monty's yellow icon in the menu bar">
                   <div class="keycaps-row">
                     <div class="keycaps">
                       <span class="keycap" data-key="Alt"><span class="keycap-shadow"></span><span class="keycap-body"><span class="keycap-top">⌥</span></span></span>
@@ -715,6 +721,6 @@
     <script defer src="/js/pipeline.js"></script>
     <script defer src="/js/story-player.js"></script>
     <script defer src="/js/magic-transform.js"></script>
-    <script defer src="/js/timeline.js"></script>
+    <script defer src="/js/mood-chart.js"></script>
   </body>
 </html>
