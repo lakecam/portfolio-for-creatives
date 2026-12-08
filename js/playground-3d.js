@@ -35,8 +35,18 @@ const viewerObserver = new IntersectionObserver(
   },
 );
 
+// Slowly turns on its own so it's clear it's live, unless motion is reduced.
+// It stops while being dragged and picks up again a few seconds after.
+const playgroundStill = window.matchMedia("(prefers-reduced-motion: reduce)");
+
 viewers.forEach((viewer) => {
   viewerObserver.observe(viewer);
+
+  if (!playgroundStill.matches) {
+    viewer.setAttribute("auto-rotate", "");
+    viewer.setAttribute("auto-rotate-delay", "4000");
+    viewer.setAttribute("rotation-per-second", "6deg");
+  }
 
   const zoomOn = () => {
     viewer.removeAttribute("disable-zoom");
