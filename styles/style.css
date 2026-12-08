@@ -1287,6 +1287,15 @@ a.nav-link-primary:hover {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+/* On phones the tile is short, so the sign gets smaller and comes down
+   off the top edge */
+@media (max-width: 599px) {
+  .capstone-tile-label {
+    top: 13%;
+    padding: 0.3125rem 0.875rem;
+    line-height: 1.2;
+  }
+}
 
 /* The app screen sits on the grid and runs off the bottom, like the other tiles */
 .capstone-tile-screen {

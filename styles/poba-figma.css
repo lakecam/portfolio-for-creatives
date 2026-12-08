@@ -209,6 +209,12 @@
   font-size: 1rem;
   font-weight: 500;
 }
+/* Stacked, the words come first and the phone runs off the bottom */
+@media (max-width: 991px) {
+  .project-poba main .poba-decision-01-phone {
+    order: 1;
+  }
+}
 @media (min-width: 992px) {
   .project-poba main .poba-decision-01 .poba-split-row > .section-item:last-child {
     padding-top: 0;
