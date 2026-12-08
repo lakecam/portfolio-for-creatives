@@ -7,22 +7,23 @@
 /* Needs playground-3d.js. Safely delete this file if unused.          */
 /* ------------------------------------------------------------------- */
 
-/* Glass window around the model, with a soft shadow like an old Mac
-   window lifting off the desktop */
+/* Glass window around the model, with a light shadow so it lifts
+   off the page without a heavy edge */
 .playground-3d-window {
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 0.7);
   border-radius: 16px; /* Same corners as the figure cards */
-  background: linear-gradient(rgb(255 255 255 / 0.75), rgb(228 228 231 / 0.55));
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  background: linear-gradient(rgb(255 255 255 / 0.55), rgb(244 244 245 / 0.3));
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
   box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.08),
-    0 24px 48px -16px rgb(0 0 0 / 0.3),
-    inset 0 1px 0 rgb(255 255 255 / 0.9);
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 8px 20px -10px rgb(0 0 0 / 0.12),
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 0 0 1px rgb(255 255 255 / 0.4);
 }
 
-/* Title bar: glossy like the old Aqua windows, darker at the bottom */
+/* Title bar: the same clear glass as the rest of the window */
 .playground-3d-titlebar {
   position: relative;
   display: flex;
@@ -30,8 +31,8 @@
   justify-content: center;
   height: 2.25rem;
   padding: 0 4.5rem; /* Keeps the title clear of the lights */
-  border-bottom: 1px solid rgb(0 0 0 / 0.12);
-  background: linear-gradient(#fafafa, #e4e4e7 55%, #d4d4d8);
+  border-bottom: 1px solid rgb(0 0 0 / 0.06);
+  background: linear-gradient(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.15));
 }
 
 /* Close, minimise and zoom lights, each a glossy gumdrop */
