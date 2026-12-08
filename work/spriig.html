@@ -34,7 +34,7 @@
     <link rel="stylesheet" href="/styles/project-switcher.css" />
     <link rel="stylesheet" href="/styles/cloth-background.css" />
     <link rel="stylesheet" href="/styles/lazy-video.css" />
-    <link rel="stylesheet" href="/styles/playground-3d.css?v=20261208b" />
+    <link rel="stylesheet" href="/styles/playground-3d.css?v=20261208c" />
   </head>
 
   <body class="work-page project-page project-1 project-spriig">
@@ -658,28 +658,33 @@
           </div>
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <figure class="playground-3d-stage">
-                <span class="playground-3d-badge"><span class="playground-3d-dot" aria-hidden="true"></span>Interactive 3D</span>
-                <model-viewer
-                  class="playground-3d"
-                  src="/assets/lake-cam--spriig--playground-3d.glb?v=20261208"
-                  poster="/assets/lake-cam--spriig--playground-3d-poster.webp?v=20261208"
-                  alt="3D model of the Spriig playground: a round deck, a bridge to the UFO pod on its legs, a long ramp and the rubber safety surface, set among trees on the grass"
-                  camera-controls
-                  disable-zoom
-                  touch-action="pan-y"
-                  loading="lazy"
-                  camera-target="0m 0m 0m"
-                  camera-orbit="-30deg 64deg 57m"
-                  min-camera-orbit="auto 0deg 1.5m"
-                  max-camera-orbit="auto 90deg 60m"
-                  tone-mapping="neutral"
-                  interaction-prompt="none"
-                >
-                </model-viewer>
-                <button class="playground-3d-gizmo" type="button" aria-label="Reset the view" title="Drag to move. Click here to reset the view.">
-                  <svg viewBox="-32 -32 64 64" aria-hidden="true"></svg>
-                </button>
+              <figure class="playground-3d-window">
+                <div class="playground-3d-titlebar">
+                  <span class="playground-3d-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="playground-3d-title"><span class="playground-3d-dot" aria-hidden="true"></span>Interactive 3D</span>
+                </div>
+                <div class="playground-3d-stage">
+                  <model-viewer
+                    class="playground-3d"
+                    src="/assets/lake-cam--spriig--playground-3d.glb?v=20261208"
+                    poster="/assets/lake-cam--spriig--playground-3d-poster.webp?v=20261208"
+                    alt="3D model of the Spriig playground: a round deck, a bridge to the UFO pod on its legs, a long ramp and the rubber safety surface, set among trees on the grass"
+                    camera-controls
+                    disable-zoom
+                    touch-action="pan-y"
+                    loading="lazy"
+                    camera-target="0m 0m 0m"
+                    camera-orbit="-30deg 64deg 57m"
+                    min-camera-orbit="auto 0deg 1.5m"
+                    max-camera-orbit="auto 90deg 60m"
+                    tone-mapping="neutral"
+                    interaction-prompt="none"
+                  >
+                  </model-viewer>
+                  <button class="playground-3d-gizmo" type="button" aria-label="Reset the view" title="Drag to move. Click here to reset the view.">
+                    <svg viewBox="-32 -32 64 64" aria-hidden="true"></svg>
+                  </button>
+                </div>
               </figure>
             </div>
           </div>
