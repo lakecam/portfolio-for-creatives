@@ -4892,6 +4892,6 @@ That’s a wrap, class! 🧑‍🎓✨
    Tinted and dark cards inside them keep their own colours, and so
    does Looking back. */
 :is(.project-page .no-background:not(:has(.reflection-list)), .project-page .problem-tile-white, .project-page .journey-map-card, .background-spriig-stone .figure-card:not(.figure-card-dark), .background-poba-cream .figure-card:not(.figure-card-dark))
-  :is(h1, h2, h3, h4, p, li, dt, dd, th, td, figcaption, span, div, b, strong):not(:is(.no-background .figure-card, .figure-card-dark, .persona-card, .user-flow-container, .pill, .breadcrumb-number, .text-highlight, .option-card, .playground-3d-titlebar, .comparison-table, .before-after, button), :is(.no-background .figure-card, .figure-card-dark, .persona-card, .user-flow-container, .pill, .breadcrumb-number, .text-highlight, .option-card, .playground-3d-titlebar, .comparison-table, .before-after, button) *) {
+  :is(h1, h2, h3, h4, p, li, dt, dd, th, td, figcaption, span, div, b, strong):not(:is(.no-background .figure-card, .figure-card-dark, .persona-card, .user-flow-container, .pill, .breadcrumb-number, .text-highlight, .option-card, .playground-3d-titlebar, .prism-carousel-count, .comparison-table, .before-after, button), :is(.no-background .figure-card, .figure-card-dark, .persona-card, .user-flow-container, .pill, .breadcrumb-number, .text-highlight, .option-card, .playground-3d-titlebar, .prism-carousel-count, .comparison-table, .before-after, button) *) {
   color: var(--neutral-800);
 }
