@@ -1,22 +1,20 @@
 /* ------------------------------------------------------------------- */
 /* Playground 3D                                                       */
-/* The Spriig playground model on its own zinc stage, so it reads as   */
+/* The Spriig playground model on its own stage, so it reads as       */
 /* an object you can handle, not another picture. Drag to turn it,     */
 /* click then scroll (or pinch) to zoom. Uses the model-viewer         */
 /* library, loaded from cdnjs on the Spriig page.                      */
 /* Needs playground-3d.js. Safely delete this file if unused.          */
 /* ------------------------------------------------------------------- */
 
-/* Zinc stage with a soft pool of light under the model, so it stands
-   apart from the page and from the flat renders around it */
+/* Warm stone stage, so the model stands apart from the white page and
+   from the flat renders around it */
 .playground-3d-stage {
   position: relative;
   overflow: hidden;
   padding: var(--padding-tiny);
   border-radius: 20px;
-  background:
-    radial-gradient(ellipse 55% 45% at 50% 58%, rgb(255 255 255 / 0.35), transparent 70%),
-    #3f3f46;
+  background: #e7e2d8;
 }
 
 /* Faint dot grid on the floor, fading out towards the top */
@@ -24,7 +22,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgb(255 255 255 / 0.3) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(0 0 0 / 0.1) 1px, transparent 1px);
   background-size: 18px 18px;
   -webkit-mask-image: linear-gradient(transparent 25%, #000 85%);
   mask-image: linear-gradient(transparent 25%, #000 85%);
