@@ -4306,40 +4306,6 @@ That’s a wrap, class! 🧑‍🎓✨
   color: #fafafa;
 }
 
-/* Journey: 180px cards, 32px gutters and a rail joining the steps */
-.monty-journey .journey-map-card-wrapper {
-  height: 11rem;
-}
-@media (min-width: 992px) {
-  .monty-journey .section-item {
-    position: relative;
-  }
-  .monty-journey .section-item::before {
-    content: "";
-    position: absolute;
-    top: calc(11rem + 1.5rem + 1rem); /* card, gap, half the dot */
-    left: 0;
-    width: calc(100% + 2rem);
-    height: 1px;
-    background: #e4e4e7;
-  }
-  .monty-journey .section-item:last-child::before {
-    width: 100%;
-  }
-}
-.monty-journey .breadcrumb-number {
-  position: relative;
-  margin-top: 1.5rem;
-  color: #18181b;
-}
-.project-page .monty-journey .eyebrow {
-  color: #0a0a0a;
-  margin-bottom: 0.75rem;
-}
-.project-page .monty-journey p {
-  color: #262626;
-}
-
 /* Section heading sits 64px above what follows it */
 .project-page .section-container.monty-section-head {
   padding-bottom: 0;
@@ -4352,11 +4318,10 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page .monty-section-head > .section-item > :last-child {
   margin-bottom: 0;
 }
-.project-page .section-container.monty-journey,
 .project-page .section-container.monty-icon-cards {
   padding-top: 0;
 }
-.project-page :is(.monty-journey, .monty-icon-cards) > .section-item {
+.project-page .monty-icon-cards > .section-item {
   margin-top: 0;
   padding-top: 0;
 }
@@ -4390,11 +4355,11 @@ That’s a wrap, class! 🧑‍🎓✨
   color: #262626;
 }
 @media (min-width: 992px) {
-  .project-page .section-container:is(.monty-card-rows, .monty-journey) {
+  .project-page .section-container.monty-card-rows {
     padding-left: 2rem;
     padding-right: 2rem;
   }
-  .project-page :is(.monty-card-rows, .monty-journey) > .section-item {
+  .project-page .monty-card-rows > .section-item {
     margin-left: 1rem;
     margin-right: 1rem;
   }

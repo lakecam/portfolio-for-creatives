@@ -1,0 +1,206 @@
+/* ------------------------------------------------------------------- */
+/* Mood chart                                                          */
+/* A journey map drawn as a line chart: each step sits lower than the  */
+/* last as the mood drops, with its quote pinned to the line. The line */
+/* draws in from the left when the chart comes into view. Based on     */
+/* React Bits Pro's annotated line chart block (stats-20).             */
+/* Needs mood-chart.js. Safely delete this file if unused.             */
+/* ------------------------------------------------------------------- */
+
+.mood-chart {
+  --plot: 30rem; /* Height of the chart area above the step names */
+  --note-room: 8.5rem; /* Space kept above the highest point for its note */
+  --draw: 1.8s; /* How long the line takes to cross the chart */
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Hairlines behind the line, and the baseline under it */
+.mood-chart::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--plot);
+  border-bottom: 1px solid #d4d4d8;
+  background-image: linear-gradient(#f0f0f1 1px, transparent 1px);
+  background-size: 100% 25%;
+  pointer-events: none;
+}
+
+.mood-chart-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--plot);
+  overflow: visible;
+  pointer-events: none;
+}
+.mood-chart-fill {
+  fill: url(#mood-chart-fade);
+}
+.mood-chart-stroke {
+  fill: none;
+  stroke: #18181b;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.mood-chart-step {
+  position: relative;
+  min-width: 0;
+}
+
+/* The point on the line, with its quote above it */
+.mood-chart-point {
+  position: relative;
+  height: var(--plot);
+}
+.mood-chart-pin {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--note-room) + (100% - var(--note-room) - 1.5rem) * var(--mood) / 100);
+  z-index: 1;
+}
+.mood-chart-dot {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid #18181b;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+}
+.mood-chart-step.is-low .mood-chart-dot {
+  border-color: #c2255c;
+}
+.mood-chart-note {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: 13rem;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 24px -12px rgba(24, 24, 27, 0.18);
+  transform: translateX(-50%);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: center;
+  color: #18181b;
+}
+
+/* Step name and what happens, under the chart */
+.mood-chart-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1.5rem;
+  text-align: center;
+}
+.mood-chart-label .breadcrumb-number {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  background: #18181b;
+  color: #fff;
+}
+.project-page .mood-chart-label .eyebrow {
+  margin-bottom: 0.5rem;
+  color: #0a0a0a;
+}
+.project-page .mood-chart-label p {
+  margin: 0;
+  color: #262626;
+}
+
+/* Before the chart comes into view (only when JS is running) */
+.mood-chart.is-waiting .mood-chart-line {
+  clip-path: inset(-2rem 100% -2rem 0);
+}
+.mood-chart.is-waiting .mood-chart-pin {
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+.mood-chart.is-drawn .mood-chart-line {
+  clip-path: inset(-2rem 0 -2rem 0);
+  transition: clip-path var(--draw) cubic-bezier(0.45, 0, 0.25, 1);
+}
+.mood-chart.is-drawn .mood-chart-pin {
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0s);
+}
+
+/* Phones and tablets: the steps stack, each quote under its step */
+@media (max-width: 61.9375rem) {
+  .mood-chart {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+  }
+  .mood-chart::before,
+  .mood-chart-line,
+  .mood-chart-dot {
+    display: none;
+  }
+  .mood-chart-step {
+    display: flex;
+    flex-direction: column;
+  }
+  .mood-chart-point {
+    order: 2;
+    height: auto;
+    margin-top: 1rem;
+  }
+  .mood-chart-pin,
+  .mood-chart-note {
+    position: static;
+    transform: none;
+  }
+  .mood-chart-note {
+    align-items: flex-start;
+    max-width: none;
+    width: auto;
+    text-align: left;
+  }
+  .mood-chart-label {
+    align-items: flex-start;
+    padding-top: 0;
+    text-align: left;
+  }
+  .mood-chart.is-waiting .mood-chart-pin {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The bar shrinks as the mood drops */
+  .mood-chart-note::after {
+    content: "";
+    width: calc((100% - 0.5rem) * (100 - var(--mood)) / 100 + 0.5rem);
+    height: 6px;
+    margin-top: 0.25rem;
+    border-radius: 3px;
+    background: #fff94d;
+  }
+  .mood-chart-step.is-low .mood-chart-note::after {
+    background: #c2255c;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-chart.is-drawn .mood-chart-line,
+  .mood-chart.is-drawn .mood-chart-pin {
+    transition: none;
+  }
+}
