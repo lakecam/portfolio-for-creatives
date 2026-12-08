@@ -2459,6 +2459,50 @@ a.nav-link-primary:hover {
   color: #262626;
 }
 
+/* 🌟 Looking back: short lessons, each with a grey glyph in a tinted tile */
+.reflection-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 47.5rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.reflection-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.reflection-bullet {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: var(--reflection-tint, #ecfcca);
+}
+.reflection-bullet img {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.project-page main .reflection-list li p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: #3f3f46;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.project-lumat { --reflection-tint: #ecfcca; }
+.project-monty { --reflection-tint: #fef9c2; }
+.project-poba { --reflection-tint: #fff7d1; }
+.project-spriig { --reflection-tint: #ffedd5; }
+
 .icon-card-icon {
   width: 1.5rem;
 }
