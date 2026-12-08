@@ -1,8 +1,8 @@
 /* ------------------------------------------------------------------- */
 /* Prism Carousel                                                      */
-/* Renders in a row, the middle one in colour and the rest grey, with  */
-/* its caption and buttons under it. Without WebGL the picture shows   */
-/* as a plain image. Ported from React Bits Pro's Prism Carousel.      */
+/* Renders in a row, the middle one bigger than the rest, with its     */
+/* caption and buttons under it. Without WebGL the picture shows as    */
+/* a plain image. Ported from React Bits Pro's Prism Carousel.         */
 /* Needs prism-carousel.js. Safely delete this file if unused.         */
 /* ------------------------------------------------------------------- */
 
@@ -21,7 +21,7 @@
 @media (max-width: 37.5rem) {
   .prism-carousel {
     aspect-ratio: auto;
-    height: calc((100vw - 2rem) / 1.2 + 6.5rem);
+    height: calc((100vw - 2rem) / 1.2 + 5.5rem);
     min-height: 0;
   }
 
@@ -119,12 +119,11 @@
 .prism-carousel-caption {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem; /* Same as the figure card captions */
   min-width: 0;
   margin: 0;
 }
 
-/* Same caption as the figure cards: a caps title, a smaller line under */
+/* Same title as the figure card captions */
 .project-page .prism-carousel-caption .main-caption {
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -147,11 +146,6 @@
 
 .prism-carousel-caption[data-marker="2"] .main-caption {
   background-image: url("/assets/highlighter-marker-blue.svg");
-}
-
-.project-page .prism-carousel-caption .figure-card-text {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
 }
 
 .prism-carousel-controls {

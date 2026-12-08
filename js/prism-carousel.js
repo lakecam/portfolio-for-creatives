@@ -4,23 +4,20 @@
    Prism Carousel (React Bits Pro), ported to plain three.js so it
    works without React.
 
-   A row of rounded cards with the picture in the middle in colour
-   and the ones beside it smaller, dimmed and grey. Each new picture
-   fills with colour behind a thin rainbow sweep, and the cards
-   split into colour when they move fast.
+   A row of rounded cards with the picture in the middle and the
+   ones beside it smaller.
 
    Drag, swipe, scroll sideways, use the arrow keys or the buttons
    to move. Clicking a card beside the middle one brings it in. It
    turns on its own every few seconds and stops while the pointer is
-   over it. Reduced motion turns off the turning and the sweep.
+   over it. Reduced motion turns off the turning.
 
    three.js is a big script, so it only loads once the carousel
    comes near the screen. Until then, or if WebGL isn't there, the
    first picture shows as a plain image.
 
    To use: a .prism-carousel holding a ul.prism-carousel-items, one
-   li per picture with its img, a .main-caption title and a
-   .figure-card-text line under it.
+   li per picture with its img and a .main-caption title.
 
    Related files:
      • CSS: styles/prism-carousel.css
@@ -35,13 +32,9 @@ const SETTINGS = {
   neighborScale: 0.66, // Size of the cards beside it
   gap: 14,
   radius: 12, // Same corners as the figure card images
-  dim: 0.2, // How much darker the side cards are
-  sweep: 1, // Strength of the rainbow sweep
-  sweepDuration: 1.1, // Seconds
-  dispersion: 1, // Colour split when moving fast
   interval: 4.5, // Seconds between turns
   dpr: 2,
-  reserve: 104, // Room under the cards for the caption and buttons
+  reserve: 88, // Room under the cards for the caption and buttons
 };
 
 const SLOTS = 11;
@@ -98,38 +91,12 @@ uniform float uImageAspect;
 uniform vec2 uSize;
 uniform float uRadius;
 uniform float uLoaded;
-uniform float uBase;
-uniform float uReveal;
-uniform float uDirection;
-uniform float uBand;
-uniform float uSweep;
-uniform float uSpreadPx;
-uniform float uBright;
 uniform float uAlpha;
 varying vec2 vUv;
 
 float roundBox(vec2 p, vec2 b, float r) {
   vec2 q = abs(p) - b + r;
   return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
-}
-
-vec3 spectrum(float t) {
-  return clamp(0.5 + 0.5 * cos(6.2831853 * (t + vec3(0.0, 0.33, 0.67))), 0.0, 1.0);
-}
-
-vec3 sampleImage(vec2 uv) {
-  float spread = uSpreadPx / max(uSize.x, uSize.y * uImageAspect);
-  if (abs(spread) < 0.0004) return texture2D(uImage, uv).rgb;
-  float jitter = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
-  vec3 total = vec3(0.0);
-  vec3 weights = vec3(0.0);
-  for (int k = 0; k < 9; k++) {
-    float t = (float(k) + jitter) / 9.0;
-    vec3 w = spectrum(t * 0.82);
-    total += texture2D(uImage, uv + vec2((t - 0.5) * spread, 0.0)).rgb * w;
-    weights += w;
-  }
-  return total / weights;
 }
 
 void main() {
@@ -148,22 +115,7 @@ void main() {
   }
   uv += 0.5;
 
-  vec3 full = sampleImage(uv);
-  float luma = dot(full, vec3(0.2126, 0.7152, 0.0722));
-  vec3 gray = vec3(luma);
-
-  float along = uDirection > 0.0 ? vUv.x : 1.0 - vUv.x;
-  float front = uReveal;
-  float behind = uReveal < -0.5 ? 0.0 : 1.0 - smoothstep(front - uBand, front, along);
-  float amount = max(uBase, behind);
-  vec3 color = mix(gray, full, amount);
-  if (uReveal > -0.5) {
-    float mid = front - uBand * 0.5;
-    float bandShape = exp(-pow((along - mid) / (uBand * 0.42), 2.0));
-    vec3 light = spectrum(clamp((along - front + uBand) / uBand, 0.0, 1.0) * 0.82);
-    color += light * bandShape * uSweep * 0.28 * (1.0 - uBase);
-  }
-  color *= uBright;
+  vec3 color = texture2D(uImage, uv).rgb;
 
   vec3 placeholder = vec3(0.5);
   float loaded = clamp(uLoaded, 0.0, 1.0);
@@ -206,13 +158,6 @@ function createPrism(THREE, root, stage, sources, onActive) {
         uSize: { value: new THREE.Vector2(1, 1) },
         uRadius: { value: SETTINGS.radius },
         uLoaded: { value: 0 },
-        uBase: { value: 0 },
-        uReveal: { value: -1 },
-        uDirection: { value: 1 },
-        uBand: { value: 0.24 },
-        uSweep: { value: 1 },
-        uSpreadPx: { value: 0 },
-        uBright: { value: 1 },
         uAlpha: { value: 1 },
       },
       vertexShader,
@@ -243,12 +188,8 @@ function createPrism(THREE, root, stage, sources, onActive) {
   let wheelAt = 0;
   let active = 0;
   let reportedActive = NaN;
-  let sweepIndex = 0;
-  let sweepStart = motion.matches ? -10 : 0.35;
-  let sweepDirection = 1;
   let hovered = null;
   let pointerInside = false;
-  let time = 0;
   let autoClock = 0;
   let raf = 0;
   let timer = 0;
@@ -258,7 +199,6 @@ function createPrism(THREE, root, stage, sources, onActive) {
   let consumed = false;
   let lastMoveAt = 0;
   let press = null;
-  const colors = new Map();
   const knotX = new Float64Array(REACH + 2);
   const knotW = new Float64Array(REACH + 2);
   let stride = 1;
@@ -384,21 +324,11 @@ function createPrism(THREE, root, stage, sources, onActive) {
     raf = requestAnimationFrame(frame);
   };
 
-  const colorFor = (index) => {
-    let entry = colors.get(index);
-    if (!entry) {
-      entry = { value: 0, velocity: 0 };
-      colors.set(index, entry);
-    }
-    return entry;
-  };
-
   function frame(now) {
     raf = 0;
     if (lost) return;
     const dt = last ? Math.min(Math.max((now - last) / 1000, 0), 0.05) : 1 / 60;
     last = now;
-    time += dt;
     const reduced = motion.matches;
     let busy = false;
 
@@ -429,17 +359,7 @@ function createPrism(THREE, root, stage, sources, onActive) {
       busy = true;
     }
 
-    // A new middle card starts its colour sweep
-    const nextActive = Math.round(pos);
-    if (nextActive !== active) {
-      sweepDirection = nextActive > active ? 1 : -1;
-      const outgoing = colorFor(active);
-      const revealed = clamp((time - sweepStart) / SETTINGS.sweepDuration, 0, 1);
-      outgoing.value = Math.max(outgoing.value, revealed);
-      active = nextActive;
-      sweepIndex = active;
-      sweepStart = time;
-    }
+    active = Math.round(pos);
     if (wrap(active) !== reportedActive) {
       reportedActive = wrap(active);
       onActive(reportedActive);
@@ -449,11 +369,6 @@ function createPrism(THREE, root, stage, sources, onActive) {
     buildProfile();
     const c = Math.round(pos);
 
-    const sweepProgress = reduced ? 2 : (time - sweepStart) / SETTINGS.sweepDuration;
-    const band = 0.26;
-    if (sweepProgress < 1.4) busy = true;
-    const speed = Math.abs(posV) * spacing();
-    const spreadPx = reduced ? 0 : clamp(speed * 0.006 * SETTINGS.dispersion, 0, 22) * Math.sign(posV);
 
     for (let k = 0; k < SLOTS; k++) {
       const slot = slots[k];
@@ -484,42 +399,6 @@ function createPrism(THREE, root, stage, sources, onActive) {
       uniforms.uSize.value.set(spot.w, spot.h);
       uniforms.uRadius.value = SETTINGS.radius * (spot.h / activeH);
       uniforms.uAlpha.value = alpha;
-      uniforms.uBright.value = 1 - SETTINGS.dim * smooth(Math.abs(d));
-      uniforms.uSpreadPx.value = spreadPx * (1 - smooth((Math.abs(d) - 0.5) / 1.5));
-      uniforms.uSweep.value = SETTINGS.sweep;
-      uniforms.uBand.value = band;
-      uniforms.uDirection.value = sweepDirection;
-
-      // The middle card sweeps into colour, the rest fade back to grey
-      // (a side card under the pointer gets a little colour back)
-      const entry = colorFor(index);
-      const peek = hovered === index && index !== active ? 0.6 : 0;
-      if (index === sweepIndex && index === active) {
-        uniforms.uBase.value = Math.min(entry.value, 1);
-        if (sweepProgress >= 1 + band) {
-          entry.value = 1;
-          entry.velocity = 0;
-          uniforms.uReveal.value = -1;
-          uniforms.uBase.value = 1;
-        } else {
-          uniforms.uReveal.value = sweepProgress * (1 + band);
-        }
-      } else {
-        [entry.value, entry.velocity] = springTo(
-          entry.value,
-          entry.velocity,
-          peek,
-          dt,
-          reduced ? 0.05 : peek > 0 ? 0.45 : 0.7,
-        );
-        if (Math.abs(entry.value - peek) > 1e-3) busy = true;
-        uniforms.uBase.value = clamp(entry.value, 0, 1);
-        uniforms.uReveal.value = -1;
-      }
-    }
-
-    for (const key of Array.from(colors.keys())) {
-      if (Math.abs(key - pos) > 8) colors.delete(key);
     }
 
     // The caption sits just under the middle card, as wide as it
@@ -738,7 +617,6 @@ function setUpCarousel(THREE, root) {
   bar.innerHTML = `
     <p class="prism-carousel-caption" aria-live="polite">
       <span class="main-caption"></span>
-      <span class="figure-card-text"></span>
     </p>
     <div class="prism-carousel-controls">
       <button class="prism-carousel-button" type="button" aria-label="Previous picture">
@@ -753,14 +631,12 @@ function setUpCarousel(THREE, root) {
 
   const caption = bar.querySelector(".prism-carousel-caption");
   const title = caption.querySelector(".main-caption");
-  const text = caption.querySelector(".figure-card-text");
   const counter = bar.querySelector(".prism-carousel-count");
   const [previous, next] = bar.querySelectorAll("button");
 
   const show = (index) => {
     const row = rows[index];
     title.textContent = row.querySelector(".main-caption").textContent;
-    text.textContent = row.querySelector(".figure-card-text").textContent;
     counter.textContent = `${index + 1} / ${rows.length}`;
     caption.dataset.marker = index % 3; // Peach, lime, blue, then round again
     rows.forEach((item, i) => item.classList.toggle("is-current", i === index));
