@@ -600,6 +600,9 @@ th {
 .project-poba .highlight-yellow { --highlighter: url("/assets/highlighter-poba-yellow.svg"); }
 .project-poba .highlight-cyan { --highlighter: url("/assets/highlighter-poba-cyan.svg"); }
 .project-poba .highlight-green { --highlighter: url("/assets/highlighter-poba-green.svg"); }
+.project-lumat .highlight-purple { --highlighter: url("/assets/highlighter-lumat-purple.svg"); }
+.project-lumat .highlight-lime { --highlighter: url("/assets/highlighter-lumat-lime.svg"); }
+.project-lumat .highlight-blue { --highlighter: url("/assets/highlighter-lumat-blue.svg"); }
 
 .text-yellow {
   color: var(--lemonite-600);
@@ -4548,6 +4551,37 @@ That’s a wrap, class! 🧑‍🎓✨
 @media (max-width: 767px) {
   .lumat-decision-art-second {
     display: block;
+  }
+}
+
+/* Lumat chart cards: three across (two for findings), stacked on phones */
+.lumat-card-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.lumat-card-row-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.lumat-card-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.lumat-card-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 767px) {
+  .lumat-card-row,
+  .lumat-card-row-2 {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .lumat-card-stack {
+    gap: 1rem;
   }
 }
 
