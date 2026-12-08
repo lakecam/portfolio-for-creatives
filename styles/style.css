@@ -4126,6 +4126,14 @@ That’s a wrap, class! 🧑‍🎓✨
   }
 }
 
+/* Phones bring the content in to 16px, so the details come with it */
+@media (max-width: 599px) {
+  .project-page aside .section-container:has(> .col-5) {
+    padding-inline: 1rem;
+  }
+}
+
+
 .project-page .background-poba-cream-pattern .eyebrow.eyebrow-poba-large {
   color: #3f3f46;
 }
