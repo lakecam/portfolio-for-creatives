@@ -1,0 +1,102 @@
+/* ------------------------------------------------------------------- */
+/* Timeline                                                            */
+/* Journey steps joined by a line that draws itself as you scroll,     */
+/* filling each numbered dot as it gets there. Across on wide screens, */
+/* down the left on phones and tablets. Ported from React Bits Pro's   */
+/* Timeline block.                                                     */
+/* Needs timeline.js. Safely delete this file if unused.               */
+/* ------------------------------------------------------------------- */
+
+.timeline > .section-item {
+  --draw: 1;
+  position: relative;
+}
+
+.timeline .breadcrumb-number {
+  position: relative;
+  z-index: 1;
+  background: #18181b;
+  color: #fafafa;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.timeline.is-drawing .breadcrumb-number:not(.is-reached) {
+  background: var(--neutral-200);
+  color: #18181b;
+}
+
+/* Wide screens: the dark line runs across, over the grey one */
+@media (min-width: 992px) {
+  .timeline > .section-item::after {
+    content: "";
+    position: absolute;
+    top: calc(11rem + 1.5rem + 1rem); /* card, gap, half the dot */
+    left: 0;
+    width: calc(100% + 2rem);
+    height: 1px;
+    background: #18181b;
+    transform: scaleX(var(--draw));
+    transform-origin: 0 50%;
+  }
+  .timeline > .section-item:last-child::after {
+    width: 100%;
+  }
+}
+
+/* Phones and tablets: dot on the left, words then card beside it */
+@media (max-width: 991px) {
+  .project-page .section-container.timeline {
+    gap: 0;
+  }
+  .project-page .timeline > .section-item {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+    width: 100%;
+    margin: 0 0 2rem;
+    padding: 0;
+  }
+  .project-page .timeline > .section-item:last-child {
+    margin-bottom: 0;
+  }
+  .project-page .timeline .breadcrumb-number {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    margin: 0;
+  }
+  .project-page .timeline .eyebrow {
+    grid-column: 2;
+    margin: 0.375rem 0 0.75rem;
+  }
+  .project-page .timeline > .section-item > p {
+    grid-column: 2;
+    margin: 0;
+  }
+  .project-page .timeline .journey-map-card-wrapper {
+    grid-column: 2;
+    grid-row: 3;
+    height: auto;
+    min-height: 0;
+    margin: 1rem 0 0;
+  }
+  .project-page .timeline .journey-map-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  /* The line from each dot down to the next */
+  .timeline > .section-item:not(:last-child)::before,
+  .timeline > .section-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    left: calc(1rem - 0.5px);
+    width: 1px;
+    height: calc(100% + 2rem);
+    background: #e4e4e7;
+  }
+  .timeline > .section-item:not(:last-child)::after {
+    background: #18181b;
+    transform: scaleY(var(--draw));
+    transform-origin: 50% 0;
+  }
+}

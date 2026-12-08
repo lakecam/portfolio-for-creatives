@@ -33,6 +33,11 @@
     <link rel="stylesheet" href="/styles/user-cursor.css" />
     <link rel="stylesheet" href="/styles/project-switcher.css?v=20261208" />
     <link rel="stylesheet" href="/styles/glass-float.css" />
+    <link rel="stylesheet" href="/styles/keycaps.css" />
+    <link rel="stylesheet" href="/styles/pipeline.css" />
+    <link rel="stylesheet" href="/styles/story-player.css" />
+    <link rel="stylesheet" href="/styles/magic-transform.css" />
+    <link rel="stylesheet" href="/styles/timeline.css" />
   </head>
 
   <body class="work-page project-page project-1 project-monty">
@@ -222,8 +227,42 @@
               <p class="max-w-383">With a specialist app for each job, the context for a single task ends up split across five.</p>
             </div>
             <div class="section-item width-two-thirds">
-              <figure>
-                <img src="/assets/lake-cam--monty--status-quo--5-tools-for-1-workflow.webp" width="1760" height="994" alt="Table of 5 workflow stages, the apps used for each and a note on each: Capture (ScreenPipe, Rewind) records everything but is hard to search; Store (ReName, Eagle, Dropover) separates information from its context; Retrieve (DevonThink, RayCast) has an overwhelming index; Distill (PDFPals, Heptabase) uses RAG-powered chats and affinity maps; Execute (Popclip, Clop, Kerlig) needs reconfiguring" loading="lazy" decoding="async" />
+              <figure class="pipeline-window">
+                <div class="pipeline-screen">
+                  <div class="pipeline-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <ol class="pipeline" aria-label="The 5 workflow stages, the apps used for each and a note on each">
+                    <li class="pipeline-step" data-state="done">
+                      <span class="pipeline-beam"></span>
+                      <span class="pipeline-icon"><img src="/assets/icon-pixel-capture.svg" width="42" height="42" alt="" /></span>
+                      <span class="pipeline-label"><span class="pipeline-title">Capture</span><span class="pipeline-apps">ScreenPipe, Rewind</span></span>
+                      <span class="pipeline-note">Records everything but difficult to search through</span>
+                    </li>
+                    <li class="pipeline-step" data-state="done" style="--fill: 1">
+                      <span class="pipeline-beam"></span>
+                      <span class="pipeline-icon"><img src="/assets/icon-pixel-store.svg" width="42" height="42" alt="" /></span>
+                      <span class="pipeline-label"><span class="pipeline-title">Store</span><span class="pipeline-apps">ReName, Eagle, Dropover</span></span>
+                      <span class="pipeline-note">Preserves information but separates its context</span>
+                    </li>
+                    <li class="pipeline-step" data-state="done" style="--fill: 1">
+                      <span class="pipeline-beam"></span>
+                      <span class="pipeline-icon"><img src="/assets/icon-pixel-retrieve.svg" width="42" height="42" alt="" /></span>
+                      <span class="pipeline-label"><span class="pipeline-title">Retrieve</span><span class="pipeline-apps">DevonThink, RayCast</span></span>
+                      <span class="pipeline-note">Finds context but with an overwhelming index search</span>
+                    </li>
+                    <li class="pipeline-step" data-state="running" style="--fill: 1">
+                      <span class="pipeline-beam"></span>
+                      <span class="pipeline-icon"><img src="/assets/icon-pixel-distill.svg" width="42" height="42" alt="" /></span>
+                      <span class="pipeline-label"><span class="pipeline-title">Distill</span><span class="pipeline-apps">PDFPals, Heptabase</span></span>
+                      <span class="pipeline-note">Distillation via RAG-powered chats, and affinity maps</span>
+                    </li>
+                    <li class="pipeline-step" data-state="idle">
+                      <span class="pipeline-beam"></span>
+                      <span class="pipeline-icon"><img src="/assets/icon-pixel-execute.svg" width="42" height="42" alt="" /></span>
+                      <span class="pipeline-label"><span class="pipeline-title">Execute</span><span class="pipeline-apps">Popclip, Clop, Kerlig</span></span>
+                      <span class="pipeline-note">Optimises execution but requires reconfiguration</span>
+                    </li>
+                  </ol>
+                </div>
               </figure>
             </div>
           </div>
@@ -243,7 +282,7 @@
             </div>
           </div>
 
-          <div class="section-container journey-map-container monty-journey reveal-stagger">
+          <div class="section-container journey-map-container monty-journey timeline reveal-stagger">
             <div class="section-item col-5">
               <div class="figure-card journey-map-card-wrapper">
                 <div class="journey-map-card">
@@ -338,7 +377,19 @@
             </div>
             <div class="section-item col-2">
               <figure class="figure-card figure-card-ink">
-                <img src="/assets/lake-cam--monty--decisions--inbox-first-rooms-later.webp" width="1268" height="480" alt="Scattered captures collect in a yellow Inbox, then an arrow leads to them sorted into separate rooms" loading="lazy" decoding="async" />
+                <div class="magic-transform" role="img" aria-label="A stream of captures pours into a yellow Inbox, and one at a time they fly out and land sorted in separate rooms">
+                  <div class="magic-transform-stream"><div class="magic-transform-track"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+                  <div class="magic-transform-inbox">Inbox<div><span></span><span></span><span></span></div></div>
+                  <div class="magic-transform-room is-landed" style="top: calc(70 * var(--u))"><span></span><span></span></div>
+                  <div class="magic-transform-room" style="top: calc(106 * var(--u))"><span></span><span></span></div>
+                  <div class="magic-transform-room" style="top: calc(142 * var(--u))"><span></span><span></span></div>
+                  <span class="magic-transform-flyer"></span>
+                  <span class="magic-transform-bit" style="left: calc(388 * var(--u)); top: calc(117 * var(--u)); opacity: 0.8"></span>
+                  <span class="magic-transform-bit" style="left: calc(378 * var(--u)); top: calc(120 * var(--u)); opacity: 0.65"></span>
+                  <span class="magic-transform-bit" style="left: calc(369 * var(--u)); top: calc(116 * var(--u)); opacity: 0.5"></span>
+                  <span class="magic-transform-bit" style="left: calc(361 * var(--u)); top: calc(121 * var(--u)); opacity: 0.35"></span>
+                  <span class="magic-transform-bit" style="left: calc(353 * var(--u)); top: calc(118 * var(--u)); opacity: 0.2"></span>
+                </div>
                 <figcaption>
                   <span class="main-caption">Inbox first, rooms later</span>
                   <span class="figure-card-text">Nothing gets sorted at capture time, so <b class="bold">the Inbox can pile up</b>.</span>
@@ -398,7 +449,21 @@
             </div>
             <div class="section-item width-third">
               <figure class="figure-card figure-card-note">
-                <img src="/assets/lake-cam--monty--interaction--keyboard-or-menu-bar.webp" width="816" height="640" alt="Option Space keys, or a click on Monty's yellow icon in the menu bar" loading="lazy" decoding="async" />
+                <div class="keycaps-stage" role="img" aria-label="Option Space keys, or a click on Monty's yellow icon in the menu bar">
+                  <div class="keycaps-row">
+                    <div class="keycaps">
+                      <span class="keycap" data-key="Alt"><span class="keycap-shadow"></span><span class="keycap-body"><span class="keycap-top">⌥</span></span></span>
+                      <span class="keycap keycap-wide" data-key=" "><span class="keycap-shadow"></span><span class="keycap-body"><span class="keycap-top">Space</span></span></span>
+                    </div>
+                    <span class="keycaps-or">or click</span>
+                  </div>
+                  <div class="keycaps-menu-bar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span class="keycaps-target"></span>
+                  </div>
+                </div>
                 <figcaption>
                   <span class="figure-card-text">Monty stays out of the dock, with an optional menu bar icon for quick access.</span>
                 </figcaption>
@@ -439,83 +504,82 @@
               <h2>Saved context<br> <span class="text-highlight">comes back mid-task</span></h2>
             </div>
           </div>
-          <div class="section-container monty-screens-head reveal-stagger">
-            <div class="section-item col-1">
+          <div class="section-container monty-card-rows monty-stories reveal-stagger">
+            <div class="section-item col-2">
               <h3 class="h3-large h3-step">Capture</h3>
-            </div>
-          </div>
-          <div class="section-container monty-card-rows reveal-stagger">
-            <div class="section-item col-3">
-              <figure class="figure-card figure-card-dark">
+              <figure class="figure-card figure-card-dark story-player">
                 <div class="monty-screen-frame">
-                  <img src="/assets/lake-cam--monty--final-screens--capture-1-1-shortcut.webp" width="720" height="466" alt="Option Space keys shown over a dimmed Mac desktop with an art direction board open" loading="lazy" decoding="async" />
+                  <div class="story-player-stage" role="group" aria-roledescription="carousel" aria-label="Capture screens" tabindex="0">
+                    <div class="story-player-slide is-current">
+                      <img src="/assets/lake-cam--monty--final-screens--capture-1-1-shortcut.webp" width="720" height="466" alt="Option Space keys shown over a dimmed Mac desktop with an art direction board open" loading="lazy" decoding="async" draggable="false" />
+                    </div>
+                    <div class="story-player-slide" aria-hidden="true">
+                      <img src="/assets/lake-cam--monty--final-screens--capture-2-a-radial-menu.webp" width="720" height="466" alt="Monty's circular capture menu over the board, split into Screen, File, Note and Audio, with the cursor on Screen" loading="lazy" decoding="async" draggable="false" />
+                    </div>
+                    <div class="story-player-slide" aria-hidden="true">
+                      <img src="/assets/lake-cam--monty--final-screens--capture-3-saved.webp" width="720" height="466" alt="Saved panel with a preview of the captured screen, a smart name and note field, Inbox chosen as the destination and the cursor on Save" loading="lazy" decoding="async" draggable="false" />
+                    </div>
+                    <div class="story-player-progress" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+                    <button type="button" class="story-player-arrow is-prev" aria-label="Previous screen"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+                    <button type="button" class="story-player-arrow is-next" aria-label="Next screen"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+                  </div>
                 </div>
-                <figcaption>
-                  <span class="main-caption">Option Space</span>
-                  <span class="figure-card-text">Starts a capture from any app</span>
+                <figcaption aria-live="polite">
+                  <span class="story-player-caption">
+                    <span class="main-caption">Option Space</span>
+                    <span class="figure-card-text">Starts a capture from any app</span>
+                  </span>
+                  <span class="story-player-caption" hidden>
+                    <span class="main-caption">Capture menu</span>
+                    <span class="figure-card-text">Screen, file, note or audio</span>
+                  </span>
+                  <span class="story-player-caption" hidden>
+                    <span class="main-caption">Saved</span>
+                    <span class="figure-card-text">Goes straight to the Inbox</span>
+                  </span>
+                  <button type="button" class="story-player-pause" aria-label="Pause">
+                    <svg class="is-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor" /><rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor" /></svg>
+                    <svg class="is-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z" fill="currentColor" /></svg>
+                  </button>
                 </figcaption>
               </figure>
             </div>
-            <div class="section-item col-3">
-              <figure class="figure-card figure-card-dark">
-                <div class="monty-screen-frame">
-                  <img src="/assets/lake-cam--monty--final-screens--capture-2-a-radial-menu.webp" width="720" height="466" alt="Monty's circular capture menu over the board, split into Screen, File, Note and Audio, with the cursor on Screen" loading="lazy" decoding="async" />
-                </div>
-                <figcaption>
-                  <span class="main-caption">Capture menu</span>
-                  <span class="figure-card-text">Screen, file, note or audio</span>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="section-item col-3">
-              <figure class="figure-card figure-card-dark">
-                <div class="monty-screen-frame">
-                  <img src="/assets/lake-cam--monty--final-screens--capture-3-saved.webp" width="720" height="466" alt="Saved panel with a preview of the captured screen, a smart name and note field, Inbox chosen as the destination and the cursor on Save" loading="lazy" decoding="async" />
-                </div>
-                <figcaption>
-                  <span class="main-caption">Saved</span>
-                  <span class="figure-card-text">Goes straight to the Inbox</span>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <div class="section-container monty-screens-head reveal-stagger">
-            <div class="section-item col-1">
+            <div class="section-item col-2">
               <h3 class="h3-large h3-step">Retrieve</h3>
-            </div>
-          </div>
-          <div class="section-container monty-card-rows reveal-stagger">
-            <div class="section-item col-3">
-              <figure class="figure-card figure-card-dark">
+              <figure class="figure-card figure-card-dark story-player">
                 <div class="monty-screen-frame">
-                  <img src="/assets/lake-cam--monty--final-screens--retrieval-1-search-by-meaning.webp" width="720" height="466" alt="Monty's search bar over the Mac desktop: typing cal offers a semantic search and a list of matching images named calendar-asset.jpeg" loading="lazy" decoding="async" />
+                  <div class="story-player-stage" role="group" aria-roledescription="carousel" aria-label="Retrieve screens" tabindex="0">
+                    <div class="story-player-slide is-current">
+                      <img src="/assets/lake-cam--monty--final-screens--retrieval-1-search-by-meaning.webp" width="720" height="466" alt="Monty's search bar over the Mac desktop: typing cal offers a semantic search and a list of matching images named calendar-asset.jpeg" loading="lazy" decoding="async" draggable="false" />
+                    </div>
+                    <div class="story-player-slide" aria-hidden="true">
+                      <img src="/assets/lake-cam--monty--final-screens--retrieval-2-instant-preview.webp" width="720" height="466" alt="First calendar-asset.jpeg result highlighted, with a large preview of the photo, a group of people at a table, beside the list" loading="lazy" decoding="async" draggable="false" />
+                    </div>
+                    <div class="story-player-slide" aria-hidden="true">
+                      <img src="/assets/lake-cam--monty--final-screens--retrieval-3-act-on-it.webp" width="720" height="466" alt="calendar-asset.jpeg opened in full: the café table photo with its colour palette, its room path, an 80% compatibility score, a short description and related captures, above Open, Edit, Summarise and Chat actions" loading="lazy" decoding="async" draggable="false" />
+                    </div>
+                    <div class="story-player-progress" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+                    <button type="button" class="story-player-arrow is-prev" aria-label="Previous screen"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+                    <button type="button" class="story-player-arrow is-next" aria-label="Next screen"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+                  </div>
                 </div>
-                <figcaption>
-                  <span class="main-caption">Plain-word search</span>
-                  <span class="figure-card-text">Type what it was about</span>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="section-item col-3">
-              <figure class="figure-card figure-card-dark">
-                <div class="monty-screen-frame">
-                  <img src="/assets/lake-cam--monty--final-screens--retrieval-2-instant-preview.webp" width="720" height="466" alt="First calendar-asset.jpeg result highlighted, with a large preview of the photo, a group of people at a table, beside the list" loading="lazy" decoding="async" />
-                </div>
-                <figcaption>
-                  <span class="main-caption">Instant preview</span>
-                  <span class="figure-card-text">Preview without opening</span>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="section-item col-3">
-              <figure class="figure-card figure-card-dark">
-                <div class="monty-screen-frame">
-                  <img src="/assets/lake-cam--monty--final-screens--retrieval-3-act-on-it.webp" width="720" height="466" alt="calendar-asset.jpeg opened in full: the café table photo with its colour palette, its room path, an 80% compatibility score, a short description and related captures, above Open, Edit, Summarise and Chat actions" loading="lazy" decoding="async" />
-                </div>
-                <figcaption>
-                  <span class="main-caption">Act on it</span>
-                  <span class="figure-card-text">Open, edit or summarise</span>
+                <figcaption aria-live="polite">
+                  <span class="story-player-caption">
+                    <span class="main-caption">Plain-word search</span>
+                    <span class="figure-card-text">Type what it was about</span>
+                  </span>
+                  <span class="story-player-caption" hidden>
+                    <span class="main-caption">Instant preview</span>
+                    <span class="figure-card-text">Preview without opening</span>
+                  </span>
+                  <span class="story-player-caption" hidden>
+                    <span class="main-caption">Act on it</span>
+                    <span class="figure-card-text">Open, edit or summarise</span>
+                  </span>
+                  <button type="button" class="story-player-pause" aria-label="Pause">
+                    <svg class="is-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor" /><rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor" /></svg>
+                    <svg class="is-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z" fill="currentColor" /></svg>
+                  </button>
                 </figcaption>
               </figure>
             </div>
@@ -647,5 +711,10 @@
     <script defer src="/js/user-cursor.js"></script>
     <script defer src="/js/project-switcher.js"></script>
     <script defer src="/js/glass-float.js"></script>
+    <script defer src="/js/keycaps.js"></script>
+    <script defer src="/js/pipeline.js"></script>
+    <script defer src="/js/story-player.js"></script>
+    <script defer src="/js/magic-transform.js"></script>
+    <script defer src="/js/timeline.js"></script>
   </body>
 </html>

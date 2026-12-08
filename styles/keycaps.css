@@ -1,0 +1,165 @@
+/* ------------------------------------------------------------------- */
+/* Keycaps                                                             */
+/* A row of keyboard keys on a small plate that press down on a        */
+/* spring, with an optional menu bar underneath. Ported from React     */
+/* Bits Pro's Keycaps.                                                 */
+/* Needs keycaps.js. Safely delete this file if unused.                */
+/* ------------------------------------------------------------------- */
+
+.keycaps-stage {
+  --key: 3.5rem; /* One key is this tall and this wide */
+  --travel: 4px; /* How far a key goes down */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  aspect-ratio: 816 / 640;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.keycaps-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.keycaps-or {
+  font-size: 1.25rem;
+  color: #6b6b6b;
+}
+
+.keycaps {
+  display: inline-flex;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 19px;
+  background: linear-gradient(180deg, #e9e9ec, #dedee2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.06), 0 24px 44px -28px rgba(20, 20, 40, 0.35);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.keycap {
+  --press: 0;
+  position: relative;
+  width: var(--key);
+  height: var(--key);
+  cursor: pointer;
+}
+.keycap.keycap-wide {
+  width: calc(var(--key) * 1.86);
+}
+
+.keycap-shadow {
+  position: absolute;
+  inset: 12% 4% -5%;
+  border-radius: 10px;
+  background: rgba(24, 24, 40, 0.22);
+  filter: blur(5px);
+  transform: scale(calc(1 - 0.07 * max(0, var(--press))));
+  opacity: calc(1 - 0.4 * clamp(0, var(--press), 1));
+}
+
+/* The sides of the key, a little darker at the bottom */
+.keycap-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #fff94f 0%, #fff94d 40%, #d4cf40 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform: translateY(calc(var(--press) * var(--travel)));
+  will-change: transform;
+}
+.keycap-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  opacity: calc(0.09 * clamp(0, var(--press), 1));
+  pointer-events: none;
+}
+
+/* The top of the key, where the legend sits */
+.keycap-top {
+  position: absolute;
+  inset: 5.5% 10% 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: radial-gradient(120% 90% at 50% 16%, #fffb63, #fffa55 52%, #f7f14b);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 1.5px rgba(0, 0, 0, 0.12);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #373737;
+}
+.keycap-wide .keycap-top {
+  font-size: 1.0625rem;
+}
+
+/* Menu bar with Monty's icon at the end */
+.keycaps-menu-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  background: #f4f4f5;
+}
+.keycaps-menu-bar span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #c4c4c4;
+}
+.keycaps-menu-bar .keycaps-target {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #fff94d;
+}
+.keycaps-target.is-pulsing {
+  animation: keycaps-pulse 0.6s ease-out;
+}
+@keyframes keycaps-pulse {
+  40% {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 6px rgba(255, 249, 77, 0.35);
+  }
+}
+
+@media (max-width: 37.5rem) {
+  .keycaps-stage {
+    --key: 2.625rem;
+    --travel: 3px;
+    gap: 1.25rem;
+  }
+  .keycaps-row {
+    gap: 0.875rem;
+  }
+  .keycaps {
+    gap: 6px;
+    padding: 8px;
+    border-radius: 15px;
+  }
+  .keycaps-or {
+    font-size: 1rem;
+  }
+  .keycap-top {
+    font-size: 0.9375rem;
+  }
+  .keycap-wide .keycap-top {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keycaps-target.is-pulsing {
+    animation: none;
+  }
+}

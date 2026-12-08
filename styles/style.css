@@ -4423,6 +4423,9 @@ That’s a wrap, class! 🧑‍🎓✨
 }
 
 /* Final screens: each screen sits in a darker frame inside its card */
+.project-page .monty-stories h3 {
+  margin-bottom: 2rem;
+}
 .project-page .monty-final-screens .eyebrow {
   color: #f4f4f5;
 }
