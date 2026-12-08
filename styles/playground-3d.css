@@ -1,13 +1,13 @@
 /* ------------------------------------------------------------------- */
 /* Playground 3D                                                       */
-/* The Spriig playground model on its own dark stage, so it reads as   */
+/* The Spriig playground model on its own zinc stage, so it reads as   */
 /* an object you can handle, not another picture. Drag to turn it,     */
 /* click then scroll (or pinch) to zoom. Uses the model-viewer         */
 /* library, loaded from cdnjs on the Spriig page.                      */
 /* Needs playground-3d.js. Safely delete this file if unused.          */
 /* ------------------------------------------------------------------- */
 
-/* Dark stage with a soft pool of light under the model, so it stands
+/* Zinc stage with a soft pool of light under the model, so it stands
    apart from the page and from the flat renders around it */
 .playground-3d-stage {
   position: relative;
@@ -15,8 +15,8 @@
   padding: var(--padding-tiny);
   border-radius: 20px;
   background:
-    radial-gradient(ellipse 55% 45% at 50% 58%, rgb(255 255 255 / 0.16), transparent 70%),
-    #0f0f0f;
+    radial-gradient(ellipse 55% 45% at 50% 58%, rgb(255 255 255 / 0.35), transparent 70%),
+    #a1a1aa;
 }
 
 /* Faint dot grid on the floor, fading out towards the top */
@@ -24,7 +24,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(255 255 255 / 0.3) 1px, transparent 1px);
   background-size: 18px 18px;
   -webkit-mask-image: linear-gradient(transparent 25%, #000 85%);
   mask-image: linear-gradient(transparent 25%, #000 85%);
@@ -35,11 +35,11 @@
   position: relative;
   padding: 0.25rem 0.5rem 0.5rem;
   text-align: center;
-  color: #a3a3a3;
+  color: #262626;
 }
 
 .playground-3d-stage .main-caption {
-  color: #ffffff;
+  color: #0a0a0a;
 }
 
 .playground-3d-stage .figure-card-text {
@@ -102,7 +102,7 @@
 }
 
 .playground-3d:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid #262626;
   outline-offset: 2px;
 }
 
@@ -113,7 +113,7 @@
   bottom: 0.75rem;
   padding: 0.375rem 0.75rem;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.14);
+  background: rgb(9 9 11 / 0.7);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: #ffffff;
