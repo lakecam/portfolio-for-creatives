@@ -762,6 +762,7 @@ function setUpCarousel(THREE, root) {
     title.textContent = row.querySelector(".main-caption").textContent;
     text.textContent = row.querySelector(".figure-card-text").textContent;
     counter.textContent = `${index + 1} / ${rows.length}`;
+    caption.dataset.marker = index % 3; // Peach, lime, blue, then round again
     rows.forEach((item, i) => item.classList.toggle("is-current", i === index));
     if (!motion.matches) {
       caption.animate(
@@ -771,6 +772,13 @@ function setUpCarousel(THREE, root) {
         ],
         { duration: 460, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
       );
+      // The highlighter swipes across the title, left to right
+      title.animate([{ backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%" }], {
+        duration: 420,
+        delay: 160,
+        easing: "cubic-bezier(0.5, 0, 0.25, 1)",
+        fill: "backwards",
+      });
     }
   };
 

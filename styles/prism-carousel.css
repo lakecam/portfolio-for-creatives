@@ -131,6 +131,24 @@
   text-transform: uppercase;
 }
 
+/* Highlighter: a marker pass behind each title, like a highlighted
+   line in a book. Uneven and a little crooked, in a new colour for
+   each picture. */
+.prism-carousel-caption .main-caption {
+  align-self: flex-start;
+  margin-inline: -0.25em; /* The strip runs past the words, the words stay in line */
+  padding-inline: 0.25em;
+  background: url("/assets/highlighter-marker-peach.svg") left center / 100% 100% no-repeat;
+}
+
+.prism-carousel-caption[data-marker="1"] .main-caption {
+  background-image: url("/assets/highlighter-marker-lime.svg");
+}
+
+.prism-carousel-caption[data-marker="2"] .main-caption {
+  background-image: url("/assets/highlighter-marker-blue.svg");
+}
+
 .project-page .prism-carousel-caption .figure-card-text {
   font-size: 0.875rem;
   line-height: 1.25rem;
