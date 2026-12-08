@@ -221,40 +221,6 @@
   font-size: 0.9375rem;
 }
 
-/* Status: success metric in Poba blue, future considerations on white */
-.project-poba main .poba-status-card {
-  height: 100%;
-  padding: 1.5rem;
-  border-radius: 1rem;
-  background: #fff;
-}
-.project-poba main .poba-status-card p {
-  line-height: 1.7;
-}
-.project-poba main .poba-status-card p.poba-status-card-label {
-  margin-bottom: 0.75rem;
-  color: #52525c;
-  font-size: 0.875rem; /* Same size as the eyebrows */
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-.project-poba main .poba-status-card-metric {
-  background: #0a60b8;
-}
-.project-poba main .poba-status-card-metric p {
-  color: #dbeafe;
-}
-.project-poba main .poba-status-card-metric p.poba-status-card-label {
-  color: #dbeafe;
-}
-.project-poba main .poba-status-card-metric p.poba-status-card-lead {
-  margin-bottom: 0.75rem;
-  color: #fff;
-  font-size: 1.25rem;
-  line-height: 1.5;
-}
-
 /* Decision 02: both sheets on one blue grid panel; stacked on phones */
 .project-poba main .poba-decision-02-art img,
 .project-poba main .poba-decision-02-art-second {
@@ -269,13 +235,4 @@
   .project-poba main .poba-decision-02-art-second {
     display: block;
   }
-}
-.project-poba main .section-container:has(> .section-item > .poba-status-card) {
-  align-items: stretch;
-}
-.project-poba main .section-item:has(> .poba-status-card) {
-  display: flex;
-}
-.project-poba main .poba-status-card {
-  flex: 1;
 }
