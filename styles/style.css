@@ -4388,8 +4388,16 @@ That’s a wrap, class! 🧑‍🎓✨
 }
 
 /* Final screens: each screen sits in a darker frame inside its card */
-.project-page .monty-stories h3 {
+.project-page main .monty-stories .section-item > h3 {
   margin-bottom: 2rem;
+}
+.monty-card-rows.monty-stories > .section-item > .figure-card {
+  height: auto;
+}
+
+/* Captions sit 24px in from the sides and bottom, 16px under the picture */
+.project-page :is(.monty-card-rows, .monty-final-screens) .figure-card:is(.figure-card-dark, .figure-card-ink) figcaption {
+  padding: 1rem;
 }
 .project-page .monty-final-screens .eyebrow {
   color: #f4f4f5;
