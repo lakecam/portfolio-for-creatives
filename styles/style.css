@@ -3191,9 +3191,45 @@ a.nav-link-primary:hover {
   .comparison-table td {
     padding: 0.5rem;
   }
-  
-  
-  
+  /* The text table stacks: name first, then each answer with its label */
+  .comparison-table-text thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .comparison-table-text :is(table, tbody, tr, th, td) {
+    display: block;
+    width: auto;
+  }
+  .comparison-table-text th:first-child {
+    width: auto;
+    padding: 0.75rem 1rem 0.25rem;
+  }
+  .comparison-table-text td {
+    width: auto;
+    padding: 0 1rem 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .comparison-table-text td:last-child {
+    padding-bottom: 0.75rem;
+  }
+  .comparison-table-text td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--neutral-900);
+  }
+  .comparison-table-text tbody tr > :first-child {
+    border-radius: 0.5rem 0.5rem 0 0;
+  }
+  .comparison-table-text tbody tr > :last-child {
+    border-radius: 0 0 0.5rem 0.5rem;
+  }
+  .comparison-table-text tbody tr > td:not(:last-child) {
+    border-radius: 0;
+  }
 }
 .background-lumat-texture-purple {
   background: url("/assets/lumat-texture-purple.svg") center / cover no-repeat;
