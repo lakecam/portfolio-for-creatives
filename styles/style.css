@@ -3938,6 +3938,17 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page p.eyebrow + h2 {
   margin-top: 0;
 }
+/* An eyebrow always sits 24px above the heading it labels */
+.project-page p.eyebrow:has(+ :is(h1, h2, h3, h4)) {
+  margin-bottom: 1.5rem;
+}
+.project-page main p.eyebrow + :is(h2, h3, h4) {
+  margin-top: 0;
+}
+/* Tiles that already space their children with a gap take it off the 24px */
+.project-page .problem-tile-white p.eyebrow:has(+ :is(h2, h3, h4)) {
+  margin-bottom: calc(1.5rem - var(--gap-small));
+}
 
 /* Numbers line up in stats, dates and tables */
 .project-page :is(.big-stat, .medium-stat, .test-plan, .comparison-table, aside .col-5 p) {
