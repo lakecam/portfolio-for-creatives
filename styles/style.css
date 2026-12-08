@@ -3086,6 +3086,20 @@ a.nav-link-primary:hover {
   color: var(--neutral-600);
 }
 
+/* Text table: three even columns of words instead of marks */
+.comparison-table-text th,
+.comparison-table-text td {
+  text-align: left;
+  vertical-align: top;
+}
+.comparison-table-text th:first-child {
+  width: 26%;
+}
+.comparison-table-text td {
+  width: 37%;
+  color: var(--neutral-700);
+}
+
 /* Phones: tighter cells so the three columns still fit side by side */
 @media (max-width: 37.5rem) {
   .comparison-table {
@@ -4557,6 +4571,10 @@ That’s a wrap, class! 🧑‍🎓✨
     padding-top: 2rem;
     background: linear-gradient(rgb(9 9 11 / 0.08), rgb(9 9 11 / 0.08)) top center /
       calc(100% - 2 * (2rem + 0.75rem)) 1px no-repeat;
+  }
+  /* Six details share the row */
+  .project-page aside .section-container:has(> .col-5:nth-child(6)) > .col-5 {
+    width: calc(100% / 6);
   }
 }
 
