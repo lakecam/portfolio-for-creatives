@@ -100,7 +100,8 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: #fd6b00; /* Spriig orange */
+  background: #fd6b00;
+  box-shadow: 0 0 8px 1px rgb(253 107 0 / 0.7); /* Spriig orange, lit like a status light */
 }
 
 .playground-3d {
