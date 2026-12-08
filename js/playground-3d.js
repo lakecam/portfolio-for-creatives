@@ -2,8 +2,8 @@
    Playground 3D
    ----------------------------------------------------------------
    The 3D viewer (model-viewer) is a big script, so it only loads
-   once the model comes near the screen. Until then the card shows
-   a still render of the same view.
+   once the model comes near the screen. Until then the window
+   shows a still render of the same view.
 
    Scrolling over the model would zoom it instead of moving down the
    page. So zoom starts off, turns on once the model is clicked or

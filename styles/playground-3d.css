@@ -1,14 +1,14 @@
 /* ------------------------------------------------------------------- */
 /* Playground 3D                                                       */
 /* The Spriig playground model in a glass window like an old Mac one,  */
-/* so it reads as something to handle, not another picture. Drag to    */
+/* so it reads as something you can handle. Drag to                    */
 /* turn it, click then scroll (or pinch) to zoom. Uses the             */
 /* model-viewer library, loaded from cdnjs on the Spriig page.         */
 /* Needs playground-3d.js. Safely delete this file if unused.          */
 /* ------------------------------------------------------------------- */
 
-/* Glass window around the model, with a light shadow so it lifts
-   off the page without a heavy edge */
+/* Glass window around the model, with a light shadow to lift it
+   off the page */
 .playground-3d-window {
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 0.7);
@@ -68,7 +68,7 @@
   align-items: center;
   gap: 0.5rem;
   color: #3f3f46;
-  font-size: 0.8125rem;
+  font-size: 0.875rem; /* Same size as the captions */
   font-weight: 600;
   text-shadow: 0 1px 0 rgb(255 255 255 / 0.8);
 }
@@ -84,24 +84,11 @@
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
 }
 
-/* Faint dot grid on the floor, fading out towards the top */
-.playground-3d-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgb(0 0 0 / 0.1) 1px, transparent 1px);
-  background-size: 18px 18px;
-  -webkit-mask-image: linear-gradient(transparent 25%, #000 85%);
-  mask-image: linear-gradient(transparent 25%, #000 85%);
-  pointer-events: none;
-}
-
 .playground-3d-dot {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: #fd6b00;
-  box-shadow: 0 0 8px 1px rgb(253 107 0 / 0.7); /* Spriig orange, lit like a status light */
+  background: #fd6b00; /* Spriig orange */
 }
 
 .playground-3d {
