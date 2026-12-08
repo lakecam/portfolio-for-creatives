@@ -109,7 +109,7 @@
   left: 50%;
   width: var(--prism-card-width, 62%);
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   transform: translateX(-50%);
@@ -121,6 +121,7 @@
   flex-direction: column;
   gap: 0.125rem;
   min-width: 0;
+  margin: 0;
 }
 
 /* Same caption as the figure cards: a caps title, a smaller line under */
