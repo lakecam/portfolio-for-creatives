@@ -29,6 +29,7 @@
   align-items: center;
   justify-content: center;
   height: 2.25rem;
+  padding: 0 4.5rem; /* Keeps the title clear of the lights */
   border-bottom: 1px solid rgb(0 0 0 / 0.12);
   background: linear-gradient(#fafafa, #e4e4e7 55%, #d4d4d8);
 }
