@@ -3067,6 +3067,7 @@ a.nav-link-primary:hover {
   background: #ffffff;
   border: 1px solid var(--neutral-200);
   border-radius: 0.75rem;
+  overflow-x: auto; /* Wide tables scroll inside the card on phones */
 }
 .comparison-table table {
   width: 100%;
@@ -3081,7 +3082,7 @@ a.nav-link-primary:hover {
 }
 .comparison-table thead th {
   padding-block: 0.5rem;
-  background: var(--fuchsia-200);
+  background: #fbf4ef;
   color: var(--neutral-950);
 }
 .comparison-table thead th:first-child {
@@ -3106,6 +3107,9 @@ a.nav-link-primary:hover {
 }
 .comparison-table tbody tr.comparison-highlight > * {
   background: var(--neutral-100);
+}
+.comparison-table-text tbody tr.comparison-highlight > * {
+  background: #f6cfff;
 }
 .comparison-table tbody tr > :first-child {
   border-radius: 0.5rem 0 0 0.5rem;
@@ -4186,9 +4190,10 @@ That’s a wrap, class! 🧑‍🎓✨
 .monty-scenario-cards .bordered-mini-card {
   flex: 1 1 0;
   align-content: center;
-  border: 2px solid rgba(255, 253, 99, 0.32);
+  border: 2px solid #f2dc8e;
   border-radius: 16px;
   background-clip: padding-box;
+  box-shadow: 0 0 10px 2px rgba(255, 253, 99, 0.45); /* Yellow glass ring, as in the Figma file */
   color: #f9f9fa;
 }
 
@@ -4440,18 +4445,22 @@ That’s a wrap, class! 🧑‍🎓✨
 }
 .project-page main .lumat-decision-sheet-text h3 {
   margin: 0;
-  color: #fff;
+  color: #18181b;
   font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: 0;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   text-transform: none;
 }
 .project-page main .lumat-decision-sheet-text p {
   margin: 0;
-  color: #a3a3a3;
+  color: #52525c;
   font-size: 1rem;
   line-height: 1.5;
+}
+.project-page main .lumat-decision-sheet-text p b {
+  color: #18181b;
+  font-weight: 600;
 }
 .lumat-decision-art img,
 .lumat-decision-art-second {
@@ -4499,15 +4508,15 @@ That’s a wrap, class! 🧑‍🎓✨
 /* padding and margins on top of the row padding.                             */
 /* -------------------------------------------------------------------------- */
 .project-page {
-  --space-section: 80px;
-  --space-head: 40px;
+  --space-section: 112px;
+  --space-head: 64px;
   --space-row: 32px;
 }
 @media (max-width: 991px) {
-  .project-page { --space-section: 56px; --space-head: 32px; --space-row: 24px; }
+  .project-page { --space-section: 80px; --space-head: 48px; --space-row: 24px; }
 }
 @media (max-width: 600px) {
-  .project-page { --space-section: 40px; --space-head: 24px; --space-row: 16px; }
+  .project-page { --space-section: 56px; --space-head: 32px; --space-row: 16px; }
 }
 
 .project-page main .full-width-section {
@@ -4587,6 +4596,12 @@ That’s a wrap, class! 🧑‍🎓✨
 .figure-card figcaption > * {
   grid-column: 1 / -1;
   margin: 0;
+}
+/* Card titles are short caps labels, as in the Figma file */
+.project-page .figure-card .main-caption {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
 }
 .figure-card figcaption > .main-caption:has(+ .pill) {
   grid-column: 1;
@@ -4677,4 +4692,95 @@ That’s a wrap, class! 🧑‍🎓✨
 }
 .project-page .figure-card.figure-card-bare figcaption {
   padding-inline: 0;
+}
+
+/* Spriig problem: three coloured cards, then the map runs edge to edge at the bottom */
+.project-page main .spriig-problem {
+  padding-bottom: 0;
+}
+.project-page main .spriig-problem-card {
+  display: flex;
+  align-items: center;
+  padding: 2rem;
+  border-radius: 16px;
+}
+.project-page main .spriig-problem-card-peach { background: #fcb48a; }
+.project-page main .spriig-problem-card-green { background: #bbd33f; }
+.project-page main .spriig-problem-card-blue { background: #8fc6e4; }
+.project-page main .spriig-problem-card p {
+  color: #18181b;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.spriig-problem-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-head);
+}
+
+/* Spriig metrics: three paper slabs thrown on the table, overlapping */
+.spriig-slabs {
+  position: relative;
+  aspect-ratio: 1300 / 470;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project-page main .spriig-slabs .spriig-slab {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  translate: -50% -50%;
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  text-align: center;
+  background: center / cover no-repeat;
+}
+.project-page main .spriig-slabs .spriig-slab-blue {
+  left: 68.5%;
+  top: 33.8%;
+  width: 58.5%;
+  height: 34%;
+  rotate: 6deg;
+  background-image: url("/assets/lake-cam--spriig--metrics--slab-blue.webp");
+}
+.project-page main .spriig-slabs .spriig-slab-red {
+  left: 30.3%;
+  top: 60.2%;
+  width: 55.4%;
+  height: 48.5%;
+  rotate: 3deg;
+  background-image: url("/assets/lake-cam--spriig--metrics--slab-red.webp");
+}
+.project-page main .spriig-slabs .spriig-slab-lime {
+  left: 70.5%;
+  top: 71.7%;
+  width: 53.8%;
+  height: 34%;
+  rotate: -7deg;
+  color: #382f2d;
+  background-image: url("/assets/lake-cam--spriig--metrics--slab-lime.webp");
+}
+/* Phones: the slabs stack, still a little crooked */
+@media (max-width: 600px) {
+  .spriig-slabs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    aspect-ratio: auto;
+  }
+  .project-page main .spriig-slabs .spriig-slab {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 1.5rem 1rem;
+    translate: none;
+    font-size: 1.125rem;
+  }
+  .project-page main .spriig-slabs .spriig-slab-blue { rotate: 2deg; }
+  .project-page main .spriig-slabs .spriig-slab-red { rotate: -1deg; }
+  .project-page main .spriig-slabs .spriig-slab-lime { rotate: -2deg; }
 }
