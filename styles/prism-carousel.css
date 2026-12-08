@@ -117,8 +117,10 @@
 }
 
 .prism-carousel-caption {
+  position: relative;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   min-width: 0;
   margin: 0;
 }
@@ -130,22 +132,30 @@
   text-transform: uppercase;
 }
 
-/* Highlighter: a marker pass behind each title, like a highlighted
-   line in a book. Uneven and a little crooked, in a new colour for
-   each picture. */
-.prism-carousel-caption .main-caption {
-  align-self: flex-start;
-  margin-inline: -0.25em; /* The strip runs past the words, the words stay in line */
-  padding-inline: 0.25em;
-  background: url("/assets/highlighter-marker-peach.svg") left center / 100% 100% no-repeat;
+/* A hand-drawn wavy line under the title, drawn in again for each
+   picture, in a new Spriig colour each time */
+.prism-carousel-squiggle {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  overflow: visible;
 }
 
-.prism-carousel-caption[data-marker="1"] .main-caption {
-  background-image: url("/assets/highlighter-marker-lime.svg");
+.prism-carousel-squiggle path {
+  fill: none;
+  stroke: #e34e30;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
 }
 
-.prism-carousel-caption[data-marker="2"] .main-caption {
-  background-image: url("/assets/highlighter-marker-blue.svg");
+.prism-carousel-caption[data-line="1"] .prism-carousel-squiggle path {
+  stroke: #6c9d23;
+}
+
+.prism-carousel-caption[data-line="2"] .prism-carousel-squiggle path {
+  stroke: #2b91c8;
 }
 
 .prism-carousel-controls {

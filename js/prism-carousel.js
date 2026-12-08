@@ -51,6 +51,26 @@ const smooth = (t) => {
   return x * x * (3 - 2 * x);
 };
 
+// A wavy line the width of the title, a little uneven, like one drawn
+// by hand. The seed keeps each title's line the same every time.
+const squiggle = (width, seed) => {
+  let value = seed;
+  const random = () => {
+    value = (value * 9301 + 49297) % 233280;
+    return value / 233280;
+  };
+  let path = "M1 5";
+  let up = true;
+  for (let x = 1; x < width - 1; ) {
+    const end = Math.min(x + 8 + random() * 3, width - 1);
+    const height = 2.5 + random() * 2.5;
+    path += ` Q${(x + end) / 2} ${up ? 5 - height : 5 + height} ${end} ${5 + random() - 0.5}`;
+    x = end;
+    up = !up;
+  }
+  return path;
+};
+
 // Softened step used to blend each card's place and size
 const rampArea = (u) => {
   if (u >= 1) return 0.5;
@@ -617,6 +637,7 @@ function setUpCarousel(THREE, root) {
   bar.innerHTML = `
     <p class="prism-carousel-caption" aria-live="polite">
       <span class="main-caption"></span>
+      <svg class="prism-carousel-squiggle" height="10" aria-hidden="true"><path pathLength="1" /></svg>
     </p>
     <div class="prism-carousel-controls">
       <button class="prism-carousel-button" type="button" aria-label="Previous picture">
@@ -631,14 +652,28 @@ function setUpCarousel(THREE, root) {
 
   const caption = bar.querySelector(".prism-carousel-caption");
   const title = caption.querySelector(".main-caption");
+  const line = caption.querySelector(".prism-carousel-squiggle");
   const counter = bar.querySelector(".prism-carousel-count");
   const [previous, next] = bar.querySelectorAll("button");
 
+  let shown = 0;
+
+  // Fits the line under the title
+  const drawLine = () => {
+    const width = Math.ceil(title.getBoundingClientRect().width);
+    line.setAttribute("width", width);
+    line.setAttribute("viewBox", `0 0 ${width} 10`);
+    line.firstChild.setAttribute("d", squiggle(width, shown + 1));
+  };
+  document.fonts.ready.then(drawLine);
+
   const show = (index) => {
     const row = rows[index];
+    shown = index;
     title.textContent = row.querySelector(".main-caption").textContent;
     counter.textContent = `${index + 1} / ${rows.length}`;
-    caption.dataset.marker = index % 3; // Peach, lime, blue, then round again
+    caption.dataset.line = index % 3; // Orange, green, blue, then round again
+    drawLine();
     rows.forEach((item, i) => item.classList.toggle("is-current", i === index));
     if (!motion.matches) {
       caption.animate(
@@ -648,11 +683,11 @@ function setUpCarousel(THREE, root) {
         ],
         { duration: 460, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
       );
-      // The highlighter swipes across the title, left to right
-      title.animate([{ backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%" }], {
-        duration: 420,
-        delay: 160,
-        easing: "cubic-bezier(0.5, 0, 0.25, 1)",
+      // The line draws itself under the title, left to right
+      line.firstChild.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
+        duration: 900,
+        delay: 200,
+        easing: "cubic-bezier(0.45, 0, 0.2, 1)",
         fill: "backwards",
       });
     }
