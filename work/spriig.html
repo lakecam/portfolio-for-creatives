@@ -590,6 +590,38 @@
           </div>
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
+              <figure class="playground-3d-window">
+                <div class="playground-3d-titlebar">
+                  <span class="playground-3d-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="playground-3d-title"><span class="playground-3d-dot" aria-hidden="true"></span>Interactive 3D</span>
+                </div>
+                <div class="playground-3d-stage">
+                  <model-viewer
+                    class="playground-3d"
+                    src="/assets/lake-cam--spriig--trade-show-booth--3d.glb?v=20261207b"
+                    poster="/assets/lake-cam--spriig--trade-show-booth--3d-poster.webp?v=20261207b"
+                    alt="3D model of the Spriig trade show booth: the UFO pod on a green base under the “Yes! These are chopsticks.” banner, the collection bin, and a wooden meeting nook with a table and a framed playground render"
+                    camera-controls
+                    disable-zoom
+                    touch-action="pan-y"
+                    loading="lazy"
+                    camera-target="0.3m 3m 6.5m"
+                    camera-orbit="200deg 72deg 34m"
+                    min-camera-orbit="auto 0deg 1.5m"
+                    max-camera-orbit="auto 90deg 40m"
+                    tone-mapping="neutral"
+                    interaction-prompt="none"
+                  >
+                  </model-viewer>
+                  <button class="playground-3d-gizmo" type="button" aria-label="Reset the view" title="Drag the model to turn it. Click here to reset the view.">
+                    <svg viewBox="-32 -32 64 64" aria-hidden="true"></svg>
+                  </button>
+                </div>
+              </figure>
+            </div>
+          </div>
+          <div class="section-container reveal-stagger">
+            <div class="section-item col-1">
               <figure class="figure-card">
                 <img src="/assets/lake-cam--spriig--trade-show-booth--full-booth.webp" width="1320" height="825" alt="3D render of the booth: a full-size UFO pod under a “Yes! These are chopsticks.” banner, a chopstick collection bin, and a wood-panelled meeting nook with a table" loading="lazy" decoding="async" />
                 <figcaption>
