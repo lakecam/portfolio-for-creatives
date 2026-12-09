@@ -175,9 +175,9 @@
             </button>
           </li>
           <li>
-            <button class="desk-dock-app" type="button" data-open="limewire">
-              <img src="/assets/lake-cam--desk--limewire.webp" alt="" />
-              <span class="desk-dock-tooltip">LimeWire</span>
+            <button class="desk-dock-app" type="button" data-open="spotify" aria-controls="desk-player" aria-expanded="false">
+              <img src="/assets/lake-cam--desk--spotify.webp" alt="" />
+              <span class="desk-dock-tooltip">Spotify</span>
             </button>
           </li>
           <li class="desk-dock-divider" aria-hidden="true"></li>
@@ -189,6 +189,9 @@
           </li>
         </ul>
       </nav>
+
+      <!-- Spotify player, sits above the dock with no window around it -->
+      <div class="desk-player" id="desk-player" data-playlist="37i9dQZF1DX4WYpdgoIcn6" hidden></div>
 
       <!-- Windows -->
       <div class="desk-windows">
@@ -254,19 +257,6 @@
         </header>
         <div class="desk-window-body">
           <img src="/assets/lake-cam--desk--reddit.webp" alt="" />
-          <p>Nothing here yet.</p>
-        </div>
-      </section>
-      <section class="desk-window desk-window-app" data-window="limewire" aria-label="LimeWire" hidden>
-        <header class="desk-window-bar">
-          <span class="desk-window-lights">
-            <button class="desk-window-close" type="button" aria-label="Close LimeWire"></button>
-            <i></i><i></i>
-          </span>
-          <h2 class="desk-window-title">LimeWire</h2>
-        </header>
-        <div class="desk-window-body">
-          <img src="/assets/lake-cam--desk--limewire.webp" alt="" />
           <p>Nothing here yet.</p>
         </div>
       </section>

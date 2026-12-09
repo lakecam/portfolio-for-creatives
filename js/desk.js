@@ -4,6 +4,7 @@
    Makes the desk page work like a computer desktop:
      • the icons can be dragged, and open their window on click
      • dock icons grow under the cursor, like the Mac dock
+     • Spotify opens a player above the dock, with no window
      • windows open, come to the front, drag by their bar and close
        (Esc closes the top one)
      • the menu bar clock and a short intro when the page loads
@@ -86,7 +87,8 @@ if (desk) {
   function markDock() {
     desk.querySelectorAll(".desk-dock-app").forEach((app) => {
       const win = desk.querySelector(`.desk-window[data-window="${app.dataset.open}"]`);
-      app.classList.toggle("is-open", Boolean(win && !win.hidden));
+      const open = app.dataset.open === "spotify" ? !player.hidden : Boolean(win && !win.hidden);
+      app.classList.toggle("is-open", open);
     });
   }
 
@@ -156,9 +158,46 @@ if (desk) {
     bar.addEventListener("pointercancel", stop);
   });
 
+  // ================================================= //
+  // Spotify player                                    //
+  // ================================================= //
+
+  // No window here: the player floats above its dock icon. It loads on the
+  // first open and keeps playing when hidden, like closing a popover.
+  const player = desk.querySelector(".desk-player");
+  const spotify = desk.querySelector('.desk-dock-app[data-open="spotify"]');
+
+  function placePlayer() {
+    if (phone.matches) {
+      Object.assign(player.style, { left: "12px", right: "12px" });
+      return;
+    }
+    const icon = spotify.getBoundingClientRect();
+    const box = desk.getBoundingClientRect();
+    const left = clamp(icon.left + icon.width / 2 - box.left - player.offsetWidth / 2, 8, desk.clientWidth - player.offsetWidth - 8);
+    Object.assign(player.style, { left: `${left}px`, right: "" });
+  }
+
+  function togglePlayer(show) {
+    if (show && !player.firstChild) {
+      player.innerHTML = `<iframe src="https://open.spotify.com/embed/playlist/${player.dataset.playlist}" title="Spotify playlist" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+    }
+    player.hidden = !show;
+    spotify.setAttribute("aria-expanded", show);
+    markDock();
+    if (!show) return;
+    placePlayer();
+    if (window.gsap && !reduceMotion.matches) {
+      gsap.fromTo(player, { opacity: 0, scale: 0.94, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "power3.out", clearProps: "opacity,transform" });
+    }
+  }
+
   // Anything with data-open opens that window (dock apps, files)
   desk.querySelectorAll(".desk-dock-app, .desk-file").forEach((button) => {
-    button.addEventListener("click", (event) => openWindow(button.dataset.open, button, event.detail === 0));
+    button.addEventListener("click", (event) => {
+      if (button === spotify) return togglePlayer(player.hidden);
+      openWindow(button.dataset.open, button, event.detail === 0);
+    });
   });
 
   // ================================================= //
@@ -232,6 +271,7 @@ if (desk) {
   // Clicking empty desk clears the selection
   desk.addEventListener("pointerdown", (event) => {
     if (!event.target.closest(".desk-icon, .desk-window, .desk-dock")) select(null);
+    if (!player.hidden && !event.target.closest(".desk-player, .desk-dock")) togglePlayer(false);
   });
 
   // ================================================= //
@@ -282,6 +322,11 @@ if (desk) {
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
+    if (!player.hidden) {
+      togglePlayer(false);
+      spotify.focus({ preventScroll: true });
+      return;
+    }
     const open = [...desk.querySelectorAll(".desk-window:not([hidden])")];
     if (open.length) {
       closeWindow(open.sort((a, b) => b.style.zIndex - a.style.zIndex)[0]);
@@ -294,9 +339,13 @@ if (desk) {
     apps.forEach((app) => (app.style.width = app.style.height = ""));
     placeIcons();
     desk.querySelectorAll(".desk-window:not([hidden])").forEach(place);
+    if (!player.hidden) placePlayer();
   });
 
-  window.addEventListener("resize", placeIcons);
+  window.addEventListener("resize", () => {
+    placeIcons();
+    if (!player.hidden) placePlayer();
+  });
   placeIcons();
 
   // The wallpaper comes into focus, then the menu bar, icons and dock arrive
