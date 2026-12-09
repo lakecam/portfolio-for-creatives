@@ -764,6 +764,29 @@ a.nav-link-primary:hover {
   object-fit: cover;
 }
 
+/* Phones: the crop starts at the screen's left edge, so the logo and
+   sidebar show and it reads as an app or website, not a photo */
+@media (max-width: 37.5rem) {
+  .project-hero-image {
+    object-position: 21% center;
+  }
+  .project-lumat .project-hero-image {
+    object-position: 22.5% center;
+  }
+  /* A narrow desktop window shows the same crop as a phone, so the
+     moving background steps aside for the still picture */
+  .cloth-background,
+  .cloth-background-device,
+  .displacement-background,
+  .displacement-background-device {
+    display: none;
+  }
+  .hero.is-cloth-ready > .project-hero-image,
+  .hero.is-displacement-ready > .project-hero-image {
+    visibility: visible;
+  }
+}
+
 /* -------------------------------------------------------------------------- */
 /* 🧭 Work Page Header                                                         */
 /* The logo sits on the left and a glass tab bar on the right, pinned to the  */
