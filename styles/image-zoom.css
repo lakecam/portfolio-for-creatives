@@ -1,0 +1,102 @@
+/* ------------------------------------------------------------------- */
+/* Image Zoom                                                          */
+/* On phones, a tapped picture opens full screen over a dark backdrop  */
+/* and can be pinched, double-tapped and dragged to see the details.   */
+/* Needs image-zoom.js. Without it, pictures stay as they are.         */
+/* Safely delete this file if you are not using this effect.           */
+/* ------------------------------------------------------------------- */
+
+/* Pictures that open on tap */
+.is-zoomable {
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.is-zoomable:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Stops the page underneath from scrolling while the viewer is open */
+.image-zoom-open,
+.image-zoom-open body {
+  overflow: hidden;
+}
+
+.image-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 60; /* Above the navbar and the project switcher */
+  background: rgb(9 9 11 / 0.94);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+.image-zoom.is-open {
+  opacity: 1;
+}
+
+.image-zoom-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 4.5rem 1rem;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.image-zoom-picture {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+  transform-origin: center;
+  transition: transform 160ms ease-out;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* No easing while a finger is moving it, so it keeps up */
+.image-zoom.is-zoomed .image-zoom-picture {
+  border-radius: 0;
+  transition: none;
+}
+
+.image-zoom-close {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  right: 1rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem; /* 44px tap target */
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  cursor: pointer;
+}
+.image-zoom-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.image-zoom-hint {
+  position: absolute;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  color: rgb(255 255 255 / 0.7);
+  font-size: 0.875rem;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 200ms ease-out;
+}
+.image-zoom.is-zoomed .image-zoom-hint {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-zoom,
+  .image-zoom-picture {
+    transition: none;
+  }
+}
