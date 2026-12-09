@@ -1404,6 +1404,7 @@ a.nav-link-primary:hover {
 /* See Work button: glossy pill in the project's colour (squish from button-045.css) */
 .work-project a.work-project-link {
   --button-045-border-radius: 100vmax;
+  --button-045-color-background: var(--btn-bottom);
   --button-045-color-focus: var(--color-text-work-ink);
   --button-045-focus-inset: -4px;
   font-family: var(--font-hero);
