@@ -825,7 +825,15 @@ a.nav-link-primary:hover {
 }
 
 .work-page .nav-branding-logo a {
+  position: relative;
   border-radius: 0.25rem;
+}
+
+/* A taller tap area than the 24px logo, for phones */
+.work-page .nav-branding-logo a::after {
+  content: "";
+  position: absolute;
+  inset: -10px 0;
 }
 
 .work-page .nav-branding-logo a:focus-visible {
@@ -879,7 +887,7 @@ a.nav-link-primary:hover {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background-color: rgb(9 9 11 / 0.42);
+  background-color: rgb(9 9 11 / 0.66); /* Dark enough for white text over light sections */
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   opacity: 0;
@@ -2973,6 +2981,7 @@ a.nav-link-primary:hover {
   background:
     linear-gradient(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.3)),
     url("/assets/lake-cam--poba--audience--background.webp") center / cover;
+  background-color: #086c48; /* The photo's average green, so the switcher knows it's dark */
   color: #fff;
 }
 .background-poba-cream {
@@ -4672,10 +4681,13 @@ That’s a wrap, class! 🧑‍🎓✨
   padding-inline: 0;
 }
 
-/* Spriig: Kayla's name in the intro links in the brand's dark lime */
+/* Spriig: Kayla's name in the intro links in the brand's dark lime,
+   a shade deeper than Figma so it passes contrast, and underlined */
 .project-spriig aside a:link,
 .project-spriig aside a:visited {
-  color: #7c8c2c;
+  color: #66731f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Spriig challenge: three coloured cards, then the map runs edge to edge at the bottom */
@@ -4842,3 +4854,29 @@ That’s a wrap, class! 🧑‍🎓✨
 /* Text on white is Zinc 800: the white sections and the white cards.
    Tinted and dark cards inside them keep their own colours, and so
    does Looking back. Section headings are zinc 900, set further up. */
+
+/* 404 and Capstone: the way home reads as a button and is easy to tap */
+.error-page .error-home-link .button-045__inner {
+  min-height: 44px;
+  padding-inline: 1.25rem;
+  border: 1px solid var(--neutral-700);
+}
+
+/* Loading screen safety: hides it even if the animation script never loads */
+.logo-loader {
+  animation: logo-loader-give-up 0s 6s forwards;
+}
+
+@keyframes logo-loader-give-up {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Capstone on phones: the note keeps the same 16px edge as the rest of the site */
+@media (max-width: 767px) {
+  .capstone-page .capstone-note {
+    padding-inline: 16px;
+  }
+}

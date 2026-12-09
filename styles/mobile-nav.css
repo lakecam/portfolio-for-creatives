@@ -90,7 +90,7 @@
   /* A little darker than the desktop bar so the white logo and
      button stay readable over the bright yellow Monty hero */
   .work-page .hero-header.is-scrolled .nav-branding::before {
-    background-color: rgb(9 9 11 / 0.55);
+    background-color: rgb(9 9 11 / 0.66);
   }
 
   /* The button matches the logo: dark next to lake-dark.svg, at the same

@@ -16,6 +16,12 @@
   outline-offset: 4px;
 }
 
+/* On dark cards the ring is white so it still shows */
+.background-black .is-zoomable:focus-visible,
+.figure-card-dark .is-zoomable:focus-visible {
+  outline-color: #fafafa;
+}
+
 /* Stops the page underneath from scrolling while the viewer is open */
 .image-zoom-open,
 .image-zoom-open body {

@@ -46,6 +46,7 @@
     let visible = false;
     let paused = reduced;
     let held = false;
+    slides.forEach((slide, i) => (slide.inert = i !== current));
 
     const fill = () => {
       bars.forEach((bar, i) => {
@@ -63,6 +64,8 @@
       to.classList.add("is-current");
       from.setAttribute("aria-hidden", "true");
       to.removeAttribute("aria-hidden");
+      from.inert = true; // Hidden slides drop out of the tab order
+      to.inert = false;
       captions.forEach((caption, i) => (caption.hidden = i !== next));
       if (!reduced) {
         const timing = { duration: SETTINGS.change, easing: "cubic-bezier(0.22, 1, 0.36, 1)" };
