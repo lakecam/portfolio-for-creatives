@@ -665,6 +665,17 @@ a.nav-link-primary {
 a.nav-link-primary:hover {
   color: var(--color-nav-link-hover);
 }
+/* Tablet tabs are 36px tall, so each gets a 44px tap area */
+@media (min-width: 600px) {
+  a.nav-link-primary:not(.tab-glow) {
+    position: relative;
+  }
+  a.nav-link-primary:not(.tab-glow)::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
+}
 
 /* -------------------------------------------------------------------------- */
 /* 🧭 Previous & Next Project Navigation Arrows                               */
@@ -2532,6 +2543,9 @@ a.nav-link-primary:hover {
   .reflection-list {
     gap: 1rem;
   }
+  .reflection-list-long {
+    gap: 1.5rem;
+  }
 }
 .reflection-list li {
   display: flex;
@@ -2625,6 +2639,11 @@ a.nav-link-primary:hover {
   .project-page main .spriig-looking-back .section-item p:not(.eyebrow) {
     margin-bottom: 1rem;
   }
+}
+
+/* Lumat decisions: each sheet sits a heading's distance from the last */
+.project-page main .section-container:has(.lumat-decision-sheet) + .section-container:has(.lumat-decision-sheet) {
+  margin-top: var(--space-head);
 }
 
 .project-lumat { --reflection-tint: #f4f4f5; }
@@ -2810,6 +2829,17 @@ a.nav-link-primary:hover {
   flex-direction: column;
   gap: 1rem;
 }
+/* Tablets: two steps to a row instead of one long column */
+@media (min-width: 600px) and (max-width: 991px) {
+  .user-flow .flex-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.5rem 1rem;
+  }
+  .project-page main .user-flow .flex-row > .section-item {
+    width: calc(50% - 0.5rem);
+  }
+}
 /* Stacked steps fill the box, so they sit centred in it */
 @media (max-width: 991px) {
   .user-flow .flex-row > .section-item {
@@ -2976,7 +3006,7 @@ a.nav-link-primary:hover {
 .section-container.cards-equal-height {
   align-items: stretch;
 }
-.cards-equal-height > .section-item > :is(.project-page-problem-tile, .icon-card) {
+.cards-equal-height > .section-item > :is(.project-page-problem-tile, .icon-card, .figure-card) {
   height: 100%;
 }
 
@@ -4254,7 +4284,7 @@ That’s a wrap, class! 🧑‍🎓✨
   .monty-audience-photo {
     position: static;
     width: 70%;
-    margin: 0 auto 4rem;
+    margin: calc(20% + 1rem) auto calc(20% + 1rem); /* room for the corners once it's turned */
   }
 }
 
