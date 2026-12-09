@@ -108,6 +108,11 @@
   opacity: 1;
   transform: scale(1);
 }
+/* White then dark ring, so it shows over light and dark screens */
+.story-player-arrow:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #111113;
+}
 
 /* Caption: the current screen's title and line, with pause beside it */
 .story-player figcaption {
