@@ -1853,6 +1853,13 @@ a.nav-link-primary:hover {
   color: var(--neutral-100);
 }
 
+/* The copy button looks the same as the links beside it */
+.about-social button.social-orb {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
 .about-social .social-orb .button-045__inner {
   width: 48px;
   height: 48px;

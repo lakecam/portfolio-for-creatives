@@ -1,0 +1,150 @@
+/* ------------------------------------------------------------------- */
+/* Toast                                                               */
+/* A short message at the bottom of the screen, with a line along its  */
+/* bottom edge that runs down until it goes. Based on the toast in     */
+/* React Bits Pro's Notifications 2.                                   */
+/* Needs toast.js. Safely delete this file if unused.                  */
+/* ------------------------------------------------------------------- */
+
+.toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 60;
+  width: min(360px, calc(100% - 32px));
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.toast {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 12px 8px 12px 16px;
+  overflow: hidden;
+  border: 1px solid rgb(244 244 245 / 0.14);
+  border-radius: 10px;
+  background: #18181b;
+  box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.6);
+  color: #f4f4f5;
+  font-family: var(--font-body);
+  pointer-events: auto;
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    opacity 160ms cubic-bezier(0.2, 0, 0, 1),
+    translate 350ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.toast.is-shown {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Leaving: a quick fade */
+.toast.is-leaving {
+  opacity: 0;
+  transition-duration: 120ms;
+}
+
+.toast-icon {
+  display: flex;
+  color: rgb(244 244 245 / 0.8);
+}
+
+.toast-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.toast-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.toast-text {
+  margin: 2px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: rgb(244 244 245 / 0.8);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 24px close button, with a 44px tap area */
+.toast-close {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #f4f4f5;
+  cursor: pointer;
+  transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.toast-close::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+
+.toast-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toast-close:hover {
+    background-color: rgb(244 244 245 / 0.06);
+  }
+}
+
+.toast-close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* The line along the bottom that runs down while the toast is up */
+.toast-drain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgb(244 244 245 / 0.66);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.toast.is-shown .toast-drain {
+  animation: toast-drain var(--toast-time, 4s) linear forwards;
+}
+
+/* Hovering holds the toast, so the line waits too */
+.toast:hover .toast-drain {
+  animation-play-state: paused;
+}
+
+@keyframes toast-drain {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    translate: 0 0;
+    transition: none;
+  }
+  .toast-drain {
+    display: none;
+  }
+}

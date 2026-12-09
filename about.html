@@ -24,9 +24,10 @@
     <link rel="stylesheet" href="/styles/primitive.css" />
     <link rel="stylesheet" href="/styles/button-045.css" />
     <link rel="stylesheet" href="/styles/tab-glow.css" />
-    <link rel="stylesheet" href="/styles/style.css?v=20261231z" />
+    <link rel="stylesheet" href="/styles/style.css?v=20261232a" />
     <link rel="stylesheet" href="/styles/work-menu.css" />
     <link rel="stylesheet" href="/styles/mobile-nav.css" />
+    <link rel="stylesheet" href="/styles/toast.css" />
 
     <script type="application/ld+json">
       {
@@ -148,6 +149,17 @@
 
           <div class="about-social">
             <a class="about-phone" href="tel:+18077099804">807-709-9804</a>
+            <button
+              class="social-orb button-045" data-button-045=""
+              type="button"
+              data-copy="807-709-9804"
+              data-toast="Phone number copied"
+              aria-label="Copy phone number"
+            ><span class="button-045__inner" data-button-045-inner="">
+              <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+                <path fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.084 11.916C8.24 14.071 11.079 15.543 14.258 15.988C14.75 16.057 15.211 15.726 15.336 15.245L15.965 12.818C16.088 12.345 15.85 11.852 15.403 11.653L12.534 10.379C12.113 10.192 11.618 10.317 11.336 10.682L10.457 11.821C9.574 11.302 8.764 10.674 8.045 9.955C7.326 9.236 6.698 8.426 6.179 7.543L7.318 6.664C7.683 6.382 7.808 5.887 7.621 5.466L6.347 2.597C6.148 2.15 5.655 1.912 5.182 2.035L2.755 2.664C2.274 2.789 1.943 3.25 2.012 3.742C2.457 6.921 3.929 9.76 6.084 11.916Z" />
+              </svg>
+            </span></button>
             <a
               class="social-orb button-045" data-button-045=""
               href="mailto:thelakecam@gmail.com"
@@ -342,6 +354,9 @@
       </div>
     </footer>
 
+    <!-- Toasts show up here -->
+    <div class="toast-region" aria-live="polite"></div>
+
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script defer src="/js/button-045.js"></script>
     <script defer src="/js/sticky-nav.js"></script>
@@ -349,5 +364,6 @@
     <script defer src="/js/work-menu.js"></script>
     <script defer src="/js/logo-pulse.js"></script>
     <script defer src="/js/about-float.js"></script>
+    <script defer src="/js/toast.js"></script>
   </body>
 </html>
