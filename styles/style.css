@@ -2544,15 +2544,11 @@ a.nav-link-primary:hover {
   height: 1.25rem;
 }
 .project-page main .reflection-list li p {
-  display: -webkit-box;
   margin: 0;
-  overflow: hidden;
   color: #3f3f46;
   font-size: 1.125rem;
   line-height: 1.4;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  text-wrap: pretty; /* Shown in full, with no word left alone on the last line */
 }
 /* Longer reflections: a title over each one, shown in full */
 .project-page main .reflection-list-long li {
@@ -2562,11 +2558,8 @@ a.nav-link-primary:hover {
   margin: 0 0 0.5rem;
 }
 .project-page main .reflection-list-long li p {
-  display: block;
   font-size: 1rem;
   line-height: 1.7;
-  -webkit-line-clamp: none;
-  line-clamp: none;
 }
 .project-lumat { --reflection-tint: #f4f4f5; }
 .project-monty { --reflection-tint: #fef9c2; }
