@@ -205,7 +205,13 @@
     display: none; /* No tab glow on the big links */
   }
 
+  /* The current page only changes colour here. The desktop tab's layer and
+     glow animation stay off, or older iPhones (iOS 18) draw it out of line
+     with the others */
   .work-page .hero-header .nav-branding-group a.nav-link-primary[aria-current="page"] {
+    position: static;
+    isolation: auto;
+    animation: none;
     color: var(--nav-current, #fffc3f);
   }
 
