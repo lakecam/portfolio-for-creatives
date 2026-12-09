@@ -1,0 +1,52 @@
+/* ------------------------------------------------------------------- */
+/* App Stack                                                           */
+/* A small pile of app icons that fades out at the sides, like the     */
+/* apps a knowledge worker keeps switching between.                    */
+/* Logos from Simple Icons (simpleicons.org, CC0).                     */
+/* Safely delete this file if unused.                                  */
+/* ------------------------------------------------------------------- */
+
+.section-container:has(> .app-stack) {
+  position: relative;
+  flex-wrap: wrap;
+}
+
+.app-stack {
+  --tile: 4.5rem;
+  --gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap);
+  width: calc(var(--tile) * 3 + var(--gap) * 2);
+  margin: 1.5rem auto 0;
+  padding: 1rem 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 34%, #000 66%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 34%, #000 66%, transparent);
+  pointer-events: none;
+}
+
+.app-stack-row {
+  display: flex;
+  gap: var(--gap);
+}
+
+.app-stack img {
+  display: block;
+  width: var(--tile);
+  height: var(--tile);
+  filter: drop-shadow(0 6px 8px rgb(24 24 27 / 0.08));
+}
+
+/* Desktop: beside the heading, centred in the empty right side */
+@media (min-width: 992px) {
+  .app-stack {
+    --tile: min(7rem, 6.5vw);
+    --gap: min(1.5rem, 1.4vw);
+    position: absolute;
+    top: 50%;
+    left: calc(2.75rem + 0.788 * (100% - 5.5rem));
+    margin: 0;
+    translate: -50% -50%; /* not transform, which the scroll reveal uses */
+  }
+}
