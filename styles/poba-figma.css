@@ -106,22 +106,39 @@
   color: #fff;
 }
 
-/* Decision 01: dark section, the phone runs off the bottom edge, numbered markers beside it */
-.project-poba main .poba-decision-01 {
+/* Decisions: dark section, the phone runs off the bottom edge, numbered
+   markers beside it. Each one has its own accent for markers and labels. */
+.project-poba main .poba-decision {
+  --poba-accent: #fee685;
+  --poba-accent-wash: rgb(254 230 133 / 0.28);
   overflow: hidden;
   padding-bottom: 0;
   background: #18181b;
 }
-.project-poba main .poba-decision-01 .poba-split-row {
+.project-poba main .poba-decision-onboarding {
+  --poba-accent: #5be2e9;
+  --poba-accent-wash: rgb(91 226 233 / 0.28);
+}
+.project-poba main .poba-decision-explore {
+  --poba-accent: #9ff08e;
+  --poba-accent-wash: rgb(159 240 142 / 0.28);
+  background: #27272a;
+}
+.project-poba main .poba-decision-ratings {
+  --poba-accent: #dab2ff;
+  --poba-accent-wash: rgb(218 178 255 / 0.28);
+  background: #27272a;
+}
+.project-poba main .poba-decision .poba-split-row {
   align-items: start;
 }
-.project-poba main .poba-decision-01-art {
+.project-poba main .poba-decision-art {
   position: relative;
   width: calc(100% - 5rem);
   max-width: 537px;
   margin-inline: 2.5rem;
 }
-.project-poba main .poba-decision-01-art img {
+.project-poba main .poba-decision-art img {
   display: block;
   width: 100%;
   height: auto;
@@ -131,8 +148,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #f9df7b;
-  color: #18181b;
+  color: #fff;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -141,31 +157,43 @@
   position: absolute;
   width: 2rem;
   height: 2rem;
+  border: 0.5px solid var(--poba-accent);
+  background: var(--poba-accent-wash);
   font-size: 0.9375rem;
   transform: translate(-50%, -50%);
 }
-.project-poba main .poba-marker-1 { left: -4.47%; top: 50.99%; }
-.project-poba main .poba-marker-2 { left: -4.47%; top: 58.01%; }
-.project-poba main .poba-marker-3 { left: 104.47%; top: 58.01%; }
-.project-poba main .poba-marker-4 { left: -4.47%; top: 71.52%; }
-.project-poba main .poba-decision-01 .eyebrow,
-.project-poba main .poba-decision-01 p {
+.project-poba main .poba-marker { left: -4.47%; }
+
+/* Marker heights, measured from the phones in Figma */
+.project-poba main .poba-decision-onboarding .poba-marker-1 { top: 15.12%; }
+.project-poba main .poba-decision-onboarding .poba-marker-2 { top: 27.79%; }
+.project-poba main .poba-decision-onboarding .poba-marker-3 { top: 50.53%; }
+.project-poba main .poba-decision-explore .poba-marker-1 { top: 33.75%; }
+.project-poba main .poba-decision-explore .poba-marker-2 { top: 50.45%; }
+.project-poba main .poba-decision-explore .poba-marker-3 { top: 89.34%; }
+.project-poba main .poba-decision-play-style .poba-marker-1 { top: 50.99%; }
+.project-poba main .poba-decision-play-style .poba-marker-2 { top: 58.01%; }
+.project-poba main .poba-decision-play-style .poba-marker-3 { top: 58.01%; left: 104.47%; }
+.project-poba main .poba-decision-play-style .poba-marker-4 { top: 71.52%; }
+.project-poba main .poba-decision-ratings .poba-marker-1 { top: 43.02%; }
+.project-poba main .poba-decision-ratings .poba-marker-2 { top: 69.36%; }
+.project-poba main .poba-decision-ratings .poba-marker-3 { top: 90.02%; }
+
+.project-poba main .poba-decision .eyebrow,
+.project-poba main .poba-decision p {
   color: #e4e4e7;
 }
-.project-poba main .poba-decision-01 h2 {
+.project-poba main .poba-decision h2 {
   color: #fff;
 }
-.project-poba main .poba-annotations-title,
-.project-poba main .poba-decision-01 p.poba-research-connection-label {
-  color: #8ec5ff;
+.project-poba main .poba-annotations-title {
+  margin-top: 1.5rem;
+  color: var(--poba-accent);
   font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1.4;
   text-transform: uppercase;
-}
-.project-poba main .poba-annotations-title {
-  margin-top: 1.5rem;
 }
 .project-poba main .poba-annotations {
   display: grid;
@@ -187,67 +215,94 @@
   flex: none;
   width: 1.75rem;
   height: 1.75rem;
+  background: #52525c;
   font-size: 0.875rem;
 }
 .project-poba main .poba-annotations b {
   color: #fff;
   font-weight: 600;
 }
-.project-poba main .poba-decision-01 .poba-host-note {
-  margin-top: 1.5rem;
-  font-size: 1rem;
-}
-.project-poba main .poba-research-connection {
-  margin-top: 1.5rem;
-  padding: 0.875rem 1.125rem;
-  border-radius: 0.75rem;
-  background: #27272a;
-}
-.project-poba main .poba-decision-01 .poba-research-connection p:not(.poba-research-connection-label) {
-  margin-top: 0.25rem;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 500;
-}
 /* Stacked, the words come first and the phone runs off the bottom */
 @media (max-width: 991px) {
-  .project-poba main .poba-decision-01-phone {
+  .project-poba main .poba-decision-phone {
     order: 1;
   }
 }
 @media (min-width: 992px) {
-  .project-poba main .poba-decision-01 .poba-split-row > .section-item:last-child {
+  .project-poba main .poba-decision .poba-split-row > .section-item:not(.poba-decision-phone) {
     padding-top: 0;
     padding-bottom: 4rem;
+    align-self: center;
   }
 }
 
-/* Decision 03: the smaller note under the body */
-.project-poba main .poba-small-note {
-  font-size: 0.9375rem;
+/* Competitive review: small headings over the table and the insights */
+.project-poba main h3.poba-review-label {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 500;
 }
 
-/* Decision 02: both sheets on one blue grid panel; stacked on phones */
-.project-poba main .poba-decision-02-art img,
-.project-poba main .poba-decision-02-art-second {
-  display: block;
-  width: 100%;
+/* Insights: three coloured notes with a faded icon in the corner */
+.project-poba main .poba-insights {
+  display: grid;
+  gap: 1.5rem;
+  list-style: none;
+}
+.project-poba main .poba-insights li {
+  position: relative;
+  overflow: hidden;
+  padding: 1.75rem 1.5rem;
+  border-radius: 0.5rem;
+}
+.project-poba main .poba-insights img {
+  position: absolute;
+  right: -1rem;
+  bottom: -1rem;
+  width: 10rem;
   height: auto;
+  opacity: 0.22;
+  pointer-events: none;
 }
-.project-poba main .poba-decision-02-art-second {
-  display: none;
+.project-poba main .poba-insights h4 {
+  position: relative;
+  margin-bottom: 1rem;
+  color: #09090b;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: capitalize;
 }
-@media (max-width: 767px) {
-  .project-poba main .poba-decision-02-art-second {
-    display: block;
+.project-poba main .poba-insights p {
+  position: relative;
+  color: #09090b;
+}
+.project-poba main .poba-insight-cyan { background: #53eafd; }
+.project-poba main .poba-insight-pink { background: #f3d0fb; }
+.project-poba main .poba-insight-green { background: #abf19d; }
+@media (min-width: 992px) {
+  .project-poba main .poba-insights {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .project-poba main .poba-insights li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 17.375rem;
+  }
+  .project-poba main .poba-insights img {
+    right: 0;
+    bottom: 0;
+    width: 13.75rem;
+  }
+  .project-poba main .poba-insights h4 {
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
   }
 }
 
-/* Design system: heading on the left, intro beside it, then one ruled
-   row per foundation with its label in the first column, as on Lumat */
-.project-poba .foundations-intro {
-  align-self: flex-end;
-}
+/* Interface foundations: one ruled row per foundation with its label
+   in the first column, as on Lumat */
 .project-poba main .section-container.foundations-row {
   position: relative;
   align-items: flex-start;

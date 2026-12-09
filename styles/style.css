@@ -3885,8 +3885,8 @@ That’s a wrap, class! 🧑‍🎓✨
   font-weight: 600;
 }
 /* On light backgrounds every section heading is zinc 900 */
-.project-page main section:not(.background-black, .background-neutral-900, .background-poba-audience, .poba-decision-01) h2,
-.project-page main section:not(.background-black, .background-neutral-900, .background-poba-audience, .poba-decision-01) h2 .text-highlight {
+.project-page main section:not(.background-black, .background-neutral-900, .background-poba-audience, .poba-decision) h2,
+.project-page main section:not(.background-black, .background-neutral-900, .background-poba-audience, .poba-decision) h2 .text-highlight {
   color: #18181b;
 }
 
