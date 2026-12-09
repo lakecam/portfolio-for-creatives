@@ -248,17 +248,23 @@ function createPrism(THREE, root, stage, sources, onActive) {
 
   const resize = () => {
     const rect = root.getBoundingClientRect();
+    // The canvas can be wider than the column, so the side cards run
+    // past it. Cards are still laid out from the column's middle.
+    const stageRect = stage.getBoundingClientRect();
+    const middle = rect.left + rect.width / 2;
     const nextDpr = Math.min(window.devicePixelRatio || 1, SETTINGS.dpr);
     const nextWidth = Math.max(1, Math.round(rect.width));
     const nextHeight = Math.max(1, Math.round(rect.height));
-    if (nextWidth === width && nextHeight === height && nextDpr === dpr) return false;
+    const nextLeft = Math.round(stageRect.left - middle);
+    const nextRight = Math.round(stageRect.right - middle);
+    if (nextWidth === width && nextHeight === height && nextDpr === dpr && nextLeft === camera.left && nextRight === camera.right) return false;
     width = nextWidth;
     height = nextHeight;
     dpr = nextDpr;
     renderer.setPixelRatio(dpr);
-    renderer.setSize(width, height, false);
-    camera.left = -width / 2;
-    camera.right = width / 2;
+    renderer.setSize(Math.max(1, nextRight - nextLeft), height, false);
+    camera.left = nextLeft;
+    camera.right = nextRight;
     camera.top = height / 2;
     camera.bottom = -height / 2;
     camera.updateProjectionMatrix();
@@ -274,7 +280,9 @@ function createPrism(THREE, root, stage, sources, onActive) {
     const share = phone ? 1 : 0.62 + 0.22 * smooth((900 - width) / 500);
     const activeH = Math.min(room * (phone ? 1 : SETTINGS.size), (width * share) / aspect);
     const neighborH = activeH * SETTINGS.neighborScale;
-    const widths = [activeH * aspect, neighborH * 0.72, neighborH * 0.24, neighborH * 0.08, 0];
+    // The cards beside the middle one show whole, even past the edges
+    const sideW = phone ? [neighborH * 0.72, neighborH * 0.24, neighborH * 0.08] : [neighborH * aspect, neighborH * aspect, neighborH * aspect];
+    const widths = [activeH * aspect, ...sideW, 0];
     return { activeH, neighborH, widths, gap: SETTINGS.gap, lift: (height - room) / 2 };
   };
 
@@ -583,9 +591,11 @@ function createPrism(THREE, root, stage, sources, onActive) {
   stage.addEventListener("wheel", onWheel, { passive: false });
   root.addEventListener("keydown", onKey);
 
-  new ResizeObserver(() => {
+  const sizes = new ResizeObserver(() => {
     if (resize()) schedule();
-  }).observe(root);
+  });
+  sizes.observe(root);
+  sizes.observe(stage);
 
   // Stop drawing while it's off screen
   new IntersectionObserver(

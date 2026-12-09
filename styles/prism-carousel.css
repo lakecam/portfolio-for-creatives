@@ -37,6 +37,23 @@
   }
 }
 
+/* Wider screens: the cards beside the middle one show whole and run
+   past the column to the edges of the window */
+@media (min-width: 37.5625rem) {
+  .prism-carousel {
+    overflow: visible;
+  }
+
+  .prism-carousel .prism-carousel-stage {
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
+  }
+
+  .project-page main:has(.prism-carousel) {
+    overflow-x: clip;
+  }
+}
+
 .prism-carousel:focus-visible {
   outline: 2px solid #262626;
   outline-offset: 4px;
