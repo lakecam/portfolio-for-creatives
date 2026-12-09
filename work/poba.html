@@ -36,7 +36,7 @@
     <link rel="stylesheet" href="/styles/project-switcher.css?v=20261208" />
     <link rel="stylesheet" href="/styles/paper-wireframe.css" />
     <link rel="stylesheet" href="/styles/option-card.css?v=3" />
-    <link rel="stylesheet" href="/styles/poba-figma.css?v=20261209f" />
+    <link rel="stylesheet" href="/styles/poba-figma.css?v=20261209g" />
     <link rel="stylesheet" href="/styles/image-zoom.css" />
   </head>
 
@@ -203,7 +203,7 @@
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">Ideation</p>
-              <h2 class="max-w-750">Board games as a device for<br> <span class="text-highlight highlight-cyan">social connection</span></h2>
+              <h2 class="max-w-750">Board games as a device for<br> social connection</h2>
               <p class="max-w-750">
                 Discovering new people is only one part of building a social circle. Friendships are built from repeated interaction, shared experiences, and chances to reconnect. Social activities such as board games offer a structured yet low-stakes way of facilitating these types of interactions. Thus, I wanted explore how technology can use board games as a device to support that process without making friendship itself feel transactional.
               </p>
@@ -235,33 +235,33 @@
                   <tbody>
                     <tr>
                       <th scope="row">Bumble BFF</th>
-                      <td data-label="Interaction">One-to-one friend matching and chat, plus groups</td>
-                      <td data-label="Continuity">Group chats, a shared calendar, and planned events</td>
+                      <td data-label="Primary interaction">One-to-one friend matching and chat, plus groups</td>
+                      <td data-label="Continuity mechanism">Group chats, a shared calendar, and planned events</td>
                     </tr>
                     <tr>
                       <th scope="row">Meetup</th>
-                      <td data-label="Interaction">Interest-based groups and organizer-led events</td>
-                      <td data-label="Continuity">Group membership and repeating events set by organizers</td>
+                      <td data-label="Primary interaction">Interest-based groups and organizer-led events</td>
+                      <td data-label="Continuity mechanism">Group membership and repeating events set by organizers</td>
                     </tr>
                     <tr>
                       <th scope="row">BoardGameGeek</th>
-                      <td data-label="Interaction">Game database, forums, and hobby discussion</td>
-                      <td data-label="Continuity">Forums and guilds, some of them local</td>
+                      <td data-label="Primary interaction">Game database, forums, and hobby discussion</td>
+                      <td data-label="Continuity mechanism">Forums and guilds, some of them local</td>
                     </tr>
                     <tr>
                       <th scope="row">Timeleft</th>
-                      <td data-label="Interaction">Facilitated dinners for small groups of strangers</td>
-                      <td data-label="Continuity">Connections and chat after the dinner, and invitations to rebook with past connections</td>
+                      <td data-label="Primary interaction">Facilitated dinners for small groups of strangers</td>
+                      <td data-label="Continuity mechanism">Connections and chat after the dinner, and invitations to rebook with past connections</td>
                     </tr>
                     <tr>
                       <th scope="row">Board-game clubs and cafés</th>
-                      <td data-label="Interaction">Activity-based socializing</td>
-                      <td data-label="Continuity">Regular gatherings and familiar participants</td>
+                      <td data-label="Primary interaction">Activity-based socializing</td>
+                      <td data-label="Continuity mechanism">Regular gatherings and familiar participants</td>
                     </tr>
                     <tr class="comparison-highlight">
                       <th scope="row">Poba</th>
-                      <td data-label="Interaction">Small tabletop gatherings</td>
-                      <td data-label="Continuity">Collective replay decisions and group scheduling</td>
+                      <td data-label="Primary interaction">Small tabletop gatherings</td>
+                      <td data-label="Continuity mechanism">Collective replay decisions and group scheduling</td>
                     </tr>
                   </tbody>
                 </table>
@@ -292,16 +292,18 @@
           </div>
         </section>
 
-        <section class="full-width-section no-background">
-         <div class="section-container poba-split-row reveal-stagger">
-            <div class="section-item col-2">
-              <figure class="figure-card figure-card-bare">
-                <img src="/assets/lake-cam--poba--first-idea--zari-2025-screens.webp" width="1252" height="1376" alt="Zari iOS screens: an Explore map with night cards showing a 90% match, and Host Game Night sorting players by MBTI, Enneagram or Astrology" loading="lazy" decoding="async" />
-              </figure>
-            </div>
-            <div class="section-item col-2">
+        <section class="full-width-section no-background poba-first-idea">
+          <!-- Zari wireframes, tilted and cropped off the left edge as in Figma -->
+          <div class="poba-first-idea-art">
+            <picture>
+              <source media="(max-width: 767px)" srcset="/assets/lake-cam--poba--first-idea--zari-wireframes-phone.webp" width="780" height="880" />
+              <img src="/assets/lake-cam--poba--first-idea--zari-wireframes.webp" width="1648" height="1432" alt="Zari wireframes, tilted: an Explore map with event cards, and Create Gamenight asking for preferred player types, mood and food" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <div class="section-container reveal-stagger">
+            <div class="section-item col-1">
               <p class="eyebrow">Early ideation</p>
-              <h2>Match by <span class="text-highlight">personality</span></h2>
+              <h2>Match by personality</h2>
               <p>The project began as Zari, an early concept that used personality-based recommendations to help people navigate unfamiliar social settings.</p>
             </div>
           </div>
@@ -312,11 +314,11 @@
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">The pivot</p>
-              <h2>From introductions to<br> <span class="text-highlight highlight-green">routines</span></h2>
+              <h2>From introductions to routines</h2>
               <p class="max-w-805">My research made me question whether compatibility could be predicted before people met. I moved away from personality matching and focused on helping people who enjoyed a game night arrange another together.</p>
             </div>
           </div>
-          <div class="section-container reveal-stagger">
+          <div class="section-container column-gap-64 reveal-stagger">
             <div class="section-item col-2">
               <div class="icon-card icon-card-bg-poba">
                 <img class="icon-card-icon" src="/assets/icon-users.svg" alt="" loading="lazy" decoding="async" />
@@ -352,7 +354,7 @@
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow">The loop</p>
-              <h2>The night ends with<br> <span class="text-highlight">a question</span></h2>
+              <h2>The night ends with a question</h2>
             </div>
           </div>
           <div class="section-container reveal-stagger">
@@ -364,7 +366,7 @@
                 <div class="flex-row">
                   <div class="section-item col-3">
                     <div class="figure-card">
-                      <img src="/assets/lake-cam--poba--flow--keep-group-1-play-again.svg" alt="How was the night? with Rough, Bad, Meh, Good and Great, Good picked, then Run it back? with Yes picked" loading="lazy" decoding="async" />
+                      <img src="/assets/lake-cam--poba--flow--keep-group-1-play-again.svg" alt="How was the night? with Rough, Bad, Meh, Good and Great, Good picked, then Same table again? with Yes picked over Not this time" loading="lazy" decoding="async" />
                     </div>
                     <p>Everyone rates the night and votes on the table.</p>
                   </div>
@@ -468,7 +470,7 @@
             </div>
             <div class="section-item col-2">
               <p class="eyebrow">Decision · Onboarding</p>
-              <h2>A real night<br> <span class="text-highlight highlight-cyan">before the last question</span></h2>
+              <h2>A real night<br> before the last question</h2>
               <p>The first onboarding asked people to define themselves before they could see anything, a sign-in wall followed by four rows of taste questions. Now, a short sign-up and one question lead straight to this week’s nights, letting a real night take shape before anyone is asked how they play.</p>
               <h3 class="poba-annotations-title">What someone sees before describing themselves</h3>
               <ol class="poba-annotations">
@@ -484,7 +486,7 @@
           <div class="section-container poba-split-row reveal-stagger">
             <div class="section-item col-2">
               <p class="eyebrow">Decision · Explore</p>
-              <h2>A map for someone<br> <span class="text-highlight highlight-green">new to the city</span></h2>
+              <h2>A map for someone<br> new to the city</h2>
               <p>Someone who has just moved doesn’t know the city’s neighbourhoods yet, so a list of venue names says little about which nights are close. Explore shows the same nights as Events on a map, so a night can be picked by where it is.</p>
               <h3 class="poba-annotations-title">What someone sees on the map</h3>
               <ol class="poba-annotations">
@@ -517,7 +519,7 @@
             </div>
             <div class="section-item col-2">
               <p class="eyebrow">Decision · Play style</p>
-              <h2>Setting expectations<br> <span class="text-highlight highlight-yellow">before attending</span></h2>
+              <h2>Setting expectations<br> before attending</h2>
               <p>Quieter players can get pushed aside by dominant ones. Showing the game, group size and mood up front lets people judge whether a night suits them, though a shared play style doesn’t guarantee a table clicks.</p>
               <h3 class="poba-annotations-title">What someone sees before saying yes</h3>
               <ol class="poba-annotations">
@@ -534,7 +536,7 @@
           <div class="section-container poba-split-row reveal-stagger">
             <div class="section-item col-2">
               <p class="eyebrow">Decision · Private ratings</p>
-              <h2>A quiet way to<br> <span class="text-highlight">meet again</span></h2>
+              <h2>A quiet way to meet again</h2>
               <p>Asking someone to meet again raises the worry that the interest isn’t mutual, so each participant answers privately whether they'd return to the table, keeping the experience collective.</p>
               <h3 class="poba-annotations-title">What someone answers after the night</h3>
               <ol class="poba-annotations">
@@ -600,7 +602,7 @@
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--poba--final-screens--signup.webp" width="2640" height="1192" alt="Four sign-up screens: Let’s start… with name, email or Google; What brings you here? with I want a regular group ticked; This week near you; How do you play?" loading="lazy" decoding="async" />
+                <img src="/assets/lake-cam--poba--final-screens--signup.webp" width="2568" height="1072" alt="Four sign-up screens: Let’s start… with name, email or Google; What brings you here? with I want a regular group ticked; This week near you; How do you play?" loading="lazy" decoding="async" />
                 <figcaption>
                   <span class="main-caption">Getting started</span>
                   <span class="figure-card-text">A real game night appears before any preference questions, so new users see the experience before describing themselves.</span>
@@ -611,7 +613,7 @@
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--poba--final-screens--finding-a-night.webp" width="2640" height="1192" alt="Home with the next night and Check In, Events listing Zombicide and Catan, Explore map with night pins, and the Catan, easy night detail with Attend" loading="lazy" decoding="async" />
+                <img src="/assets/lake-cam--poba--final-screens--finding-a-night.webp" width="2568" height="1072" alt="Home with the next night and Check In, Events listing Zombicide and Catan, Explore map with night pins, and the Catan, easy night detail with Attend" loading="lazy" decoding="async" />
                 <figcaption>
                   <span class="main-caption">Finding a table</span>
                   <span class="figure-card-text">A list or a map of what’s on.</span>
@@ -622,7 +624,7 @@
           <div class="section-container reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--poba--final-screens--after-the-night.webp" width="960" height="894" alt="Thank you! screen rating a Zombicide night Good with Run it back? Yes, then A table formed showing who joined and Nov 21 to 24 to vote on" loading="lazy" decoding="async" />
+                <img src="/assets/lake-cam--poba--final-screens--after-the-night.webp" width="1244" height="1072" alt="Thank you! screen rating a Zombicide night Good with Same table again? Yes or Not this time, then A table formed showing who joined and Nov 21 to 24 to vote on" loading="lazy" decoding="async" />
                 <figcaption>
                   <span class="main-caption">After the gathering</span>
                   <span class="figure-card-text">Thank-you screen, then the table that formed.</span>
@@ -631,7 +633,7 @@
             </div>
             <div class="section-item col-2">
               <figure class="figure-card figure-card-dark">
-                <img src="/assets/lake-cam--poba--final-screens--keeping-the-group.webp" width="960" height="894" alt="Home listing groups such as Mount Pleasant Boardgamers and Co-Op Crew, and the Chat tab with messages planning the next night" loading="lazy" decoding="async" />
+                <img src="/assets/lake-cam--poba--final-screens--keeping-the-group.webp" width="1244" height="1072" alt="Home listing groups such as Mount Pleasant Boardgamers and Co-Op Crew, and the Chat tab with messages planning the next night" loading="lazy" decoding="async" />
                 <figcaption>
                   <span class="main-caption">Between gatherings</span>
                   <span class="figure-card-text">Groups live on Home and in Chat.</span>
@@ -652,8 +654,11 @@
               <h3 class="foundations-label">Colour and texture</h3>
             </div>
             <div class="section-item col-fill">
-              <figure class="figure-card">
-                <img src="/assets/lake-cam--poba--art-direction-colour-palette.svg" width="1272" height="369" alt="Colour palette: primary blue #0A60B8, five secondaries (cyan, violet, peach, green, yellow) with light tints, six neutrals, and Gradient Grain and Checker Pattern textures" loading="lazy" decoding="async" />
+              <figure class="figure-card figure-card-bare">
+                <picture>
+                  <source media="(max-width: 767px)" srcset="/assets/lake-cam--poba--art-direction-colour-palette-phone.webp" width="1074" height="1562" />
+                  <img src="/assets/lake-cam--poba--art-direction-colour-palette.svg" width="1272" height="369" alt="Colour palette: primary blue #0A60B8, five secondaries (cyan, violet, peach, green, yellow) with light tints, six neutrals, and Gradient Grain and Checker Pattern textures" loading="lazy" decoding="async" />
+                </picture>
                 <figcaption>
                   <span class="figure-card-text">Deep blue anchors the interface, while saturated secondary colours, grain and checker patterns evoke the physical experience of board games.</span>
                 </figcaption>
@@ -665,21 +670,27 @@
               <h3 class="foundations-label">Type</h3>
             </div>
             <div class="section-item col-fill">
-              <div class="foundations-pair">
-                <figure class="figure-card">
-                  <img src="/assets/lake-cam--poba--art-direction-md-nichrome-headings.webp" width="888" height="1041" alt="MD Nichrome specimen, a bold condensed face, set as HOME (tab title, Bold 64), Let’s start… (onboarding title, Dark 44) and CATAN, EASY NIGHT (night title, Black 40)" loading="lazy" decoding="async" />
-                  <figcaption>
-                    <span class="main-caption">MD Nichrome · Headings</span>
-                    <span class="figure-card-text">A display face for screen titles and night names</span>
-                  </figcaption>
-                </figure>
-                <figure class="figure-card">
-                  <img src="/assets/lake-cam--poba--art-direction-cereal-everything-else.webp" width="888" height="1041" alt="Cereal specimen, a geometric sans, set for section titles (Extra Bold 20), buttons (Bold 20), night descriptions (Book 16), dates (Medium 14) and tab labels (Bold 12)" loading="lazy" decoding="async" />
-                  <figcaption>
-                    <span class="main-caption">Cereal · Everything else</span>
-                    <span class="figure-card-text">Keeps longer interface text readable where uppercase display type would tire the eye</span>
-                  </figcaption>
-                </figure>
+              <div class="poba-type">
+                <div class="poba-type-specimen">
+                  <h4>MD Nichrome · Headings</h4>
+                  <img src="/assets/lake-cam--poba--art-direction-md-nichrome-specimen.svg" width="207" height="245" alt="MD Nichrome, a bold condensed face: Aa, the alphabet and the numbers" loading="lazy" decoding="async" />
+                  <p class="poba-type-note">A display face for screen titles and night names</p>
+                </div>
+                <picture class="poba-type-scale">
+                  <source media="(max-width: 767px)" srcset="/assets/lake-cam--poba--art-direction-md-nichrome-scale-phone.svg" width="358" height="171" />
+                  <img src="/assets/lake-cam--poba--art-direction-md-nichrome-scale.svg" width="620" height="190" alt="MD Nichrome sizes: HOME as tab title, Bold 64; Let’s start… as onboarding title, Dark 44; CATAN, EASY NIGHT as night title, Black 40" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="poba-type">
+                <div class="poba-type-specimen">
+                  <h4>Cereal · Everything else</h4>
+                  <img src="/assets/lake-cam--poba--art-direction-cereal-specimen.svg" width="270" height="246" alt="Cereal, a geometric sans: Aa, the alphabet and the numbers" loading="lazy" decoding="async" />
+                  <p class="poba-type-note">Keeps longer interface text readable where uppercase display type would tire the eye</p>
+                </div>
+                <picture class="poba-type-scale">
+                  <source media="(max-width: 767px)" srcset="/assets/lake-cam--poba--art-direction-cereal-scale-phone.svg" width="358" height="281" />
+                  <img src="/assets/lake-cam--poba--art-direction-cereal-scale.svg" width="620" height="202" alt="Cereal sizes: TOP GAMES as section title, Extra Bold 20; Check In as button, Bold 20; Get ready for a night as night description, Book 16; Fri, 13 Nov as date and time, Medium 14; EXPLORE as tab label, Bold 12" loading="lazy" decoding="async" />
+                </picture>
               </div>
             </div>
           </div>
@@ -688,8 +699,8 @@
               <h3 class="foundations-label">Logo</h3>
             </div>
             <div class="section-item col-fill">
-              <figure class="figure-card">
-                <img src="/assets/lake-cam--poba--look-and-feel--logo.webp" width="2640" height="640" alt="Poba logo: cyan, green, yellow and violet rounded shapes in a two-by-two grid beside a bold POBA wordmark" loading="lazy" decoding="async" />
+              <figure class="figure-card figure-card-bare poba-logo">
+                <img src="/assets/lake-cam--poba--look-and-feel--logo.webp" width="1472" height="481" alt="Poba logo: cyan, green, yellow and violet rounded shapes in a two-by-two grid beside a bold POBA wordmark" loading="lazy" decoding="async" />
                 <figcaption>
                   <span class="figure-card-text">Four geometric shapes form a die. Two can read as speech bubbles, and together they suggest people gathered around a shared activity.</span>
                 </figcaption>

@@ -76,10 +76,16 @@
 .project-poba main .icon-card-bg-poba h3,
 .project-poba main .icon-card-bg-black h3 {
   color: #fff;
-  font-size: 2rem;
-  font-weight: 500;
+  font-size: 1.25rem;
+  font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0;
+}
+@media (min-width: 992px) {
+  .project-poba main .icon-card-bg-poba h3,
+  .project-poba main .icon-card-bg-black h3 {
+    font-size: 1.5rem;
+  }
 }
 .project-poba main .icon-card-bg-poba p {
   color: #dbeafe;
@@ -114,6 +120,11 @@
   overflow: hidden;
   padding-bottom: 0;
   background: #18181b;
+}
+@media (min-width: 992px) {
+  .project-poba main .poba-decision {
+    padding-top: 5.625rem;
+  }
 }
 .project-poba main .poba-decision-onboarding {
   --poba-accent: #5be2e9;
@@ -239,8 +250,21 @@
 /* Competitive review: small headings over the table and the insights */
 .project-poba main h3.poba-review-label {
   margin-bottom: 1.5rem;
-  font-size: 1.5rem;
-  font-weight: 500;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+@media (min-width: 992px) {
+  .project-poba main h3.poba-review-label {
+    font-size: 1.5rem;
+  }
+}
+
+/* Table: platform names in the regular weight, Poba row in a pale pink */
+.project-poba main .comparison-table-text tbody th {
+  font-weight: 400;
+}
+.project-poba main .comparison-table-text tbody tr.comparison-highlight > * {
+  background: #fae8ff;
 }
 
 /* Insights: three coloured notes with a faded icon in the corner */
@@ -322,11 +346,6 @@
   text-transform: uppercase;
   margin-bottom: 0;
 }
-.project-poba .foundations-pair {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-small);
-}
 @media (min-width: 37.5625rem) {
   .project-poba .foundations-row::before {
     left: 2rem;
@@ -338,11 +357,133 @@
     left: 2.75rem;
     right: 2.75rem;
   }
-  .project-poba .foundations-pair {
+}
+
+/* Ideation copy in zinc 900, as in Figma */
+.project-poba main .background-poba-cream-pattern p:not(.eyebrow) {
+  color: #18181b;
+}
+
+/* The loop: short captions under each step */
+.project-poba main .user-flow .flex-row > .section-item > p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* First idea: the Zari wireframes run off the left edge, the copy sits
+   beside them. On phones the copy comes first and the wireframes fill
+   the width under it. */
+.project-poba main .poba-first-idea {
+  padding-bottom: 0;
+}
+.project-poba main .poba-first-idea-art {
+  order: 1;
+  width: 100%;
+  margin-top: var(--space-head);
+}
+.project-poba main .poba-first-idea-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 992px) {
+  .project-poba main .poba-first-idea {
     flex-direction: row;
+    align-items: center;
+    padding-block: 0;
   }
-  .project-poba .foundations-pair > .figure-card {
+  .project-poba main .poba-first-idea-art {
+    order: 0;
+    flex: 0 0 47.685%; /* 824 of 1728 */
+    margin-top: 0;
+  }
+  .project-poba main .poba-first-idea > .section-container {
     flex: 1 1 0;
+    width: auto;
+    margin: 0;
+    padding-left: 1.75rem;
+  }
+  .project-poba main .poba-first-idea .section-item {
+    max-width: 44.375rem;
+  }
+}
+
+/* Interface foundations: palette, specimens and logo sit on the page */
+.project-poba main .foundations-row .figure-card-bare img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.project-poba main .foundations-row .figure-card-bare figcaption {
+  padding-top: 1.5rem;
+}
+.project-poba main .poba-logo img {
+  max-width: 46rem;
+}
+
+/* Type: specimen with the name above it, then the sizes in use */
+.project-poba main .poba-type {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.project-poba main .poba-type + .poba-type {
+  margin-top: 2.5rem;
+}
+.project-poba main .poba-type-specimen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.project-poba main .poba-type-specimen h4 {
+  margin-bottom: 1rem;
+  color: #18181b;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.project-poba main .poba-type-specimen img {
+  width: auto;
+  max-width: 100%;
+  height: 157px; /* The Aa is 140px on phones, 220px on desktop */
+}
+.project-poba main p.poba-type-note {
+  color: #52525c;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.project-poba main .poba-type-scale img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 992px) {
+  .project-poba main .poba-type {
+    flex-direction: row;
+    gap: 3.5rem;
+  }
+  .project-poba main .poba-type + .poba-type {
+    margin-top: 2.25rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--neutral-200);
+  }
+  .project-poba main .poba-type-specimen {
+    flex: 340 1 0;
+    gap: 2.125rem;
+  }
+  .project-poba main .poba-type-specimen h4 {
+    margin-bottom: 0;
+  }
+  .project-poba main .poba-type-specimen img {
+    height: auto;
+  }
+  .project-poba main .poba-type-note {
+    display: none;
+  }
+  .project-poba main .poba-type-scale {
+    flex: 620 1 0;
     min-width: 0;
   }
 }
