@@ -1,0 +1,86 @@
+/* ------------------------------------------------------------------- */
+/* Chart Marquee                                                       */
+/* Rows of chart images that run past the edges of the page and drift  */
+/* sideways on a loop, every other row the opposite way.               */
+/* Needs chart-marquee.js. Without it, the rows sit still and centred. */
+/* Safely delete this file if you are not using this effect.           */
+/* ------------------------------------------------------------------- */
+
+.chart-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 1rem 0;
+}
+
+/* Centred while still, so the row is cut off evenly on both sides */
+.chart-marquee-row {
+  display: flex;
+  justify-content: center;
+}
+
+.chart-marquee-track {
+  display: flex;
+  flex: none;
+}
+
+/* The images carry their own card shadow, which also makes the gaps */
+.chart-marquee img {
+  display: block;
+  flex: none;
+  width: auto;
+  height: clamp(10rem, 20vw, 22rem);
+}
+
+/* Moving: the track holds two copies and slides by one of them */
+.chart-marquee.is-ready .chart-marquee-row {
+  justify-content: flex-start;
+}
+
+.chart-marquee.is-ready .chart-marquee-track {
+  animation: chart-marquee-left var(--chart-marquee-duration, 120s) linear infinite;
+  animation-play-state: paused;
+}
+
+.chart-marquee.is-ready .chart-marquee-row:nth-child(even) .chart-marquee-track {
+  animation-name: chart-marquee-right;
+}
+
+/* Only runs while on screen, and stops under the pointer for a closer look */
+.chart-marquee.is-ready.is-running .chart-marquee-track {
+  animation-play-state: running;
+}
+
+.chart-marquee.is-ready.is-running .chart-marquee-row:hover .chart-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes chart-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes chart-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.chart-marquee-note {
+  max-width: 45rem;
+  color: #525252;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-marquee.is-ready .chart-marquee-track {
+    animation: none;
+  }
+}
