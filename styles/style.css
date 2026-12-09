@@ -2560,7 +2560,7 @@ a.nav-link-primary:hover {
   -webkit-line-clamp: none;
   line-clamp: none;
 }
-.project-lumat { --reflection-tint: #ecfcca; }
+.project-lumat { --reflection-tint: #f4f4f5; }
 .project-monty { --reflection-tint: #fef9c2; }
 .project-poba { --reflection-tint: #fff7d1; }
 .project-spriig { --reflection-tint: #ffedd5; }
