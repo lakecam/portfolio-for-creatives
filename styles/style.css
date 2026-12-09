@@ -4297,11 +4297,6 @@ That’s a wrap, class! 🧑‍🎓✨
   }
 }
 
-/* Interaction notes: grey copy with a dark lead-in */
-.monty-interaction .figure-card {
-  background: #f4f4f5;
-}
-
 /* Final screens: each screen sits in a darker frame inside its card */
 .project-page main .monty-stories .section-item > h3 {
   margin-bottom: 2rem;

@@ -61,22 +61,27 @@
 }
 
 .magic-transform-inbox {
-  top: calc(82.5 * var(--u));
-  left: calc(221.5 * var(--u));
+  top: calc(72 * var(--u));
+  left: calc(230 * var(--u));
   z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: calc(10 * var(--u));
-  width: calc(113 * var(--u));
-  height: calc(75 * var(--u));
-  padding: 0 calc(18 * var(--u));
+  width: calc(96 * var(--u));
+  height: calc(96 * var(--u));
+  padding: 0 calc(13 * var(--u));
+  border: 1px solid rgba(255, 249, 77, 0.55);
   border-radius: calc(18 * var(--u));
-  background: #fff94d;
-  box-shadow: 0 0 calc(36 * var(--u)) rgba(255, 249, 77, 0.35);
+  background: linear-gradient(160deg, rgba(255, 249, 77, 0.3), rgba(255, 249, 77, 0.08));
+  -webkit-backdrop-filter: blur(calc(8 * var(--u)));
+  backdrop-filter: blur(calc(8 * var(--u)));
+  box-shadow:
+    0 0 calc(40 * var(--u)) rgba(255, 249, 77, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
   font-size: calc(13 * var(--u));
   line-height: 1;
-  color: #27272a;
+  color: #fff94d;
   animation: magic-transform-pulse var(--beat) ease-out infinite;
 }
 .magic-transform-inbox div {
@@ -84,8 +89,8 @@
   gap: calc(5 * var(--u));
 }
 .magic-transform-inbox div span {
-  width: calc(23 * var(--u));
-  height: calc(23 * var(--u));
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
   border-radius: calc(5 * var(--u));
   background: #fff;
 }
