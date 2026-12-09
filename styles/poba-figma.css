@@ -242,3 +242,52 @@
     display: block;
   }
 }
+
+/* Design system: heading on the left, intro beside it, then one ruled
+   row per foundation with its label in the first column, as on Lumat */
+.project-poba .foundations-intro {
+  align-self: flex-end;
+}
+.project-poba main .section-container.foundations-row {
+  position: relative;
+  align-items: flex-start;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+/* The rule lines up with the text, not the edge of the row */
+.project-poba .foundations-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  right: 1rem;
+  border-top: 1px solid var(--neutral-200);
+}
+.project-poba main h3.foundations-label {
+  text-transform: uppercase;
+  margin-bottom: 0;
+}
+.project-poba .foundations-pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-small);
+}
+@media (min-width: 37.5625rem) {
+  .project-poba .foundations-row::before {
+    left: 2rem;
+    right: 2rem;
+  }
+}
+@media (min-width: 992px) {
+  .project-poba .foundations-row::before {
+    left: 2.75rem;
+    right: 2.75rem;
+  }
+  .project-poba .foundations-pair {
+    flex-direction: row;
+  }
+  .project-poba .foundations-pair > .figure-card {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
