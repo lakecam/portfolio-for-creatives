@@ -3830,10 +3830,17 @@ That’s a wrap, class! 🧑‍🎓✨
 @media (max-width: 37.5rem) {
   .project-page {
     --type-h1-size: 2.5rem;
-    --type-h1-leading: 2.5rem;
+    --type-h1-leading: 2.75rem;
     --type-h2-size: 1.75rem;
     --type-h2-leading: 2.25rem;
+    --type-h3-size: 1.25rem;
+    --type-h3-leading: 1.5rem;
     --type-body-leading: 1.5rem;
+  }
+
+  /* Headings break where balance puts them, so no word is left on a line alone */
+  .project-page main :is(h1, h2) br {
+    display: none;
   }
 }
 
@@ -3852,16 +3859,16 @@ That’s a wrap, class! 🧑‍🎓✨
   margin-bottom: 0;
 }
 
-/* H2: section headings. Bold words inside go to 700 */
+/* H2: section headings, one weight all the way through */
 .project-page main h2 {
   font-size: var(--type-h2-size);
-  font-weight: 500;
+  font-weight: 600;
   line-height: var(--type-h2-leading);
   letter-spacing: 0;
   text-box: trim-both cap alphabetic;
 }
-.project-page main h2 :is(b, strong, .bold) {
-  font-weight: 700;
+.project-page main h2 :is(b, strong, .bold, .text-highlight) {
+  font-weight: 600;
 }
 
 /* H3: subheadings and card titles */
@@ -3870,7 +3877,7 @@ That’s a wrap, class! 🧑‍🎓✨
   font-weight: 600;
   line-height: var(--type-h3-leading);
   letter-spacing: -0.01em;
-  text-transform: none;
+  text-transform: capitalize;
   text-box: trim-both cap alphabetic;
   margin-bottom: 0.5rem;
 }
@@ -3948,7 +3955,7 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page .pill,
 .project-page .before-after-label {
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.25rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
