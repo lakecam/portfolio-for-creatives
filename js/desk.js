@@ -2,15 +2,14 @@
    Desk
    ----------------------------------------------------------------
    Makes the desk page work like a computer desktop:
-     • the icons can be dragged, and open their window on click
      • dock icons grow under the cursor, like the Mac dock
      • Spotify opens a player above the dock, with no window
      • windows open, come to the front, drag by their bar and close
        (Esc closes the top one)
      • the menu bar clock and a short intro when the page loads
 
-   Phones get a simpler version: icons sit in a grid, nothing grows
-   and windows open full width.
+   Phones get a simpler version: nothing grows and windows open
+   full width.
 
    Related files:
      • CSS: styles/desk.css
@@ -51,10 +50,9 @@ if (desk) {
 
   const windows = desk.querySelectorAll(".desk-window");
   const navBottom = () => document.querySelector(".hero-header .nav-branding").getBoundingClientRect().bottom + 12;
-  const sizes = { app: [420, 300], finder: [600, 360], video: [720, 445] };
+  const sizes = { app: [420, 300], video: [720, 445] };
 
   function kindOf(win) {
-    if (win.classList.contains("desk-window-finder")) return "finder";
     if (win.classList.contains("desk-window-video")) return "video";
     return "app";
   }
@@ -96,7 +94,7 @@ if (desk) {
     const win = desk.querySelector(`.desk-window[data-window="${name}"]`);
     if (!win) return;
 
-    // The video window plays whichever file was opened
+    // The video window plays the clip, titled by the dock app
     if (name === "video") {
       win.querySelector(".desk-window-title").textContent = opener.dataset.title;
       win.setAttribute("aria-label", opener.dataset.title);
@@ -192,85 +190,16 @@ if (desk) {
     }
   }
 
-  // Anything with data-open opens that window (dock apps, files)
-  desk.querySelectorAll(".desk-dock-app, .desk-file").forEach((button) => {
+  // Each dock app opens its window
+  desk.querySelectorAll(".desk-dock-app").forEach((button) => {
     button.addEventListener("click", (event) => {
       if (button === spotify) return togglePlayer(player.hidden);
       openWindow(button.dataset.open, button, event.detail === 0);
     });
   });
 
-  // ================================================= //
-  // Icons on the desk                                 //
-  // ================================================= //
-
-  const icons = desk.querySelectorAll(".desk-icon");
-
-  function select(icon) {
-    icons.forEach((other) => other.classList.toggle("is-selected", other === icon));
-  }
-
-  function placeIcons() {
-    if (phone.matches) {
-      icons.forEach((icon) => (icon.style.transform = ""));
-      return;
-    }
-
-    icons.forEach((icon) => {
-      const x = clamp((desk.clientWidth * icon.dataset.x) / 100, 8, desk.clientWidth - 104);
-      const y = clamp((desk.clientHeight * icon.dataset.y) / 100, navBottom(), desk.clientHeight - 236);
-      icon.style.transform = `translate(${x}px, ${y}px)`;
-      icon.dataset.left = x;
-      icon.dataset.top = y;
-    });
-  }
-
-  icons.forEach((icon, i) => {
-    const button = icon.querySelector("button");
-    let drag = null;
-    icon.style.zIndex = i + 1;
-
-    icon.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0) return;
-      select(icon);
-      if (phone.matches) return; // Phones scroll and tap, no dragging
-      event.preventDefault();
-      icon.setPointerCapture(event.pointerId);
-      icon.style.zIndex = ++topZ;
-      drag = { x: event.clientX, y: event.clientY, left: +icon.dataset.left, top: +icon.dataset.top, moved: false };
-    });
-
-    icon.addEventListener("pointermove", (event) => {
-      if (!drag) return;
-      const dx = event.clientX - drag.x;
-      const dy = event.clientY - drag.y;
-      if (!drag.moved && Math.hypot(dx, dy) < 4) return;
-      drag.moved = true;
-      icon.classList.add("is-dragging");
-      const x = clamp(drag.left + dx, 4, desk.clientWidth - 100);
-      const y = clamp(drag.top + dy, navBottom(), desk.clientHeight - 226);
-      icon.style.transform = `translate(${x}px, ${y}px)`;
-      icon.dataset.left = x;
-      icon.dataset.top = y;
-    });
-
-    icon.addEventListener("pointerup", () => {
-      if (drag && !drag.moved) openWindow(button.dataset.open, button);
-      drag = null;
-      icon.classList.remove("is-dragging");
-    });
-
-    // Phones and keyboards: a plain click opens it
-    button.addEventListener("click", (event) => {
-      if (event.detail === 0 || phone.matches) openWindow(button.dataset.open, button, event.detail === 0);
-    });
-
-    button.addEventListener("focus", () => select(icon));
-  });
-
-  // Clicking empty desk clears the selection
+  // Clicking empty desk hides the Spotify player
   desk.addEventListener("pointerdown", (event) => {
-    if (!event.target.closest(".desk-icon, .desk-window, .desk-dock")) select(null);
     if (!player.hidden && !event.target.closest(".desk-player, .desk-dock")) togglePlayer(false);
   });
 
@@ -328,27 +257,20 @@ if (desk) {
       return;
     }
     const open = [...desk.querySelectorAll(".desk-window:not([hidden])")];
-    if (open.length) {
-      closeWindow(open.sort((a, b) => b.style.zIndex - a.style.zIndex)[0]);
-    } else {
-      select(null);
-    }
+    if (open.length) closeWindow(open.sort((a, b) => b.style.zIndex - a.style.zIndex)[0]);
   });
 
   phone.addEventListener("change", () => {
     apps.forEach((app) => (app.style.width = app.style.height = ""));
-    placeIcons();
     desk.querySelectorAll(".desk-window:not([hidden])").forEach(place);
     if (!player.hidden) placePlayer();
   });
 
   window.addEventListener("resize", () => {
-    placeIcons();
     if (!player.hidden) placePlayer();
   });
-  placeIcons();
 
-  // The wallpaper comes into focus, then the menu bar, icons and dock arrive
+  // The wallpaper comes into focus, then the menu bar and dock arrive
   function intro() {
     if (!window.gsap || reduceMotion.matches) return;
     const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -356,7 +278,6 @@ if (desk) {
       .from(".desk-wallpaper", { filter: "blur(24px)", scale: 1.04, duration: 0.6, clearProps: "filter,transform" })
       .from(".desk-menu-bar", { y: -28, opacity: 0, duration: 0.45, clearProps: "transform,opacity" }, 0.2)
       .from(".desk-dock", { y: 80, opacity: 0, duration: 0.55, clearProps: "transform,opacity" }, 0.4);
-    if (icons.length) timeline.from(".desk-icon button", { opacity: 0, scale: 0.6, y: 12, duration: 0.5, stagger: 0.05, clearProps: "transform,opacity" }, 0.3);
   }
 
   if (window.gsap) {

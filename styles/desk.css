@@ -1,8 +1,8 @@
 /* ------------------------------------------------------------------- */
 /* Desk                                                                */
-/* A full-screen computer desktop: wallpaper, menu bar, icons you can  */
-/* drag, a dock that grows under the cursor, and windows that open     */
-/* from it. Needs desk.js. Safely delete this file if unused.          */
+/* A full-screen computer desktop: wallpaper, menu bar, a dock that    */
+/* grows under the cursor, and the windows and player that open from   */
+/* it. Needs desk.js. Safely delete this file if unused.               */
 /* ------------------------------------------------------------------- */
 
 .desk-page {
@@ -93,106 +93,6 @@
 }
 
 /* ================================================= */
-/* Icons on the desk                                 */
-/* ================================================= */
-
-.desk-icons {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  pointer-events: none;
-}
-
-.desk-icon {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 96px;
-  pointer-events: auto;
-  touch-action: none;
-}
-
-.desk-icon button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  cursor: grab;
-}
-
-.desk-icon.is-dragging button {
-  cursor: grabbing;
-}
-
-.desk-icon img {
-  display: block;
-  width: 72px;
-  height: 72px;
-  border-radius: 14px;
-  -webkit-user-drag: none;
-  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.35));
-}
-
-.desk-icon span {
-  max-width: 100%;
-  padding: 1px 6px;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: #ffffff;
-  text-align: center;
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
-}
-
-/* Selected, like a clicked icon on a Mac */
-.desk-icon.is-selected img {
-  background: rgb(255 255 255 / 0.18);
-  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.18);
-}
-
-.desk-icon.is-selected span {
-  background: #3b82f6;
-  text-shadow: none;
-}
-
-.desk-icon button:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 4px;
-  border-radius: 8px;
-}
-
-/* Phones: the icons sit in a grid instead of being dragged around */
-@media (max-width: 767px) {
-  .desk-icons {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    align-content: start;
-    gap: 16px 8px;
-    padding: 104px 16px 0;
-  }
-
-  .desk-icon {
-    position: static;
-    width: auto;
-    touch-action: manipulation;
-  }
-
-  .desk-icon img {
-    width: 64px;
-    height: 64px;
-  }
-}
-
-/* ================================================= */
 /* Dock                                              */
 /* ================================================= */
 
@@ -269,13 +169,6 @@
   border-radius: 50%;
   background: rgb(255 255 255 / 0.8);
   translate: -50% 0;
-}
-
-.desk-dock-divider {
-  align-self: stretch;
-  width: 1px;
-  margin: 8px 2px;
-  background: rgb(255 255 255 / 0.22);
 }
 
 .desk-dock-tooltip {
@@ -520,68 +413,6 @@
 .desk-window-app .desk-window-body p {
   margin: 0;
   font-size: 14px;
-  color: rgb(0 0 0 / 0.62);
-}
-
-/* Finder windows: a grid of files and a status bar */
-.desk-window-finder .desk-window-body {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-  align-content: start;
-  gap: 16px 8px;
-  padding: 20px;
-  background: #ffffff;
-}
-
-.desk-file {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 8px;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  font: inherit;
-  cursor: default;
-}
-
-.desk-file img {
-  width: 64px;
-  height: 64px;
-}
-
-.desk-file span {
-  display: -webkit-box;
-  max-width: 100px;
-  overflow: hidden;
-  padding: 1px 4px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.25;
-  color: #1a1612;
-  text-align: center;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-.desk-file:focus-visible {
-  outline: none;
-  background: #cce3ff;
-}
-
-.desk-file:focus-visible span {
-  background: #3b82f6;
-  color: #ffffff;
-}
-
-.desk-window-status {
-  flex: none;
-  padding: 6px 12px;
-  border-top: 1px solid rgb(0 0 0 / 0.06);
-  background: #f4f2eb;
-  font-size: 11px;
   color: rgb(0 0 0 / 0.62);
 }
 
