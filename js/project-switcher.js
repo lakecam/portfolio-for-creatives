@@ -6,7 +6,7 @@
 
    The pill only shows once the project details at the top have
    scrolled clear of it, so it never sits on them, and it hides
-   again over the footer.
+   again over the footer. Over dark sections it turns dark too.
 
    Related files:
      • CSS: styles/project-switcher.css
@@ -66,6 +66,28 @@ if (switcher) {
   });
 
   // ================================================= //
+  // Light or dark, from the section under the pill    //
+  // ================================================= //
+
+  // Walks up from whatever sits under the pill to the first solid
+  // background, and checks how bright it is
+  function isDarkUnder() {
+    const box = bar.getBoundingClientRect();
+    const under = document
+      .elementsFromPoint(box.left + box.width / 2, box.top + box.height / 2)
+      .find((el) => !switcher.contains(el) && !(blur && blur.contains(el)));
+
+    for (let el = under; el; el = el.parentElement) {
+      const match = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+      if (!match) continue;
+      const [r, g, b, a = 1] = match.map(Number);
+      if (a < 0.5) continue;
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b < 128;
+    }
+    return false;
+  }
+
+  // ================================================= //
   // Show and hide while scrolling                     //
   // ================================================= //
 
@@ -87,6 +109,7 @@ if (switcher) {
       });
     }
     switcher.classList.toggle("is-shown", shown);
+    if (shown) switcher.classList.toggle("is-on-dark", isDarkUnder());
     if (blur) blur.classList.toggle("is-shown", shown);
 
     // While hidden it can't be reached with the keyboard either

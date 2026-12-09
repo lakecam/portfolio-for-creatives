@@ -2,6 +2,7 @@
 /* Project Switcher                                                    */
 /* A glass pill at the bottom of each case study with the previous     */
 /* and next projects. Hovering an arrow shows a preview card above.    */
+/* It turns dark with white text over dark sections.                   */
 /* Needs project-switcher.js. Without it, the pill always shows and    */
 /* the arrows are plain links. Safely delete this file if unused.      */
 /* ------------------------------------------------------------------- */
@@ -47,7 +48,7 @@
   box-sizing: border-box;
   padding: 4px;
   border-radius: 40px;
-  background: rgba(250, 250, 250, 0.24);
+  background: rgba(250, 250, 250, 0.72);
   border: 0.25px solid #e4e4e7;
   box-shadow: 0 0 2px 1px rgba(63, 63, 71, 0.04);
   -webkit-backdrop-filter: blur(12px) saturate(1.4);
@@ -267,83 +268,65 @@
 }
 
 /* ================================================= */
-/* Progressive blur behind the pill                  */
+/* Dark backgrounds                                  */
 /* ================================================= */
 
-/* Eight layers, each blurring twice as much as the one above it and
-   masked to its own band, so the page softens towards the bottom */
+/* project-switcher.js adds is-on-dark when the section under the pill is dark */
+.project-switcher.is-on-dark {
+  color: #fafafa;
+}
+
+.project-switcher.is-on-dark .project-switcher-bar {
+  background: rgba(24, 24, 27, 0.6);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.project-switcher.is-on-dark .project-switcher-arrow {
+  background: rgba(63, 63, 70, 0.7);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #d4d4d8;
+}
+
+.project-switcher.is-on-dark .project-switcher-progress i:not(.is-current) {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-switcher.is-on-dark .project-switcher-arrow:hover {
+    color: #fafafa;
+    background: rgba(82, 82, 91, 0.8);
+  }
+}
+
+.project-switcher.is-on-dark .project-switcher-arrow:focus-visible {
+  color: #fafafa;
+  outline-color: #fafafa;
+}
+
+/* ================================================= */
+/* Soft blur around the pill                         */
+/* ================================================= */
+
+/* Only the patch right around the pill, fading out at the edges, with
+   no tint so dark and light pages both keep their own colour */
 .project-switcher-blur {
   position: fixed;
-  left: 0;
-  right: 0;
+  left: 50%;
   bottom: 0;
   z-index: 39;
-  height: 86px;
+  width: 320px;
+  height: 104px;
+  translate: -50% 0;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  mask-image: radial-gradient(closest-side, #000 45%, transparent);
   pointer-events: none;
   transition: opacity 200ms ease-out;
 }
 
 .js .project-switcher-blur:not(.is-shown) {
   opacity: 0;
-}
-
-.project-switcher-blur div {
-  position: absolute;
-  inset: 0;
-}
-
-.project-switcher-blur div:nth-child(1) {
-  -webkit-backdrop-filter: blur(0.09px);
-  backdrop-filter: blur(0.09px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12.5%, #000 25%, transparent 37.5%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 12.5%, #000 25%, transparent 37.5%);
-}
-.project-switcher-blur div:nth-child(2) {
-  -webkit-backdrop-filter: blur(0.19px);
-  backdrop-filter: blur(0.19px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 12.5%, #000 25%, #000 37.5%, transparent 50%);
-  mask-image: linear-gradient(to bottom, transparent 12.5%, #000 25%, #000 37.5%, transparent 50%);
-}
-.project-switcher-blur div:nth-child(3) {
-  -webkit-backdrop-filter: blur(0.38px);
-  backdrop-filter: blur(0.38px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%);
-  mask-image: linear-gradient(to bottom, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%);
-}
-.project-switcher-blur div:nth-child(4) {
-  -webkit-backdrop-filter: blur(0.75px);
-  backdrop-filter: blur(0.75px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 37.5%, #000 50%, #000 62.5%, transparent 75%);
-  mask-image: linear-gradient(to bottom, transparent 37.5%, #000 50%, #000 62.5%, transparent 75%);
-}
-.project-switcher-blur div:nth-child(5) {
-  -webkit-backdrop-filter: blur(1.5px);
-  backdrop-filter: blur(1.5px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 50%, #000 62.5%, #000 75%, transparent 87.5%);
-  mask-image: linear-gradient(to bottom, transparent 50%, #000 62.5%, #000 75%, transparent 87.5%);
-}
-.project-switcher-blur div:nth-child(6) {
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 62.5%, #000 75%, #000 87.5%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 62.5%, #000 75%, #000 87.5%, transparent 100%);
-}
-.project-switcher-blur div:nth-child(7) {
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 75%, #000 87.5%);
-  mask-image: linear-gradient(to bottom, transparent 75%, #000 87.5%);
-}
-.project-switcher-blur div:nth-child(8) {
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 87.5%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 87.5%, #000 100%);
-}
-
-/* A soft white fade on top */
-.project-switcher-blur div:nth-child(9) {
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5));
 }
 
 @media (prefers-reduced-motion: reduce) {
