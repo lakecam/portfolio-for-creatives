@@ -2,7 +2,8 @@
    Toast
    ----------------------------------------------------------------
    Based on the toast in Notifications 2 (React Bits Pro), written in
-   plain JS so it works without React.
+   plain JS so it works without React, and drawn as a glass pill to
+   match the round contact buttons.
 
    Any button with data-copy copies that text and shows a toast at
    the bottom of the screen saying so. The toast goes after a few
@@ -44,11 +45,11 @@
     region.querySelectorAll(".toast").forEach((old) => old.remove());
 
     const toast = document.createElement("div");
-    toast.className = "toast";
+    toast.className = failed ? "toast toast-failed" : "toast";
     toast.style.setProperty("--toast-time", `${SETTINGS.time}ms`);
     toast.innerHTML = `
       <span class="toast-icon">${failed ? alertIcon : checkIcon}</span>
-      <div>
+      <div class="toast-message">
         <p class="toast-title"></p>
         <p class="toast-text"></p>
       </div>
