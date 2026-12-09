@@ -2515,7 +2515,7 @@ a.nav-link-primary:hover {
   color: #262626;
 }
 
-/* 🌟 Looking back: short lessons, each with a grey glyph in a tinted tile */
+/* 🌟 Reflection: short lessons, each with a grey glyph in a tinted tile */
 .reflection-list {
   display: flex;
   flex-direction: column;
@@ -2569,7 +2569,7 @@ a.nav-link-primary:hover {
   font-size: 1rem;
   line-height: 1.7;
 }
-/* Spriig's Looking back: the playground photo beside the reflection */
+/* Spriig's reflection: the playground photo beside the reflection */
 .spriig-looking-back-photo img {
   display: block;
   width: 100%;
@@ -4907,7 +4907,7 @@ That’s a wrap, class! 🧑‍🎓✨
 
 /* Text on white is Zinc 800: the white sections and the white cards.
    Tinted and dark cards inside them keep their own colours, and so
-   does Looking back. Section headings are zinc 900, set further up. */
+   does the reflection. Section headings are zinc 900, set further up. */
 
 /* 404 and Capstone: the way home reads as a button and is easy to tap */
 .error-page .error-home-link .button-045__inner {
