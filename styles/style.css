@@ -2519,11 +2519,19 @@ a.nav-link-primary:hover {
 .reflection-list {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.5rem;
   max-width: 47.5rem;
-  margin: 3rem 0 0;
+  margin: var(--space-head, 3rem) 0 0; /* the same gap as every section heading */
   padding: 0;
   list-style: none;
+}
+.project-page main h2:has(+ .reflection-list) {
+  margin-bottom: 0;
+}
+@media (max-width: 767px) {
+  .reflection-list {
+    gap: 1rem;
+  }
 }
 .reflection-list li {
   display: flex;
@@ -2561,6 +2569,64 @@ a.nav-link-primary:hover {
   font-size: 1rem;
   line-height: 1.7;
 }
+/* Spriig's Looking back: the playground photo beside the reflection */
+.spriig-looking-back-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.project-page main .spriig-looking-back h2 {
+  margin-bottom: 2rem;
+}
+.project-page main .spriig-looking-back .section-item p:not(.eyebrow) {
+  margin: 0 0 1.5rem;
+  color: #3f3f46;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.project-page main .spriig-looking-back h2 + p {
+  padding-top: 1.25rem;
+  border-top: 1px solid #e4e4e7;
+}
+@media (max-width: 991px) {
+  .spriig-looking-back-photo {
+    width: 100%;
+    padding: 0 16px 2rem;
+  }
+  .spriig-looking-back-photo img {
+    border-radius: 16px;
+  }
+}
+@media (min-width: 992px) {
+  .project-page main .full-width-section.spriig-looking-back {
+    display: grid;
+    grid-template-columns: 49% minmax(0, 1fr);
+    column-gap: 51px;
+    align-items: center;
+    padding-block: 16px;
+  }
+  .project-page main .spriig-looking-back .section-container {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0 max(2rem, calc((100vw - 1300px) / 2)) 0 0;
+  }
+  .project-page main .spriig-looking-back .section-item {
+    max-width: 618px;
+    margin: 0;
+  }
+  .project-page main .spriig-looking-back h2 {
+    margin-bottom: 2.5rem;
+  }
+  .project-page main .spriig-looking-back h2 + p {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .project-page main .spriig-looking-back .section-item p:not(.eyebrow) {
+    margin-bottom: 1rem;
+  }
+}
+
 .project-lumat { --reflection-tint: #f4f4f5; }
 .project-monty { --reflection-tint: #fef9c2; }
 .project-poba { --reflection-tint: #fff7d1; }
@@ -4232,7 +4298,7 @@ That’s a wrap, class! 🧑‍🎓✨
 /* Section heading sits 64px above what follows it */
 .project-page .section-container.monty-section-head {
   padding-bottom: 0;
-  margin-bottom: 2rem; /* plus the 32px every row gets on top: 64px in all */
+  margin-bottom: calc(var(--space-head) - var(--space-row)); /* with the row gap, the same as every other heading */
 }
 .project-page .monty-section-head > .section-item {
   padding-bottom: 0;
