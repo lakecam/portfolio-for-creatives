@@ -1233,8 +1233,8 @@ a.nav-link-primary:hover {
 /* Project accent colours */
 .work-project-orange {
   --accent: #fe9a00;
-  --btn-top: #fe9a00;
-  --btn-bottom: #e17100;
+  --btn-top: #cf4a0a; /* Deeper than the accent so white text stays readable */
+  --btn-bottom: #c2410c;
   --btn-ink: #ffffff;
 }
 .work-project-yellow {
@@ -1245,8 +1245,8 @@ a.nav-link-primary:hover {
 }
 .work-project-blue {
   --accent: #00bcff;
-  --btn-top: #00bcff;
-  --btn-bottom: #00bcff;
+  --btn-top: #0279ba; /* Deeper than the accent so white text stays readable */
+  --btn-bottom: #0369a1;
   --btn-ink: #ffffff;
 }
 .work-project-green {
