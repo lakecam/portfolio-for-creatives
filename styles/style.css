@@ -4566,14 +4566,11 @@ That’s a wrap, class! 🧑‍🎓✨
   }
 }
 
-/* Lumat chart cards: three across (two for findings), stacked on phones */
+/* Lumat chart cards: three across, stacked on phones */
 .lumat-card-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
-}
-.lumat-card-row-2 {
-  grid-template-columns: repeat(2, 1fr);
 }
 .lumat-card-stack {
   display: flex;
@@ -4587,8 +4584,7 @@ That’s a wrap, class! 🧑‍🎓✨
   height: auto;
 }
 @media (max-width: 767px) {
-  .lumat-card-row,
-  .lumat-card-row-2 {
+  .lumat-card-row {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
