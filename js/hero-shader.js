@@ -1,4 +1,23 @@
-import { createShader } from "https://esm.sh/shaders@3.2.475/js?bundle";
+// The shaders need WebGPU. Browsers without it (iPhones before iOS 26, and
+// the in-app browsers on them) skip the library and show still images instead.
+const library = navigator.gpu
+  ? import("https://esm.sh/shaders@3.2.475/js?bundle").catch(() => null)
+  : Promise.resolve(null);
+
+const showStill = (canvas) => canvas.classList.add("is-still");
+
+const startShader = (canvas, preset) =>
+  library
+    .then(async (shaders) => {
+      if (!shaders) return showStill(canvas);
+      let shader = null;
+      shader = await shaders.createShader(canvas, preset, {
+        // A failure reason means it stopped for good, not a GPU reset it recovers from
+        onError: () => setTimeout(() => shader?.getFailureReason() && showStill(canvas)),
+      });
+      if (shader.getFailureReason()) showStill(canvas);
+    })
+    .catch(() => showStill(canvas));
 
 const canvas = document.querySelector(".hero-shader");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -101,7 +120,7 @@ const sceneLayers = (prefix) => [
 ];
 
 if (canvas) {
-  createShader(canvas, {
+  startShader(canvas, {
     components: [
       ...sceneLayers("hero"),
       {
@@ -163,9 +182,6 @@ if (canvas) {
         },
       },
     ],
-  }).catch(() => {
-    // No WebGPU: the hero keeps its solid dark fallback background.
-    canvas.remove();
   });
 }
 
@@ -174,7 +190,7 @@ if (canvas) {
 const aCanvas = document.querySelector(".section-a-shader");
 
 if (aCanvas) {
-  createShader(aCanvas, {
+  startShader(aCanvas, {
     components: [
       {
         type: "Goo",
@@ -200,8 +216,6 @@ if (aCanvas) {
         },
       },
     ],
-  }).catch(() => {
-    aCanvas.remove();
   });
 }
 
@@ -224,7 +238,7 @@ const kCanvas = document.querySelector(".work-shape-k");
 
 if (kCanvas) {
   startWhenNear(kCanvas, () =>
-    createShader(kCanvas, {
+    startShader(kCanvas, {
       components: [
         {
           type: "Holographic",
@@ -247,7 +261,7 @@ if (kCanvas) {
           },
         },
       ],
-    }).catch(() => kCanvas.remove())
+    })
   );
 }
 
@@ -255,7 +269,7 @@ const xCanvas = document.querySelector(".work-shape-x");
 
 if (xCanvas) {
   startWhenNear(xCanvas, () =>
-    createShader(xCanvas, {
+    startShader(xCanvas, {
       components: [
         {
           type: "Water",
@@ -280,7 +294,7 @@ if (xCanvas) {
           },
         },
       ],
-    }).catch(() => xCanvas.remove())
+    })
   );
 }
 

@@ -74,3 +74,33 @@
     right: calc(var(--shape-size) * -0.32);
   }
 }
+
+/* Still images for browsers that can't run the shaders. The script adds
+   .is-still to a canvas when its shader won't start. */
+.hero-shader.is-still {
+  background: url("../assets/lake-cam--home--hero-still.webp") center / cover;
+}
+
+/* Portrait screens get a still rendered at phone size */
+@media (orientation: portrait) {
+  .hero-shader.is-still {
+    background-image: url("../assets/lake-cam--home--hero-still-phone.webp");
+  }
+}
+
+.section-a-shader.is-still,
+.work-shape.is-still {
+  background: center / contain no-repeat;
+}
+
+.section-a-shader.is-still {
+  background-image: url("../assets/lake-cam--home--letter-a-still.webp");
+}
+
+.work-shape-k.is-still {
+  background-image: url("../assets/lake-cam--home--letter-k-still.webp");
+}
+
+.work-shape-x.is-still {
+  background-image: url("../assets/lake-cam--home--letter-x-still.webp");
+}
