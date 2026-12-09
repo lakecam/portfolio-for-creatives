@@ -1824,12 +1824,27 @@ a.nav-link-primary:hover {
   }
 }
 
-/* Email and LinkedIn under the bio */
+/* Phone, email and LinkedIn under the bio */
 .about-social {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   gap: 1.5rem;
   margin-top: 2rem;
+}
+
+.about-social a.about-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--neutral-100);
+  text-decoration: underline;
+  text-decoration-color: rgb(244 244 245 / 0.4);
+  text-underline-offset: 4px;
+}
+
+.about-social a.about-phone:hover {
+  text-decoration-color: currentColor;
 }
 
 .about-social .social-orb {
