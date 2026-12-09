@@ -2385,19 +2385,20 @@ a.nav-link-primary:hover {
 }
 
 .project-page-problem-tile.problem-tile-white {
-  background: #ffffff;
+  background: #fdfcfc;
+  border: 1px solid #9f9fa9;
   min-height: auto;
   justify-content: flex-start;
   gap: var(--gap-small);
 }
 .problem-tile-white .eyebrow {
-  color: #71717b;
+  color: #3f3f47;
 }
 .problem-tile-white h3 {
-  color: #09090b;
+  color: #27272a;
 }
 .problem-tile-white p:not(.eyebrow) {
-  color: #262626;
+  color: #27272a;
 }
 
 /* Persona cards */
@@ -2405,16 +2406,16 @@ a.nav-link-primary:hover {
   height: 100%;
   padding: 1.5rem;
   border-radius: 16px;
-  background: var(--neutral-100);
+  background: #f4f2ee;
 }
 .persona-card .eyebrow {
-  color: #666666;
+  color: #3f3f47;
 }
 .persona-card h3 {
-  color: #0a0a0a;
+  color: #27272a;
 }
 .persona-card p:not(.eyebrow) {
-  color: #090909;
+  color: #27272a;
 }
 
 .big-stat {
@@ -2790,14 +2791,6 @@ a.nav-link-primary:hover {
   border-left: 4px solid var(--fuchsia-400);
   padding-left: var(--gap-small);
 }
-.problem-coloured-step-light {
-  border-left: 4px solid #e2e2e2;
-  padding-left: var(--gap-small);
-}
-.problem-coloured-step-grey {
-  border-left: 4px solid #c0c0c0;
-  padding-left: var(--gap-small);
-}
 
 /* Spriig: coloured steps, spaced out as in Figma */
 .step-list {
@@ -2806,25 +2799,50 @@ a.nav-link-primary:hover {
   gap: 1rem;
 }
 .step-list.step-list-spaced {
-  gap: 2.5rem;
+  gap: 3rem;
 }
 .project-page .step-list .eyebrow {
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
 }
 .step-list li > p:last-child {
   margin-bottom: 0;
 }
 
-/* Spriig: sitemap beside its steps, 56px apart */
+/* Spriig: sitemap on a light card beside its steps, 56px apart */
+.spriig-sitemap {
+  padding: 0 2.5rem;
+  border-radius: 8px;
+  background: #f9f8f6;
+}
+.spriig-sitemap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* A wavy lilac line between the steps */
+.step-list.spriig-wavy-steps li + li {
+  padding-top: 2.25rem; /* 20px line and 16px under it */
+  background: url("/assets/lake-cam--spriig--divider-wavy.svg") top left / 100% 20px no-repeat;
+}
+.project-page .spriig-wavy-steps .eyebrow {
+  margin-bottom: 1.25rem;
+  color: #18181b;
+}
 @media (min-width: 992px) {
   .project-page .ux-strategy-row {
+    align-items: center;
     column-gap: 2rem;
   }
   .project-page .ux-strategy-row > .section-item:first-child {
-    flex: 610 1 0;
+    flex: 662 1 0;
   }
   .project-page .ux-strategy-row > .section-item:last-child {
-    flex: 634 1 0;
+    flex: 582 1 0;
+  }
+}
+@media (max-width: 37.5rem) {
+  .spriig-sitemap {
+    padding: 0 1rem;
   }
 }
 
@@ -2844,14 +2862,34 @@ a.nav-link-primary:hover {
   object-fit: cover;
 }
 .figure-card img.figure-image-cover-sketches {
-  object-position: 87% 50%;
+  aspect-ratio: 1284 / 542;
 }
 .figure-card img.palette-swatches {
   display: block;
   width: 100%;
   height: auto;
-  padding: 1.5rem;
-  background: #e4e4e7;
+}
+/* Spriig context: the caption sits over the render, as in Figma;
+   on phones it drops back under it */
+.spriig-context-card img.figure-image-contain {
+  aspect-ratio: 610 / 480;
+}
+@media (max-width: 37.5rem) {
+  .figure-card.spriig-context-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .spriig-context-card figcaption {
+    order: 1;
+  }
+  .spriig-context-card img.figure-image-contain {
+    aspect-ratio: 626 / 440;
+  }
+}
+/* Spriig brand: stone cards with a faint edge */
+.figure-card.spriig-brand-card {
+  border: 1px solid rgb(159 159 169 / 0.25);
+  background: #f4f2ee;
 }
 
 /* Spriig: desktop screen recordings sit in a dark frame, like the phones */
@@ -2912,12 +2950,6 @@ a.nav-link-primary:hover {
 }
 .icon-card-compact p:last-child {
   margin-bottom: 0;
-}
-/* Credits sit 112px apart */
-@media (min-width: 992px) {
-  .project-page main .section-container.credits-row:has(> .col-2) {
-    column-gap: 5.5rem;
-  }
 }
 
 /* Cards in one row match heights, with the frame taking the extra room */
@@ -3000,6 +3032,9 @@ a.nav-link-primary:hover {
 }
 .background-spriig-stone {
   background: #f4f2ee;
+}
+.background-spriig-chalk {
+  background: #fbfaf9;
 }
 /* Scattered game-piece patterns: five separate shapes pinned around the
    edges, so all of them show at every screen size. --shape-scale shrinks
@@ -3789,10 +3824,6 @@ That’s a wrap, class! 🧑‍🎓✨
 .big-stat-card .big-stat {
   color: #0a0a0a;
 }
-.problem-coloured-step-amber {
-  border-left: 4px solid #ffb900;
-  padding-left: var(--gap-small);
-}
 .project-page .eyebrow.eyebrow-amber {
   color: #ffd230;
 }
@@ -3807,9 +3838,6 @@ That’s a wrap, class! 🧑‍🎓✨
 }
 .project-page main h2 a {
   text-decoration: none;
-}
-.left-border-block.problem-coloured-step-green {
-  border-left: 4px solid var(--lime-500);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -4824,23 +4852,30 @@ That’s a wrap, class! 🧑‍🎓✨
   padding-inline: 0;
 }
 
-/* Spriig problem: three coloured cards, then the map runs edge to edge at the bottom */
+/* Spriig: Kayla's name in the intro links in the brand's dark lime */
+.project-spriig aside a:link,
+.project-spriig aside a:visited {
+  color: #7c8c2c;
+}
+
+/* Spriig challenge: three coloured cards, then the map runs edge to edge at the bottom */
 .project-page main .spriig-problem {
   padding-bottom: 0;
 }
 .project-page main .spriig-problem-card {
   display: flex;
   align-items: center;
+  justify-content: center;
   padding: 2rem;
   border-radius: 16px;
+  text-align: center;
 }
 .project-page main .spriig-problem-card-peach { background: #fcb48a; }
 .project-page main .spriig-problem-card-green { background: #bbd33f; }
 .project-page main .spriig-problem-card-blue { background: #8fc6e4; }
 .project-page main .spriig-problem-card p {
-  color: #18181b;
-  font-size: 1.25rem;
-  font-weight: 500;
+  color: #27272a;
+  font-weight: 700;
 }
 .spriig-problem-map {
   display: block;
@@ -4849,19 +4884,18 @@ That’s a wrap, class! 🧑‍🎓✨
   margin-top: var(--space-head);
 }
 
-/* Spriig research: desk research as a list beside the playground photo,
-   then the interview's three points along a line */
-.spriig-research-orange { --research-colour: #eb6f4d; --research-halo: rgb(235 111 77 / 0.2); }
-.spriig-research-blue { --research-colour: #2b91c8; --research-halo: rgb(43 145 200 / 0.2); }
-.spriig-research-green { --research-colour: #6c9d23; --research-halo: rgb(108 157 35 / 0.2); }
+/* Spriig research: findings as a list beside the playground photo,
+   joined by a thin line, then the interview's three cards */
+.spriig-research-orange { --research-colour: #eb6f4d; }
+.spriig-research-blue { --research-colour: #2b91c8; }
+.spriig-research-green { --research-colour: #6c9d23; }
 .project-page main .section-item > h3.spriig-research-label {
   margin: 0 0 1.5rem;
-  color: #3f3f47;
-  font-size: 1rem;
-  font-weight: 800;
-  line-height: 1.5;
+  color: #18181b;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
   letter-spacing: -0.01em;
-  text-transform: uppercase;
 }
 .spriig-research-list {
   display: flex;
@@ -4886,21 +4920,23 @@ That’s a wrap, class! 🧑‍🎓✨
   -webkit-mask: url("/assets/glyph-spriig-bullet.svg") center / contain no-repeat;
   mask: url("/assets/glyph-spriig-bullet.svg") center / contain no-repeat;
 }
-.project-page main :is(.spriig-research-list, .spriig-interview) h4 {
-  margin: 0 0 1rem;
-  color: #09090b;
+/* The line from one bullet down to the next */
+.spriig-research-list li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: -1.5rem;
+  left: 8.25px;
+  width: 1.5px;
+  background: #9f9fa9;
 }
-.project-page main .spriig-research-list h4 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.5;
-  text-transform: uppercase;
+.project-page main .spriig-research-list .eyebrow {
+  margin-bottom: 1rem;
+  color: #3f3f47;
 }
-.project-page main :is(.spriig-research-list, .spriig-interview) h4 + p {
+.project-page main .spriig-research-list p:not(.eyebrow) {
   margin: 0;
-  color: #52525c;
-  font-size: 1rem;
-  line-height: 1.5;
+  color: #27272a;
 }
 .spriig-research-photo {
   display: block;
@@ -4908,47 +4944,10 @@ That’s a wrap, class! 🧑‍🎓✨
   height: auto;
   margin-top: 2rem;
 }
-/* The interview's label sits right on top of its three points */
-.project-page main .spriig-interview-head h3.spriig-research-label {
-  margin-bottom: 0.5rem;
-}
-/* The line runs behind the interview's labels, and a dot marks each point */
-.project-page .section-container.spriig-interview {
-  align-items: flex-start;
-  gap: 2.5rem;
-}
-.project-page main .spriig-interview p.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-.project-page main .spriig-interview p.eyebrow::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #d4d4d8;
-}
-.project-page main .spriig-interview h4 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-.project-page main .spriig-interview h4::before {
-  content: "";
-  display: block;
-  width: 8px;
-  height: 8px;
-  margin: 4px 0 1.75rem;
-  border-radius: 50%;
-  background: var(--research-colour);
-  box-shadow: 0 0 0 6px var(--research-halo);
-}
 @media (min-width: 992px) {
   .project-page main .section-item > h3.spriig-research-label {
-    margin-bottom: 3rem;
-    font-size: 1.125rem;
-    line-height: 1.4;
+    margin-bottom: 2.5rem;
+    font-size: 1.5rem;
   }
   .project-page .section-container.spriig-research-desk {
     align-items: center;
@@ -4963,96 +4962,20 @@ That’s a wrap, class! 🧑‍🎓✨
   .spriig-research-list {
     gap: 3rem;
   }
+  .spriig-research-list li:not(:last-child)::after {
+    bottom: -3rem;
+  }
   .spriig-research-photo {
     width: 109.375%; /* The torn paper reaches past the column, 40px left and 20px right */
     max-width: none;
     margin: 0 0 0 -6.25%;
   }
   .project-page main .section-container.spriig-interview-head {
-    margin-top: 4rem; /* 96px under the desk research, with the row's own padding */
+    margin-top: 4rem; /* 96px under the findings, with the row's own padding */
   }
   .project-page main .spriig-interview-head h3.spriig-research-label {
-    margin-bottom: 1rem; /* 48px to the points with the row's own 32px */
+    margin-bottom: 0; /* 32px to the cards is the row's own gap */
   }
-  .project-page .section-container.spriig-interview {
-    gap: 3rem;
-  }
-  .project-page main .spriig-interview > .section-item {
-    flex: 1 1 0;
-  }
-  /* Carry the line across the gap to the next label */
-  .project-page main .spriig-interview > .section-item:not(:last-child) p.eyebrow::after {
-    margin-right: -3rem;
-  }
-  .project-page main .spriig-interview h4 {
-    font-size: 1.5rem;
-  }
-}
-
-/* Spriig metrics: three paper slabs thrown on the table, overlapping */
-.spriig-slabs {
-  position: relative;
-  aspect-ratio: 1300 / 470;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.project-page main .spriig-slabs .spriig-slab {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  translate: -50% -50%;
-  color: #fff;
-  font-size: 1.5rem;
-  line-height: 1.3;
-  text-align: center;
-  background: center / cover no-repeat;
-}
-.project-page main .spriig-slabs .spriig-slab-blue {
-  left: 68.5%;
-  top: 33.8%;
-  width: 58.5%;
-  height: 34%;
-  rotate: 6deg;
-  background-image: url("/assets/lake-cam--spriig--metrics--slab-blue.webp");
-}
-.project-page main .spriig-slabs .spriig-slab-red {
-  left: 30.3%;
-  top: 60.2%;
-  width: 55.4%;
-  height: 48.5%;
-  rotate: 3deg;
-  background-image: url("/assets/lake-cam--spriig--metrics--slab-red.webp");
-}
-.project-page main .spriig-slabs .spriig-slab-lime {
-  left: 70.5%;
-  top: 71.7%;
-  width: 53.8%;
-  height: 34%;
-  rotate: -7deg;
-  color: #382f2d;
-  background-image: url("/assets/lake-cam--spriig--metrics--slab-lime.webp");
-}
-/* Phones: the slabs stack, still a little crooked */
-@media (max-width: 600px) {
-  .spriig-slabs {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    aspect-ratio: auto;
-  }
-  .project-page main .spriig-slabs .spriig-slab {
-    position: static;
-    width: 100%;
-    height: auto;
-    padding: 1.5rem 1rem;
-    translate: none;
-    font-size: 1.125rem;
-  }
-  .project-page main .spriig-slabs .spriig-slab-blue { rotate: 2deg; }
-  .project-page main .spriig-slabs .spriig-slab-red { rotate: -1deg; }
-  .project-page main .spriig-slabs .spriig-slab-lime { rotate: -2deg; }
 }
 
 /* Phones: 16px from the screen edge to the content, and tighter cards,
