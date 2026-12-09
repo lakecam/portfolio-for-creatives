@@ -1245,7 +1245,7 @@ a.nav-link-primary:hover {
   --accent: #fe9a00;
   --btn-top: #fe9a00;
   --btn-bottom: #e17100;
-  --btn-ink: var(--neutral-950); /* White was too faint on the orange */
+  --btn-ink: #ffffff;
 }
 .work-project-yellow {
   --accent: #f5f100;
@@ -1257,7 +1257,7 @@ a.nav-link-primary:hover {
   --accent: #00bcff;
   --btn-top: #00bcff;
   --btn-bottom: #00bcff;
-  --btn-ink: var(--neutral-950); /* White was too faint on the light blue */
+  --btn-ink: #ffffff;
 }
 .work-project-green {
   --accent: var(--lime-500);
