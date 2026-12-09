@@ -193,6 +193,7 @@
 }
 
 .prism-carousel-button {
+  position: relative;
   display: grid;
   place-items: center;
   width: 2rem;
@@ -204,6 +205,13 @@
   color: inherit;
   cursor: pointer;
   transition: background-color 0.16s ease;
+}
+
+/* 44px touch target around the 32px circle */
+.prism-carousel-button::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
 }
 
 .prism-carousel-button:hover {
