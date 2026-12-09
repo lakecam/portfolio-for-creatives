@@ -198,10 +198,6 @@ svg {
   flex-direction: column;
 }
 
-.flex {
-  display: flex;
-}
-
 /* Puts the box on its own line and adds space underneath */
 .margin-bottom {
   display: block; /* Makes it a block so it stacks nicely */
@@ -221,10 +217,6 @@ svg {
 .border {
   border: 1px dashed var(--color-accent-primary); /* This uses your custom accent color */
   /* TODO: Delete this later – it’s just here to help you see the box while you work */
-}
-
-.inverted {
-  filter: invert();
 }
 
 /* ---------------------- */
@@ -394,8 +386,7 @@ h1 {
   color: var(--h1-color);
 }
 
-h2,
-.big-stat {
+h2 {
   font-size: 1.875rem;
   font-family: var(--font-family-heading);
   font-weight: 400;
@@ -598,7 +589,6 @@ th {
 .project-spriig .highlight-lime { --highlighter: url("/assets/highlighter-spriig-lime.svg"); }
 .project-spriig .highlight-blue { --highlighter: url("/assets/highlighter-spriig-blue.svg"); }
 .project-poba .highlight-yellow { --highlighter: url("/assets/highlighter-poba-yellow.svg"); }
-.project-poba .highlight-cyan { --highlighter: url("/assets/highlighter-poba-cyan.svg"); }
 .project-poba .highlight-green { --highlighter: url("/assets/highlighter-poba-green.svg"); }
 .project-lumat .highlight-purple { --highlighter: url("/assets/highlighter-lumat-purple.svg"); }
 .project-lumat .highlight-lime { --highlighter: url("/assets/highlighter-lumat-lime.svg"); }
@@ -2472,29 +2462,6 @@ a.nav-link-primary:hover {
   color: #27272a;
 }
 
-.big-stat {
-  font-size: 4.5rem;
-}
-
-.medium-stat {
-  font-size: 3rem;
-}
-.medium-stat img {
-  height: 1lh;
-}
-
-.big-stat-card {
-  color: #09090b;
-  border-radius: 16px;
-  padding: var(--padding-small);
-  background: var(--neutral-200);
-}
-
-.big-stat-unit {
-  font-size: 3rem;
-  opacity: 0.5;
-}
-
 .bordered-mini-card {
   background: var(--neural-neutrality-1000);
   color: var(--neutral-100);
@@ -2612,18 +2579,6 @@ a.nav-link-primary:hover {
   color: #fff;
 }
 
-.icon-card-bg-dark {
-  background: var(--neutral-800);
-}
-
-.icon-card-bg-lime-200 {
-  background: #d8f999;
-}
-
-.icon-card-bg-amber-100 {
-  background: #fef3c6;
-}
-
 .icon-card-bg-poba h3,
 .icon-card-bg-black h3 {
   color: #fff;
@@ -2633,14 +2588,6 @@ a.nav-link-primary:hover {
 }
 .icon-card-bg-black p {
   color: #a3a3a3;
-}
-.icon-card-bg-dark h3,
-.icon-card-bg-dark p {
-  color: #fafafa;
-}
-.icon-card-bg-lime-200 p,
-.icon-card-bg-amber-100 p {
-  color: #27272a;
 }
 
 .figure-card {
@@ -2730,10 +2677,6 @@ a.nav-link-primary:hover {
 .figure-card-ink .main-caption {
   color: #0a0a0a;
 }
-.figure-card-ink-body figcaption,
-.figure-card-ink-body figcaption p {
-  color: #262626;
-}
 .figure-card-dark figcaption,
 .figure-card-dark figcaption p {
   color: #a3a3a3;
@@ -2746,27 +2689,6 @@ a.nav-link-primary:hover {
   /* Bouncier spring for the pick (Motion's spring easing generator, 0.5s, bounce 0.35) */
   --decision-spring: linear(0, 0.045, 0.1549, 0.2982, 0.4515, 0.5985, 0.7289, 0.8375, 0.9226, 0.9851, 1.0275, 1.053, 1.0653, 1.068, 1.064, 1.056, 1.046, 1.0356, 1.0257, 1.0171, 1.01, 1.0044, 1.0004, 0.9978, 0.9962, 0.9955, 1);
   --decision-delay: 700ms; /* Waits for both cards to land first */
-}
-
-.journey-map-container {
-  align-items: start;
-}
-.journey-map-container .section-item {
-  flex: 1;
-}
-.journey-map-card-wrapper {
-  min-height: 10rem;
-  display: flex;
-}
-.journey-map-card {
-  display: flex;
-  width: 100%;
-  background: #ffffff;
-  border-radius: 12px;
-  padding: var(--padding-small);
-  text-align: center;
-  align-items: center;
-  justify-content: center;
 }
 
 /* User flow: the title and description sit above the grey box, on its left edge */
@@ -2983,27 +2905,11 @@ a.nav-link-primary:hover {
     border-radius: 6px;
   }
 }
-/* Spriig: card rows top-aligned, or stretched to one height, as in Figma */
-.section-container.align-start {
-  align-items: flex-start;
-}
 .section-container.cards-equal-height {
   align-items: stretch;
 }
 .cards-equal-height > .section-item > :is(.project-page-problem-tile, .icon-card) {
   height: 100%;
-}
-/* Spriig: icon cards hug their copy, icon on top */
-.icon-card.icon-card-compact {
-  justify-content: flex-start;
-  gap: .5rem;
-  min-height: 0;
-}
-.icon-card-compact .icon-card-icon {
-  width: 1.5rem;
-}
-.icon-card-compact p:last-child {
-  margin-bottom: 0;
 }
 
 /* Cards in one row match heights, with the frame taking the extra room */
@@ -3041,16 +2947,6 @@ a.nav-link-primary:hover {
   color: #c2255c;
 }
 
-.left-border-block {
-  border-left: 1px solid var(--neutral-200);
-  padding-left: var(--gap-small);
-}
-
-.top-border-block {
-  border-top: 1px solid var(--neutral-200);
-  padding-top: var(--gap-small);
-}
-
 .persona-name-row {
   display: flex;
   align-items: center;
@@ -3070,9 +2966,6 @@ a.nav-link-primary:hover {
 
 .hero.hero-lumat {
   background: var(--lime-300);
-}
-.background-amber-200 {
-  background: var(--amber-200);
 }
 .background-poba-audience {
   /* A light dark wash over the photo so the white text stays readable */
@@ -3267,31 +3160,6 @@ a.nav-link-primary:hover {
 }
 .comparison-table tbody tr > :last-child {
   border-radius: 0 0.5rem 0.5rem 0;
-}
-.comparison-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
-  vertical-align: middle;
-}
-.comparison-mark svg {
-  width: 0.75rem;
-  height: 0.75rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.comparison-yes {
-  background: var(--brand-200);
-  color: var(--neutral-900);
-}
-.comparison-no {
-  background: var(--neutral-200);
-  color: var(--neutral-600);
 }
 
 /* Text table: three even columns of words instead of marks */
@@ -3872,12 +3740,6 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page .background-black {
   background: var(--neutral-900);
 }
-.big-stat-card p {
-  color: #09090b;
-}
-.big-stat-card .big-stat {
-  color: #0a0a0a;
-}
 .project-page .eyebrow.eyebrow-amber {
   color: #ffd230;
 }
@@ -3990,7 +3852,6 @@ That’s a wrap, class! 🧑‍🎓✨
 /* Paragraph: all running text */
 .project-page main :is(p:not(.big-stat, .medium-stat, .big-stat-unit, .eyebrow), li, dd, blockquote),
 .project-page .project-description p,
-.project-page .journey-map-card > div > div,
 .project-page .bordered-mini-card {
   font-size: 1rem;
   font-weight: 400;
@@ -4007,12 +3868,10 @@ That’s a wrap, class! 🧑‍🎓✨
 
 /* Label: names, values and titles inside cards, tables and figures */
 .project-page .main-caption,
-.project-page .credit-name,
 .project-page main li > div.bold,
 .project-page .breadcrumb-number,
 .project-page .comparison-table tbody th,
-.project-page .figure-card-note .figure-card-text > b.bold,
-.project-page .top-border-block p > b:only-child {
+.project-page .figure-card-note .figure-card-text > b.bold {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.5rem;
@@ -4050,7 +3909,6 @@ That’s a wrap, class! 🧑‍🎓✨
 /* Eyebrow: the short label above a heading or a group. Always uppercase:
    write the copy in normal case and let this rule set the capitals. */
 .project-page .eyebrow,
-.project-page main h3.caption-heading,
 .project-page .comparison-table thead th,
 .project-page .pill,
 .project-page .before-after-label {
@@ -4061,8 +3919,7 @@ That’s a wrap, class! 🧑‍🎓✨
   text-transform: uppercase;
   text-box: trim-both cap alphabetic;
 }
-.project-page p.eyebrow,
-.project-page main h3.caption-heading {
+.project-page p.eyebrow {
   margin-bottom: 0.75rem;
 }
 .project-page p.eyebrow + h2 {
@@ -4085,20 +3942,6 @@ That’s a wrap, class! 🧑‍🎓✨
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* Display type, kept outside the roles: the big stat numbers */
-.project-page .medium-stat {
-  font-size: 3rem;
-  font-weight: 500;
-  line-height: 3.5rem;
-}
-.project-page .big-stat-card .big-stat {
-  font-weight: 800;
-  line-height: 1.05;
-}
-.project-page .big-stat-card .big-stat-unit {
-  font-weight: 800;
-}
-
 /* Case study text widths and column gaps, matched to Figma */
 .project-page main :where(p.eyebrow + h2) + p {
   max-width: 45rem;
@@ -4106,7 +3949,6 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page .max-w-636 { max-width: 39.5rem; }
 .project-page .max-w-650 { max-width: 40.5rem; }
 .project-page .max-w-750 { max-width: 47rem; }
-.project-page .max-w-763 { max-width: 47.5rem; }
 .project-page .max-w-805 { max-width: 50.5rem; }
 .project-page .width-two-thirds > .width-two-thirds {
   width: auto;
@@ -4114,8 +3956,7 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page .icon-card {
   padding: 2rem;
 }
-.project-page .project-page-problem-tile,
-.project-page .big-stat-card {
+.project-page .project-page-problem-tile {
   padding: 1.5rem;
 }
 @media (min-width: 992px) {
@@ -4146,34 +3987,13 @@ That’s a wrap, class! 🧑‍🎓✨
     padding-left: 2rem;
     padding-right: 2rem;
   }
-  .project-page .research-split > .section-item:first-child {
-    flex: 786 1 0;
-  }
-  .project-page .research-split > .section-item:last-child {
-    flex: 482 1 0;
-  }
 }
 .project-page .max-w-383 { max-width: 24rem; }
-.project-page .left-border-block:has(> .test-plan) {
-  padding-left: 1.5rem;
-}
 @media (min-width: 992px) {
-  /* Two columns of plain text sit further apart than cards do */
-  .project-page .section-container:has(> .col-2):not(:has(figure, img, ul, .icon-card, .test-plan, .bordered-mini-card, .project-page-problem-tile, .project-title)) {
-    column-gap: 2.5rem;
-  }
-}
-@media (min-width: 992px) {
-  .project-page .section-item.left-border-block {
-    padding-left: 1.5rem;
-  }
   /* Intro: subtitle and description sit 32px apart */
   .project-page aside .section-container:has(> .project-title) {
     column-gap: 0.5rem;
   }
-}
-.project-page .research-split {
-  align-items: flex-start;
 }
 
 /* Phones and tablets: columns are full width, so their side margin would
@@ -4253,17 +4073,7 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page .eyebrow.eyebrow-poba-dark {
   color: #18181b;
 }
-.project-page main p.body-copy-poba-dark {
-  color: #09090b;
-}
 @media (min-width: 992px) {
-  /* Poba: competitors table and desk research sit 48px apart */
-  .project-page .section-container.research-split {
-    column-gap: 1.5rem;
-  }
-  .project-page .research-split > .section-item:first-child {
-    flex: 770 1 0;
-  }
   /* Poba: figure card (642) and copy (626) with a 32px gap */
   .project-page .section-container.poba-split-row {
     column-gap: 0.5rem;
@@ -4428,13 +4238,6 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page .monty-section-head > .section-item > :last-child {
   margin-bottom: 0;
 }
-.project-page .section-container.monty-icon-cards {
-  padding-top: 0;
-}
-.project-page .monty-icon-cards > .section-item {
-  margin-top: 0;
-  padding-top: 0;
-}
 
 /* Card rows: 32px between cards, across and down */
 .project-page .section-container.monty-card-rows {
@@ -4450,8 +4253,7 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page .section-container:is(.monty-card-rows, .monty-icon-cards) {
   align-items: stretch;
 }
-.monty-card-rows > .section-item > .figure-card,
-.monty-icon-cards > .section-item > .icon-card {
+.monty-card-rows > .section-item > .figure-card {
   height: 100%;
 }
 .project-page .section-container.monty-card-rows-note {
@@ -4546,19 +4348,6 @@ That’s a wrap, class! 🧑‍🎓✨
   color: #a3a3a3;
 }
 
-/* Looking back: cards stack from the top, 272px tall */
-.project-page .monty-icon-cards .icon-card {
-  min-height: 17rem;
-  justify-content: flex-start;
-  gap: 1.5rem;
-}
-.monty-icon-cards .icon-card-icon {
-  width: 1.5rem;
-}
-.project-page .monty-icon-cards .icon-card h3 {
-  margin-bottom: 1rem;
-}
-
 /* -------------------------------------------------------------------------- */
 /* Case study helpers, matched to Figma                                        */
 /* -------------------------------------------------------------------------- */
@@ -4567,8 +4356,6 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page .eyebrow.eyebrow-large {
   color: #3f3f46;
 }
-
-.project-page .max-w-713 { max-width: 44.5rem; }
 
 /* A column that fills the space left beside a fixed 480px one */
 .col-fill,
@@ -4593,27 +4380,6 @@ That’s a wrap, class! 🧑‍🎓✨
   .project-page .full-width-section .section-container.column-gap-64 {
     column-gap: 2.5rem;
   }
-  .project-page .full-width-section .section-container.column-gap-80 {
-    column-gap: 3.5rem;
-  }
-}
-
-/* Icon cards that stack the icon and copy at the top instead of spreading out */
-.project-page .icon-card.icon-card-stacked {
-  height: 100%;
-  min-height: 12rem;
-  justify-content: flex-start;
-  gap: 1.5rem;
-}
-/* Cards in the same row share one height */
-.project-page .section-container:has(> .section-item > .icon-card-stacked) {
-  align-items: stretch;
-}
-.icon-card-stacked .icon-card-icon {
-  width: 1.5rem;
-}
-.project-page main .icon-card-stacked h3 {
-  margin-bottom: 1rem;
 }
 
 /* Lumat decisions: both sketches on one purple grid sheet, as in Poba decision 02; stacked on phones */
@@ -5040,7 +4806,6 @@ That’s a wrap, class! 🧑‍🎓✨
   }
   .project-page .icon-card,
   .project-page .project-page-problem-tile,
-  .project-page .big-stat-card,
   .project-page .persona-card,
   .project-page main .spriig-problem-card {
     padding: 1rem;
@@ -5076,7 +4841,3 @@ That’s a wrap, class! 🧑‍🎓✨
 /* Text on white is Zinc 800: the white sections and the white cards.
    Tinted and dark cards inside them keep their own colours, and so
    does Looking back. Section headings are zinc 900, set further up. */
-:is(.project-page .no-background:not(:has(.reflection-list)), .project-page .problem-tile-white, .project-page .journey-map-card, .background-spriig-stone .figure-card:not(.figure-card-dark), .background-poba-cream .figure-card:not(.figure-card-dark))
-  :is(h1, h3, h4, p, li, dt, dd, th, td, figcaption, span, div, b, strong):not(:is(.no-background .figure-card, .figure-card-dark, .persona-card, .user-flow-container, .pill, .breadcrumb-number, .text-highlight, .option-card, .playground-3d-titlebar, .prism-carousel-count, .comparison-table, .before-after, button), :is(.no-background .figure-card, .figure-card-dark, .persona-card, .user-flow-container, .pill, .breadcrumb-number, .text-highlight, .option-card, .playground-3d-titlebar, .prism-carousel-count, .comparison-table, .before-after, button) *) {
-  color: var(--neutral-800);
-}
