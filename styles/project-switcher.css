@@ -29,6 +29,13 @@
     opacity 200ms ease-out;
 }
 
+/* Desktop: a little closer to the edge so it sits on it, not over the text */
+@media (min-width: 992px) {
+  .project-switcher {
+    bottom: 20px;
+  }
+}
+
 /* Hidden until the project details have scrolled out of the way */
 .js .project-switcher:not(.is-shown) {
   opacity: 0;
@@ -333,6 +340,13 @@
   mask-image: radial-gradient(closest-side, #000 45%, transparent);
   pointer-events: none;
   transition: opacity 200ms ease-out;
+}
+
+/* Desktop: follows the pill down, so it stays centred on it */
+@media (min-width: 992px) {
+  .project-switcher-blur {
+    bottom: -8px;
+  }
 }
 
 .js .project-switcher-blur:not(.is-shown) {
