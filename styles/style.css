@@ -2523,6 +2523,20 @@ a.nav-link-primary:hover {
   -webkit-line-clamp: 2;
   line-clamp: 2;
 }
+/* Longer reflections: a title over each one, shown in full */
+.project-page main .reflection-list-long li {
+  align-items: flex-start;
+}
+.project-page main .reflection-list-long h3 {
+  margin: 0 0 0.5rem;
+}
+.project-page main .reflection-list-long li p {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+}
 .project-lumat { --reflection-tint: #ecfcca; }
 .project-monty { --reflection-tint: #fef9c2; }
 .project-poba { --reflection-tint: #fff7d1; }
