@@ -22,7 +22,7 @@ if (desk) {
   const phone = window.matchMedia("(max-width: 767px)");
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const video = "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1&rel=0";
+  const video = "https://www.youtube-nocookie.com/embed/HMCIBeTfciQ?autoplay=1&playsinline=1&rel=0";
   let topZ = 10;
 
   const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
@@ -355,8 +355,8 @@ if (desk) {
     timeline
       .from(".desk-wallpaper", { filter: "blur(24px)", scale: 1.04, duration: 0.6, clearProps: "filter,transform" })
       .from(".desk-menu-bar", { y: -28, opacity: 0, duration: 0.45, clearProps: "transform,opacity" }, 0.2)
-      .from(".desk-icon button", { opacity: 0, scale: 0.6, y: 12, duration: 0.5, stagger: 0.05, clearProps: "transform,opacity" }, 0.3)
       .from(".desk-dock", { y: 80, opacity: 0, duration: 0.55, clearProps: "transform,opacity" }, 0.4);
+    if (icons.length) timeline.from(".desk-icon button", { opacity: 0, scale: 0.6, y: 12, duration: 0.5, stagger: 0.05, clearProps: "transform,opacity" }, 0.3);
   }
 
   if (window.gsap) {
