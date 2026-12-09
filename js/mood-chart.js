@@ -15,7 +15,7 @@
    Without JS the dots and quotes still show, just with no line.
    Reduced motion shows everything at once.
 
-   To use: an ol.mood-chart holding an svg.mood-chart-line (with a
+   To use: an ol.mood-chart holding an svg.mood-chart-line (in an li, with a
    path.mood-chart-fill and a path.mood-chart-stroke) and one
    li.mood-chart-step per step, each with a .mood-chart-dot and
    --mood set from 0 (top) to 100 (bottom).

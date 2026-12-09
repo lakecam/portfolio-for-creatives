@@ -77,6 +77,10 @@
   opacity: 1;
 }
 
+/* The line's wrapper is only there so the list stays valid HTML */
+.mood-chart-line-item {
+  display: contents;
+}
 .mood-chart-line {
   position: absolute;
   top: 0;

@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="/styles/pipeline.css?v=20261231e" />
     <link rel="stylesheet" href="/styles/story-player.css?v=20261209b" />
     <link rel="stylesheet" href="/styles/magic-transform.css?v=20261209" />
-    <link rel="stylesheet" href="/styles/mood-chart.css?v=20261231e" />
+    <link rel="stylesheet" href="/styles/mood-chart.css?v=20261231f" />
     <link rel="stylesheet" href="/styles/image-zoom.css?v=20261209" />
   </head>
 
@@ -298,25 +298,27 @@
           <div class="section-container monty-card-rows reveal-stagger">
             <div class="section-item col-1">
               <ol class="mood-chart" aria-label="Five steps, each one leaving the designer in a worse mood than the last">
-              <svg class="mood-chart-line" aria-hidden="true">
-                <defs>
-                  <linearGradient id="mood-chart-fade" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#fff94d" stop-opacity="0.55" />
-                    <stop offset="1" stop-color="#fff94d" stop-opacity="0" />
-                  </linearGradient>
-                  <linearGradient id="mood-chart-sides">
-                    <stop offset="0" stop-color="#fff" stop-opacity="0" />
-                    <stop offset="0.12" stop-color="#fff" />
-                    <stop offset="0.88" stop-color="#fff" />
-                    <stop offset="1" stop-color="#fff" stop-opacity="0" />
-                  </linearGradient>
-                  <mask id="mood-chart-edges" maskContentUnits="objectBoundingBox">
-                    <rect width="1" height="1" fill="url(#mood-chart-sides)" />
-                  </mask>
-                </defs>
-                <path class="mood-chart-fill" mask="url(#mood-chart-edges)" />
-                <path class="mood-chart-stroke" />
-              </svg>
+              <li class="mood-chart-line-item" aria-hidden="true">
+                <svg class="mood-chart-line" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="mood-chart-fade" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#fff94d" stop-opacity="0.55" />
+                      <stop offset="1" stop-color="#fff94d" stop-opacity="0" />
+                    </linearGradient>
+                    <linearGradient id="mood-chart-sides">
+                      <stop offset="0" stop-color="#fff" stop-opacity="0" />
+                      <stop offset="0.12" stop-color="#fff" />
+                      <stop offset="0.88" stop-color="#fff" />
+                      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                    </linearGradient>
+                    <mask id="mood-chart-edges" maskContentUnits="objectBoundingBox">
+                      <rect width="1" height="1" fill="url(#mood-chart-sides)" />
+                    </mask>
+                  </defs>
+                  <path class="mood-chart-fill" mask="url(#mood-chart-edges)" />
+                  <path class="mood-chart-stroke" />
+                </svg>
+              </li>
               <li class="mood-chart-step" style="--mood: 6">
                 <div class="mood-chart-point">
                   <div class="mood-chart-pin">
@@ -632,8 +634,8 @@
     <nav class="project-switcher" aria-label="Case studies">
       <div class="project-switcher-card" aria-hidden="true">
         <div class="project-switcher-picture">
-          <img data-preview="prev" data-src="/assets/lake-cam--lumat--hero-screen-product-design-mac-app.webp" alt="" loading="lazy" decoding="async" />
-          <img data-preview="next" data-src="/assets/lake-cam--poba--hero-screens-product-design-ios-app.webp" alt="" loading="lazy" decoding="async" />
+          <img data-preview="prev" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/lake-cam--lumat--hero-screen-product-design-mac-app.webp" alt="" loading="lazy" decoding="async" />
+          <img data-preview="next" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/lake-cam--poba--hero-screens-product-design-ios-app.webp" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="project-switcher-text">
           <p data-preview="prev"><span class="project-switcher-card-name">Lumat</span><span class="project-switcher-card-kind">Mac app</span></p>
