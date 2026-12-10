@@ -6311,6 +6311,7 @@ That’s a wrap, class! 🧑‍🎓✨
   }
   .about-page .about-grid {
     width: calc(100% - 2rem);
+    padding-top: 3.5rem; /* Photos start just under the logo */
     padding-bottom: 3.5rem;
   }
   .resume-item {
