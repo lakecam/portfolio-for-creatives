@@ -996,7 +996,7 @@
   }
   .project-poba main .poba-annotations-title {
     margin-top: 24px;
-    line-height: 20px;
+    line-height: 1.4286; /* 20px at 14px, and grows with the text */
     text-box: trim-both cap alphabetic;
   }
   .project-poba main .poba-annotations {

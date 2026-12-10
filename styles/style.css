@@ -2308,6 +2308,16 @@ a.nav-link-primary:hover {
   grid-row: 1;
   white-space: nowrap;
 }
+/* Phones: the dates may wrap, so large text settings don't cut the card off */
+@media (max-width: 37.5rem) {
+  .resume-dates {
+    white-space: normal;
+  }
+  .resume-item {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+}
 
 .resume-detail {
   grid-column: 1 / -1;
@@ -2411,7 +2421,8 @@ a.nav-link-primary:hover {
    a sideways drag still picks it up */
 @media (pointer: coarse) {
   .about-photo.about-float,
-  .about-pet.about-float {
+  .about-pet.about-float,
+  .about-beanie.about-float {
     touch-action: pan-y;
   }
 }

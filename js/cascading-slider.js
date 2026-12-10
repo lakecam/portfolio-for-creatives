@@ -159,6 +159,8 @@ function initCascadingSlider() {
 
         const props = getSlideProps(offset);
         slide.setAttribute("data-status", offset === 0 ? "active" : "inactive");
+        // Only the middle slide's picture can be tabbed to (image-zoom.js makes them focusable)
+        slide.querySelectorAll("[tabindex]").forEach((el) => (el.tabIndex = offset === 0 && !el.closest('[aria-hidden="true"]') ? 0 : -1));
 
         if (animate) gsap.to(slide, { ...props, duration, ease, overwrite: true });
         else gsap.set(slide, props);

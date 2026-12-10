@@ -107,8 +107,8 @@
       if (phone.matches) {
         img.classList.add("is-zoomable");
         img.setAttribute("role", "button");
-        // Slider copies stay clickable but out of the tab order
-        img.setAttribute("tabindex", img.closest('[aria-hidden="true"]') ? "-1" : "0");
+        // Slider copies and side slides stay clickable but out of the tab order
+        img.setAttribute("tabindex", img.closest('[aria-hidden="true"], [data-status="inactive"]') ? "-1" : "0");
         img.setAttribute("aria-label", `Enlarge picture: ${img.alt}`);
       } else {
         img.classList.remove("is-zoomable");
