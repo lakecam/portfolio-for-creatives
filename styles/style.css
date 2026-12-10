@@ -5596,17 +5596,16 @@ That’s a wrap, class! 🧑‍🎓✨
   color: var(--neutral-950);
 }
 
-/* Monty's intro, as its Figma hero: a 72px title with the summary level
-   with its first letters, the details 55px under them, and the labels
-   and values 16px apart */
-.project-monty aside .project-title h1 {
+/* Case study intro, as the Figma heroes: a 72px title, the summary and
+   details cut to their letters. Monty's summary is level with the title,
+   its details 55px under them, labels and values 16px apart. */
+:is(.project-monty, .project-poba) aside .project-title h1 {
   color: #27272a;
 }
-.project-monty aside .project-description p,
-.project-monty aside .project-description.col-5 p {
+:is(.project-monty, .project-poba) aside .project-description p {
   color: #27272a;
 }
-.project-monty aside .project-description.col-5 .eyebrow {
+:is(.project-monty, .project-poba) aside .project-description.col-5 .eyebrow {
   color: #3f3f47;
 }
 @media (min-width: 992px) {
@@ -5617,7 +5616,7 @@ That’s a wrap, class! 🧑‍🎓✨
     font-size: 4.5rem;
     line-height: 1.05;
   }
-  .project-monty aside .project-title + .project-description p {
+  :is(.project-monty, .project-poba) aside .project-title + .project-description p {
     text-box: trim-both cap alphabetic;
   }
   .project-page.project-monty aside .section-container + .section-container:has(> .col-5) {
@@ -5625,12 +5624,12 @@ That’s a wrap, class! 🧑‍🎓✨
     padding-top: 41px;
   }
 }
-.project-monty aside .project-description.col-5 .eyebrow {
+:is(.project-monty, .project-poba) aside .project-description.col-5 .eyebrow {
   display: block;
   margin-bottom: 1rem;
   text-box: trim-both cap alphabetic;
 }
-.project-monty aside .project-description.col-5 p {
+:is(.project-monty, .project-poba) aside .project-description.col-5 p {
   margin-bottom: 0;
   text-box: trim-both cap alphabetic;
 }
@@ -5650,7 +5649,7 @@ That’s a wrap, class! 🧑‍🎓✨
   .project-page.project-monty aside .project-title + .project-description {
     padding-top: 24px;
   }
-  .project-monty aside .project-title + .project-description p {
+  :is(.project-monty, .project-poba) aside .project-title + .project-description p {
     text-box: trim-both cap alphabetic;
   }
   .project-page.project-monty aside .section-container:has(> .col-5) {

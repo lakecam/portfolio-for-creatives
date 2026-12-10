@@ -6,16 +6,20 @@
 
 /* Hero: title with the subtitle under it, description on the right */
 .project-poba aside .project-title h1 {
-  color: #171717;
-  font-size: 4.5rem;
-  line-height: 1.05;
+  color: #27272a;
+}
+@media (min-width: 992px) {
+  .project-poba aside .project-title h1 {
+    font-size: 4.5rem;
+    line-height: 1.05;
+  }
 }
 .project-poba aside .project-description.col-2 p {
   color: #27272a;
   line-height: 1.7;
 }
 .project-poba aside .project-description.col-5 p {
-  color: #18181b;
+  color: #27272a;
   font-weight: 400;
   line-height: 1.7;
 }
@@ -584,5 +588,455 @@
   .project-poba main .poba-type-scale {
     flex: 620 1 0;
     min-width: 0;
+  }
+}
+
+/* ------------------------------------------------------------------- */
+/* Desktop spacing, measured from the Figma frame                     */
+/* ------------------------------------------------------------------- */
+@media (min-width: 992px) {
+  /* Hero: the summary ends level with the title, the details 35px under
+     them, labels and values 12px apart */
+  .project-page.project-poba aside.full-width-section {
+    padding-top: 75px;
+    padding-bottom: 98px;
+  }
+  .project-poba aside .project-title + .project-description {
+    padding-top: 13px;
+  }
+  .project-page.project-poba aside .section-container + .section-container:has(> .col-5) {
+    margin-top: 35px;
+    padding-top: 42px;
+  }
+  .project-poba aside .project-description.col-5 .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  /* Problem: 48px from the heading to the text */
+  .project-poba main > section:first-child p.eyebrow + h2 {
+    margin-bottom: 2.5rem;
+  }
+
+  /* Audience and Ideation: the text sits in the middle of a set height */
+  .project-page.project-poba main .poba-audience {
+    min-height: 624px;
+    justify-content: center;
+  }
+  .project-page.project-poba main .poba-audience > .section-container {
+    padding-bottom: 0;
+  }
+  .project-poba .poba-audience-photo-top {
+    left: 59.08%;
+    top: -54px;
+  }
+  .project-poba .poba-audience-photo-right {
+    left: 80.27%;
+    bottom: -80px;
+  }
+  .project-poba .poba-audience p.body-copy {
+    margin-bottom: 0;
+    text-box: trim-end cap alphabetic;
+  }
+  .project-page.project-poba main .background-poba-cream-pattern {
+    min-height: 579px;
+    justify-content: center;
+  }
+
+  /* Competitive review: 72px to the table, 64px to the insights */
+  .project-page.project-poba main .section-container:has(.comparison-table) {
+    margin-top: 72px;
+  }
+  .project-page.project-poba main .section-container:has(.poba-insights) {
+    margin-top: 64px;
+  }
+  .project-poba main .comparison-table-text :is(th, td) {
+    padding: 12px 16px;
+    color: #27272a;
+    line-height: 1.7;
+    text-box: trim-both cap alphabetic;
+  }
+  .project-poba main .comparison-table-text thead th {
+    color: #3f3f47;
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .project-poba main .comparison-table-text tbody tr:nth-child(odd) > * {
+    background: #ffffff;
+  }
+  .project-poba main .comparison-table-text tbody tr:nth-child(even) > * {
+    background: #fafafa;
+  }
+  .project-poba main .comparison-table-text tbody tr.comparison-highlight > * {
+    background: #fae8ff;
+  }
+  .project-poba main h3.poba-review-label {
+    color: #27272a;
+  }
+  .project-poba main .poba-insights h4 {
+    letter-spacing: -0.01em;
+  }
+  .project-poba main .poba-insights :is(h4, p) {
+    margin-bottom: 0;
+    text-box: trim-both cap alphabetic;
+  }
+  .project-poba main .poba-insights h4 {
+    margin-bottom: 2rem;
+  }
+
+  /* First idea: the copy 40px from the wireframes, the text 710px wide */
+  .project-page.project-poba main .poba-first-idea > .section-container {
+    justify-content: flex-start;
+    padding-left: 40px;
+  }
+  .project-page.project-poba main .poba-first-idea .section-item {
+    margin-left: 0;
+  }
+  .project-page.project-poba main .poba-first-idea .section-item > p:not(.eyebrow) {
+    max-width: 710px;
+  }
+
+  /* Pivot: 32px in from the card edge, the icon 28px */
+  .project-poba main .icon-card-bg-poba,
+  .project-poba main .icon-card-bg-black {
+    padding: 27px;
+    border-color: #fbf4ef;
+  }
+  .project-poba main :is(.icon-card-bg-poba, .icon-card-bg-black) .icon-card-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .project-poba main .poba-concept-list li:last-child {
+    text-box: trim-end cap alphabetic;
+  }
+
+  /* The loop: 48px between flows */
+  .project-page.project-poba main .section-container:has(> .user-flow) + .section-container:has(> .user-flow) {
+    margin-top: 48px;
+  }
+
+  /* Decisions: set heights, phone and copy 617 and 616 wide with 67
+     between, the copy placed where each Figma frame has it */
+  .project-poba main .poba-decision:is(.poba-decision-onboarding, .poba-decision-play-style, .poba-decision-ratings) {
+    height: 864px;
+  }
+  .project-poba main .poba-decision-explore {
+    height: 1064px;
+  }
+  .project-page.project-poba main .poba-decision .poba-split-row {
+    column-gap: 67px;
+    padding-inline: 44px;
+  }
+  .project-page.project-poba main .poba-decision .poba-split-row > .section-item {
+    flex: 1 1 0;
+    margin-inline: 0;
+  }
+  .project-poba main .poba-decision .poba-split-row > .section-item:not(.poba-decision-phone) {
+    align-self: start;
+    padding-bottom: 0;
+  }
+  .project-poba main .poba-decision-onboarding .poba-split-row > .section-item:not(.poba-decision-phone) { padding-top: 162px; }
+  .project-poba main .poba-decision-explore .poba-split-row > .section-item:not(.poba-decision-phone) { padding-top: 226px; }
+  .project-poba main .poba-decision-play-style .poba-split-row > .section-item:not(.poba-decision-phone) { padding-top: 46px; }
+  .project-poba main .poba-decision-ratings .poba-split-row > .section-item:not(.poba-decision-phone) { padding-top: 218px; }
+  .project-poba main .poba-decision p:not(.eyebrow) {
+    max-width: none;
+    margin-bottom: 0;
+  }
+  .project-poba main .poba-annotations-title {
+    margin-top: 40px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-box: trim-both cap alphabetic;
+  }
+  .project-poba main .poba-decision-explore .poba-annotations-title {
+    margin-top: 56px;
+  }
+  .project-poba main .poba-annotations {
+    margin-top: 16px;
+  }
+  .project-poba main .poba-annotations li {
+    align-items: center;
+    color: #fff;
+    line-height: 1.7;
+  }
+
+  /* Home screen: the text runs 638px, the caption as the Figma card */
+  .project-page.project-poba main .background-poba-cream .col-2 > p:not(.eyebrow) {
+    max-width: none;
+  }
+}
+
+/* Card captions, as the Figma cards: a 14px label over a 14px line */
+.project-poba main .figure-card figcaption {
+  row-gap: 15px;
+}
+.project-poba main .figure-card-dark figcaption {
+  row-gap: 16px;
+  padding: 16px 8px 8px;
+}
+.project-poba main .figure-card .main-caption {
+  margin: 0;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+}
+.project-poba main .figure-card .figure-card-text {
+  max-width: none;
+  color: #27272a;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.project-poba main .figure-card-dark .figure-card-text {
+  color: #9f9fa9;
+}
+.project-poba main .figure-card :is(.main-caption, .figure-card-text) {
+  text-box: trim-both cap alphabetic;
+}
+
+/* Final screens: 24px between the cards */
+.project-page.project-poba main .background-black .section-container + .section-container + .section-container {
+  margin-top: 24px;
+}
+
+/* Eyebrows on the light sections in zinc 700, as in Figma */
+.project-poba main section:not(.background-black, .poba-decision, .background-poba-audience) p.eyebrow:not(.eyebrow-poba-dark) {
+  color: #3f3f47;
+}
+
+/* The loop captions: 16px under the card, zinc 800 */
+.project-poba main .user-flow .flex-row > .section-item > p {
+  color: #27272a;
+  line-height: 1.5;
+  text-box: trim-both cap alphabetic;
+}
+
+/* ------------------------------------------------------------------- */
+/* Phone spacing, measured from the Figma phone frame                 */
+/* ------------------------------------------------------------------- */
+@media (max-width: 37.5rem) {
+  /* Hero: title 40px under the picture, details 155px wide, 32px under
+     the summary, labels and values 8px apart */
+  .project-page.project-poba aside.full-width-section {
+    padding-top: 40px;
+    padding-bottom: 0;
+  }
+  .project-page.project-poba aside .section-container:has(> .project-title) {
+    padding-bottom: 0;
+  }
+  .project-page.project-poba aside .project-title + .project-description {
+    padding-top: 16px;
+  }
+  .project-page.project-poba aside .project-description p {
+    line-height: 1.5;
+  }
+  .project-page.project-poba aside .section-container:has(> .col-5) {
+    grid-template-columns: repeat(2, 155px);
+    justify-content: start;
+    margin-top: 0;
+    padding: 32px 16px 19px;
+  }
+  .project-page.project-poba aside .project-description.col-5 {
+    padding-top: 20px;
+  }
+  .project-page.project-poba aside .project-description.col-5:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .project-page.project-poba aside .project-description.col-5 .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  /* Audience: the photos sit under the text */
+  .project-page.project-poba main .poba-audience > .section-container {
+    padding-top: 0;
+    padding-bottom: 98px;
+  }
+  .project-poba .poba-audience-photo-top {
+    left: 84px;
+    right: auto;
+    top: auto;
+    bottom: -43px;
+    width: 158px;
+  }
+  .project-poba .poba-audience-photo-right {
+    left: 268px;
+    right: auto;
+    bottom: -40px;
+    width: 150px;
+  }
+  .project-poba .poba-audience-photo-left {
+    left: -28px;
+    bottom: -22px;
+    width: 140px;
+  }
+  .project-poba .poba-audience p.body-copy {
+    margin-bottom: 0;
+    text-box: trim-end cap alphabetic;
+  }
+
+  /* Ideation: room for the game pieces under the text */
+  .project-page.project-poba main .background-poba-cream-pattern {
+    padding-bottom: 112px;
+  }
+
+  /* Competitive review: platform cards cut to their letters */
+  .project-poba main .comparison-table-text tbody :is(th, td) {
+    text-box: trim-both cap alphabetic;
+  }
+  .project-poba main .comparison-table-text tbody th {
+    color: #27272a;
+    line-height: 1.5;
+  }
+  .project-poba main .comparison-table-text td::before {
+    margin-bottom: 4px;
+  }
+  .project-page.project-poba main .section-item > h3.poba-review-label {
+    margin-bottom: 24px;
+  }
+  .project-page.project-poba main .section-container:has(.poba-insights) {
+    margin-top: 48px;
+  }
+  .project-poba main .poba-insights li {
+    padding-left: 34px;
+  }
+  .project-poba main .poba-insights li::before {
+    top: -4px;
+  }
+  .project-poba main .poba-insights h4 {
+    margin-bottom: 16px;
+    color: #3f3f47;
+  }
+  .project-poba main .poba-insights :is(h4, p) {
+    text-box: trim-both cap alphabetic;
+  }
+  .project-poba main .poba-insights p {
+    margin-bottom: 0;
+  }
+
+  /* Pivot: 24px in from the card edge, the icon 28px */
+  .project-poba main .icon-card-bg-poba,
+  .project-poba main .icon-card-bg-black {
+    padding: 19px;
+    border-color: #fbf4ef;
+  }
+  .project-poba main :is(.icon-card-bg-poba, .icon-card-bg-black) .icon-card-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .project-poba main .poba-concept-list li {
+    line-height: 1.5;
+  }
+  .project-poba main .poba-concept-list li:last-child {
+    text-box: trim-end cap alphabetic;
+  }
+}
+.project-poba main h3.poba-review-label {
+  color: #27272a;
+}
+
+/* Decisions on phones: the words, then a framed crop of the phone with
+   its markers, then the list of what the markers point at */
+@media (max-width: 37.5rem) {
+  .project-page.project-poba main .poba-decision {
+    padding-bottom: 56px;
+  }
+  .project-page.project-poba main .poba-decision .poba-split-row {
+    row-gap: 0;
+  }
+  .project-poba main .poba-decision .poba-split-row > .section-item:not(.poba-decision-phone) {
+    display: contents;
+  }
+  .project-poba main .poba-decision :is(.poba-annotations-title, .poba-annotations) {
+    order: 2;
+  }
+  .project-poba main .poba-decision p:not(.eyebrow) {
+    margin-bottom: 0;
+    text-box: trim-end cap alphabetic;
+  }
+  .project-page.project-poba main .poba-decision-phone {
+    order: 1;
+    overflow: hidden;
+    height: 336px;
+    margin: 24px 0 0;
+    padding: 24px 0 0;
+    border-radius: 16px;
+    background: #111113;
+  }
+  .project-page.project-poba main :is(.poba-decision-explore, .poba-decision-ratings) .poba-decision-phone {
+    background: #1c1c1e;
+  }
+  .project-page.project-poba main .poba-decision-explore .poba-decision-phone { height: 535px; }
+  .project-page.project-poba main .poba-decision-play-style .poba-decision-phone { height: 343px; }
+  .project-page.project-poba main .poba-decision-ratings .poba-decision-phone { height: 447px; }
+  .project-poba main .poba-decision-art {
+    width: 274px;
+    margin-inline: auto;
+  }
+  .project-poba main .poba-marker {
+    left: -19px;
+    width: 22px;
+    height: 22px;
+    font-size: 0.75rem;
+  }
+  .project-poba main .poba-decision-onboarding .poba-marker-1 { top: 60px; }
+  .project-poba main .poba-decision-onboarding .poba-marker-2 { top: 110px; }
+  .project-poba main .poba-decision-onboarding .poba-marker-3 { top: 200px; }
+  .project-poba main .poba-decision-explore .poba-marker-1 { top: 168px; }
+  .project-poba main .poba-decision-explore .poba-marker-2 { top: 251px; }
+  .project-poba main .poba-decision-explore .poba-marker-3 { top: 444px; }
+  .project-poba main .poba-decision-play-style .poba-marker-1 { top: 196px; }
+  .project-poba main .poba-decision-play-style .poba-marker-2 { top: 223px; }
+  .project-poba main .poba-decision-play-style .poba-marker-3 { top: 223px; left: 293px; }
+  .project-poba main .poba-decision-play-style .poba-marker-4 { top: 276px; }
+  .project-poba main .poba-decision-ratings .poba-marker-1 { top: 170px; }
+  .project-poba main .poba-decision-ratings .poba-marker-2 { top: 274px; }
+  .project-poba main .poba-decision-ratings .poba-marker-3 { top: 356px; }
+  .project-page.project-poba main .poba-decision h3.poba-annotations-title {
+    margin-bottom: 0;
+  }
+  .project-poba main .poba-annotations-title {
+    margin-top: 24px;
+    line-height: 20px;
+    text-box: trim-both cap alphabetic;
+  }
+  .project-poba main .poba-annotations {
+    margin-top: 14px;
+  }
+  .project-poba main .poba-annotations li {
+    color: #fff;
+    line-height: 1.5;
+  }
+  .project-poba main .poba-annotations li > span {
+    text-box: trim-both cap alphabetic;
+  }
+}
+.project-poba main .poba-annotations-title {
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+/* The loop and Home on phones: 16px inside each flow, 24px between
+   steps, the before and after phone 373px tall */
+@media (max-width: 37.5rem) {
+  .project-poba main .user-flow-container {
+    padding: 15px;
+  }
+  .project-poba main .user-flow-head {
+    margin-bottom: 16px;
+  }
+  .project-poba main .user-flow .flex-row {
+    gap: 24px;
+  }
+  .project-poba main .section-container:has(> .user-flow) + .section-container:has(> .user-flow) {
+    margin-top: 24px;
+  }
+  .project-page.project-poba main .background-poba-cream .section-container:has(.before-after) {
+    row-gap: 24px;
+  }
+  .project-page.project-poba .before-after img {
+    width: 194px;
+  }
+  .project-poba main .figure-card:not(.figure-card-dark) figcaption {
+    row-gap: 14px;
   }
 }
