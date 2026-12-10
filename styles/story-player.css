@@ -9,7 +9,7 @@
 .story-player-stage {
   position: relative;
   display: grid;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 720 / 466; /* The screens' own shape, so none of their edges are cut */
   overflow: hidden;
   border-radius: 8px;
   background: #0e0e10;
