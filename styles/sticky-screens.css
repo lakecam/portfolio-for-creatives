@@ -98,6 +98,12 @@
     text-align: left;
   }
 
+  /* The card captions keep the same inset as the story players, so
+     their dots sit on the line and their words under the step heading */
+  .project-page main .section-container.sticky-screens .figure-card figcaption {
+    padding-left: 1.5rem;
+  }
+
   /* The words hold here, level with the screen, until the next
      caption's row pushes them up and takes their place */
   .sticky-screens-text {
