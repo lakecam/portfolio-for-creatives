@@ -41,6 +41,6 @@
   pointer-events: none;
 }
 
-.is-cloth-ready > .project-hero-image {
+.is-cloth-ready .project-hero-image {
   visibility: hidden;
 }

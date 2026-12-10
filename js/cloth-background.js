@@ -2097,7 +2097,7 @@ function startClothBackground(host) {
   // Swap only once both pictures are ready, so the hero never flashes
   Promise.all([image.decode(), device.decode()])
     .then(() => {
-      still.after(wrapper, device);
+      (still.closest("picture") || still).after(wrapper, device);
       const cloth = createCloth(
         { source, content: source, output, image },
         {

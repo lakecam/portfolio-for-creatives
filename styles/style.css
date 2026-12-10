@@ -794,6 +794,10 @@ a.nav-link-primary:hover {
   .project-lumat .project-hero-image {
     object-position: 22.5% center;
   }
+  /* Spriig's phones get a crop of just that slice, which needs its own spot */
+  .project-spriig .project-hero-image {
+    object-position: 25% center;
+  }
   /* A narrow desktop window shows the same crop as a phone, so the
      moving background steps aside for the still picture */
   .cloth-background,
@@ -802,8 +806,8 @@ a.nav-link-primary:hover {
   .displacement-background-device {
     display: none;
   }
-  .hero.is-cloth-ready > .project-hero-image,
-  .hero.is-displacement-ready > .project-hero-image {
+  .hero.is-cloth-ready .project-hero-image,
+  .hero.is-displacement-ready .project-hero-image {
     visibility: visible;
   }
 }
