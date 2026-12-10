@@ -97,6 +97,10 @@
     padding: 1.25rem 0 1.25rem 1.5rem;
     text-align: left;
   }
+  /* Every caption shows here, even the ones the player hides on phones */
+  .story-player.sticky-screens figcaption > .story-player-caption[hidden] {
+    display: flex;
+  }
 
   /* The card captions keep the same inset as the story players, so
      their dots sit on the line and their words under the step heading */
