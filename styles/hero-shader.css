@@ -76,24 +76,30 @@
 }
 
 /* Still images for browsers that can't run the shaders. The script adds
-   .is-still to a canvas when its shader won't start. */
-.hero-shader.is-still {
+   .is-still to a canvas when its shader won't start, and browsers without
+   WebGPU get .no-webgpu on the page straight away (index.html), for the
+   pictures in the first screen */
+.hero-shader.is-still,
+.no-webgpu .hero-shader {
   background: url("../assets/lake-cam--home--hero-still.webp") center / cover;
 }
 
 /* Portrait screens get a still rendered at phone size */
 @media (orientation: portrait) {
-  .hero-shader.is-still {
+  .hero-shader.is-still,
+  .no-webgpu .hero-shader {
     background-image: url("../assets/lake-cam--home--hero-still-phone.webp");
   }
 }
 
 .section-a-shader.is-still,
-.work-shape.is-still {
+.work-shape.is-still,
+.no-webgpu .section-a-shader {
   background: center / contain no-repeat;
 }
 
-.section-a-shader.is-still {
+.section-a-shader.is-still,
+.no-webgpu .section-a-shader {
   background-image: url("../assets/lake-cam--home--letter-a-still.webp");
 }
 
