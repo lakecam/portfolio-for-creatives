@@ -244,9 +244,9 @@
     position: absolute;
     z-index: -1;
     top: -2rem;
-    right: 0;
     bottom: -1rem;
     left: calc(var(--to-line, 0px) + 0.75rem);
+    width: var(--strip, 100%); /* Set by sticky-screens.js to the caption column */
     background: var(--neutral-900);
   }
   .has-sticky-line .h3-step::before {

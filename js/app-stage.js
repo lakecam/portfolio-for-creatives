@@ -88,7 +88,10 @@
         current = index;
         tools.stop();
         steps[index]();
-        if (!reduced) list.busyUntil = performance.now() + seconds[index] * 1000;
+        if (!reduced) {
+          list.stepFrom = performance.now();
+          list.busyUntil = list.stepFrom + seconds[index] * 1000;
+        }
       };
       // Start on whichever step is current already (the page may load part-way down)
       const start = [...list.querySelectorAll(".story-player-caption")].findIndex((c) => c.classList.contains("is-current"));
