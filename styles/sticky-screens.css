@@ -15,7 +15,7 @@
 @media (min-width: 992px) {
   .sticky-screens-note {
     display: block;
-    color: #52525b;
+    color: #8b8b94;
     font-size: 0.875rem;
     line-height: 1.5;
     transition: color 300ms ease;
@@ -50,11 +50,9 @@
   .sticky-screens figcaption > * {
     transition: color 300ms ease;
   }
-  .sticky-screens figcaption .main-caption {
-    color: #71717a;
-  }
+  .sticky-screens figcaption .main-caption,
   .sticky-screens figcaption .figure-card-text {
-    color: #52525b;
+    color: #8b8b94;
   }
   .sticky-screens figcaption.is-current {
     border-color: #fff;
@@ -63,7 +61,7 @@
     color: #fff;
   }
   .sticky-screens figcaption.is-current .figure-card-text {
-    color: #a3a3a3;
+    color: #d4d4d8;
   }
 
   /* Every screen sits in the same spot; only the current one shows */
