@@ -5033,8 +5033,10 @@ That’s a wrap, class! 🧑‍🎓✨
   .project-page main .spriig-problem-card {
     padding: 1rem;
   }
+  /* Phones: no inner frame, so the screens get the whole card width */
   .monty-screen-frame {
-    padding: 0.75rem;
+    padding: 0;
+    background: none;
   }
   .lumat-screen-frame {
     padding: 0.5rem;
