@@ -67,6 +67,13 @@
   border: 5px solid #fff;
   border-radius: 16px;
 }
+@media (max-width: 600px) {
+  .project-poba main .icon-card-bg-poba,
+  .project-poba main .icon-card-bg-black {
+    min-height: 0;
+    padding: 1.5rem;
+  }
+}
 .project-poba main .icon-card-bg-poba {
   background: #0a60b8;
 }
@@ -323,6 +330,98 @@
     margin-bottom: 2rem;
     font-size: 1.5rem;
   }
+}
+
+/* Phones: each platform on its own card, Poba first, every answer
+   under its own small label; insights as a plain list with a bullet */
+@media (max-width: 37.5rem) {
+  .project-poba main .comparison-table-text {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .project-poba main .comparison-table-text tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .project-poba main .comparison-table-text tbody tr {
+    padding: 1rem;
+    border: 1px solid #e4e4e7;
+    border-radius: 1rem;
+    background: #ffffff;
+  }
+  .project-poba main .comparison-table-text tbody tr.comparison-highlight {
+    order: -1;
+    border-color: transparent;
+    background: #f6cfff;
+  }
+  .project-poba main .comparison-table-text tbody tr > *,
+  .project-poba main .comparison-table-text tbody tr.comparison-highlight > * {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .project-poba main .comparison-table-text tbody th {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .project-poba main .comparison-table-text td {
+    margin-top: 1rem;
+    color: #27272a;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .project-poba main .comparison-table-text td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.125rem;
+    color: #71717a;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .project-poba main .poba-insights li {
+    padding: 0 0 0 1.875rem;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+  }
+  .project-poba main .poba-insights li::before {
+    content: "";
+    position: absolute;
+    top: 0.0625rem;
+    left: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: var(--insight-colour);
+    -webkit-mask: url("/assets/lake-cam--poba--insight-bullet.svg") center / contain no-repeat;
+    mask: url("/assets/lake-cam--poba--insight-bullet.svg") center / contain no-repeat;
+  }
+  .project-poba main .poba-insights img {
+    display: none;
+  }
+  .project-poba main .poba-insights h4 {
+    margin-bottom: 0.5rem;
+    color: #3f3f46;
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .project-poba main .poba-insights p {
+    color: #27272a;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .project-poba main .poba-insight-cyan { --insight-colour: #06b6d4; }
+  .project-poba main .poba-insight-pink { --insight-colour: #c026d3; }
+  .project-poba main .poba-insight-green { --insight-colour: #22c55e; }
 }
 
 /* Interface foundations: one ruled row per foundation with its label
