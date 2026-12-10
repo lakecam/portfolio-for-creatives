@@ -1,0 +1,42 @@
+/* ------------------------------------------------------------------- */
+/* Linked Markers                                                      */
+/* The numbered notes beside a phone and the numbered markers on it    */
+/* light up together: point at or tap a note and its marker grows and  */
+/* fills, and the other way round.                                     */
+/* Needs linked-markers.js. Safely delete this file if unused.         */
+/* ------------------------------------------------------------------- */
+
+.project-poba main .poba-annotations li,
+.project-poba main .poba-marker {
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.project-poba main .poba-marker {
+  transition:
+    scale 250ms cubic-bezier(0.3, 1.6, 0.5, 1),
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.project-poba main .poba-annotations li::before {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* The pair that's lit */
+.project-poba main .poba-marker.is-lit {
+  scale: 1.3;
+  background: var(--poba-accent);
+  color: #18181b;
+}
+.project-poba main .poba-annotations li.is-lit::before {
+  background: var(--poba-accent);
+  color: #18181b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-poba main .poba-marker {
+    transition: none;
+  }
+  .project-poba main .poba-marker.is-lit {
+    scale: 1;
+  }
+}
