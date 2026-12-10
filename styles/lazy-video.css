@@ -51,6 +51,13 @@
   box-shadow: 0 0 0 6px rgb(9 9 11 / 0.7);
 }
 
+/* Spriig's phone recordings show no button. It still appears for */
+/* keyboard users when they tab to it, so the video can be paused. */
+.spriig-phone-video .video-pause:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+
 @media (forced-colors: active) {
   .video-pause::before {
     border-color: ButtonText;
