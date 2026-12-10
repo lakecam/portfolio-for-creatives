@@ -1,0 +1,68 @@
+/* ------------------------------------------------------------------- */
+/* Journey Line                                                        */
+/* On phones and tablets the mood chart becomes a list, so the steps   */
+/* sit in a column with their numbers on the left and a thin line      */
+/* joining them that draws itself down as you scroll. Browsers without */
+/* scroll-driven animation show the line already drawn.                */
+/* Works on its own, next to mood-chart.css.                           */
+/* Safely delete this file if you are not using this effect.           */
+/* ------------------------------------------------------------------- */
+
+@media (max-width: 61.9375rem) {
+  .mood-chart-step {
+    position: relative;
+    padding-left: 3rem;
+  }
+  .mood-chart-label .breadcrumb-number {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    margin: 0;
+  }
+  .mood-chart-label {
+    padding-top: 0.375rem;
+  }
+
+  /* The pale track, then the line that fills it, from this number to the next */
+  .mood-chart-step:not(:last-child)::before,
+  .mood-chart-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    left: calc(1rem - 1px);
+    width: 2px;
+    height: calc(100% + 2rem);
+    border-radius: 1px;
+  }
+  .mood-chart-step:not(:last-child)::before {
+    background: #e4e4e7;
+  }
+  .mood-chart-step:not(:last-child)::after {
+    background: #9f9fa9;
+    transform-origin: top;
+  }
+
+  @supports (animation-timeline: view()) {
+    .mood-chart-step:not(:last-child)::after {
+      animation: journey-line linear both;
+      animation-timeline: view();
+      animation-range: cover 30% cover 70%;
+    }
+  }
+}
+
+@keyframes journey-line {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-chart-step:not(:last-child)::after {
+    animation: none;
+  }
+}
