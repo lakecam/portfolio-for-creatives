@@ -41,6 +41,7 @@
     margin-top: 1.5rem;
   }
   .persona-deck-dots button {
+    position: relative;
     display: grid;
     place-items: center;
     width: 1.5rem;
@@ -49,6 +50,12 @@
     border: 0;
     background: none;
     cursor: pointer;
+  }
+  /* A 44px tap area around each small dot */
+  .persona-deck-dots button::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
   }
   .persona-deck-dots button::before {
     content: "";

@@ -134,6 +134,14 @@
     z-index: 2;
   }
 
+  /* The logo is only 24px tall here, so its link reaches 10px further up
+     and down to make a 44px tap area without moving anything */
+  .work-page .nav-branding-logo > a {
+    display: block;
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+
   /* Smaller logo on phones */
   .work-page .nav-branding-logo img {
     height: 1.5rem;
