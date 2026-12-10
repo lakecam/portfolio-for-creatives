@@ -535,7 +535,7 @@
   align-items: flex-start;
   gap: 0.5rem;
 }
-.project-poba main .poba-type-specimen h4 {
+.project-poba main .poba-type-specimen h3 {
   margin-bottom: 1rem;
   color: #18181b;
   font-size: 1rem;
@@ -572,7 +572,7 @@
     flex: 340 1 0;
     gap: 2.125rem;
   }
-  .project-poba main .poba-type-specimen h4 {
+  .project-poba main .poba-type-specimen h3 {
     margin-bottom: 0;
   }
   .project-poba main .poba-type-specimen img {

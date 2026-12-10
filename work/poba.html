@@ -18,28 +18,43 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Three Poba iPhone screens on a blue grid: This week near you, Home and Events" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href="/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Allo-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="/assets/lake-cam--poba--hero--app-screens.webp" imagesrcset="/assets/lake-cam--poba--hero--app-screens-1280.webp 1280w, /assets/lake-cam--poba--hero--app-screens-1920.webp 1920w, /assets/lake-cam--poba--hero--app-screens.webp 2560w, /assets/lake-cam--poba--hero--app-screens-3456.webp 3456w, /assets/lake-cam--poba--hero--app-screens-4320.webp 4320w" imagesizes="(min-aspect-ratio: 2/1) 100vw, (max-width: 37.5rem) 130vh, 199vh" fetchpriority="high" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css" />
     <link rel="stylesheet" href="/styles/primitive.css" />
     <link rel="stylesheet" href="/styles/button-045.css" />
     <script>
       document.documentElement.classList.add("js");
+      if (sessionStorage.getItem("page-transition")) document.documentElement.classList.add("is-arriving");
+      // Arriving from the project switcher: this page slides in beside the last one
+      // (page-transition.js). Any other way in, the page just appears.
+      window.addEventListener("pagereveal", (event) => {
+        if (!event.viewTransition) return;
+        const way = sessionStorage.getItem("page-slide");
+        sessionStorage.removeItem("page-slide");
+        if (!way) return event.viewTransition.skipTransition();
+        document.documentElement.dataset.slide = way;
+        event.viewTransition.finished.finally(() => delete document.documentElement.dataset.slide);
+      });
     </script>
-    <link rel="stylesheet" href="/styles/style.css?v=20261232h" />
+    <link rel="stylesheet" href="/styles/style.css?v=20261248mt" />
     <link rel="stylesheet" href="/styles/work-menu.css" />
     <link rel="stylesheet" href="/styles/mobile-nav.css" />
     <link rel="stylesheet" href="/styles/scroll-reveal.css" />
     <link rel="stylesheet" href="/styles/before-after.css" />
     <link rel="stylesheet" href="/styles/glass-cursor.css" />
-    <link rel="stylesheet" href="/styles/tab-glow.css" />
+    <link rel="stylesheet" href="/styles/tab-glow.css?v=20261210" />
+    <link rel="stylesheet" href="/styles/nav-toggle.css?v=20261210g" />
     <link rel="stylesheet" href="/styles/user-cursor.css" />
-    <link rel="stylesheet" href="/styles/project-switcher.css?v=20261209e" />
+    <link rel="stylesheet" href="/styles/project-switcher.css?v=20261210k" />
+    <link rel="stylesheet" href="/styles/section-rail.css?v=20261210d" />
     <link rel="stylesheet" href="/styles/paper-wireframe.css" />
     <link rel="stylesheet" href="/styles/option-card.css?v=3" />
-    <link rel="stylesheet" href="/styles/poba-figma.css?v=20261209k" />
+    <link rel="stylesheet" href="/styles/poba-figma.css?v=20261210" />
     <link rel="stylesheet" href="/styles/linked-markers.css?v=20261209b" />
     <link rel="stylesheet" href="/styles/image-zoom.css?v=20261209" />
+    <link rel="stylesheet" href="/styles/bouncy-tabs.css?v=20261210q" />
+    <link rel="stylesheet" href="/styles/page-transition.css?v=20261210l" />
   </head>
 
   <body class="work-page project-page project-1 project-poba">
@@ -61,56 +76,50 @@
           </button>
         </li>
         <li class="nav-branding-item">
-          <ul class="nav-branding-group" id="nav-menu">
+          <ul class="nav-branding-group" id="nav-menu" data-toggle-init>
             <li class="nav-branding-item">
-              <a href="/" class="nav-link-primary">Home</a>
+              <a href="/" class="nav-link-primary" data-toggle-btn>Home</a>
             </li>
             <li class="nav-branding-item work-menu-item">
-              <a href="/#work" class="nav-link-primary tab-glow" aria-current="page">Work</a>
+              <a href="/#work" class="nav-link-primary" data-toggle-btn data-toggle-active aria-current="page">Work</a>
               <!-- Projects under Work, see js/work-menu.js -->
               <div class="work-menu">
                 <ul class="work-menu-list" aria-label="Projects">
                   <li>
-                    <a href="/work/lumat" class="work-menu-link">
+                    <a href="/work/lumat" class="work-menu-link tab-glow-hover">
                       <img class="work-menu-picture" src="/assets/lake-cam--lumat--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Lumat</span>
                       <span class="work-menu-kind">Mac app</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/work/monty" class="work-menu-link">
+                    <a href="/work/monty" class="work-menu-link tab-glow-hover">
                       <img class="work-menu-picture" src="/assets/lake-cam--monty--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Monty</span>
                       <span class="work-menu-kind">Mac app</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/work/poba" class="work-menu-link" aria-current="page">
+                    <a href="/work/poba" class="work-menu-link tab-glow-hover" aria-current="page">
                       <img class="work-menu-picture" src="/assets/lake-cam--poba--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Poba</span>
                       <span class="work-menu-kind">iOS app</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/work/spriig" class="work-menu-link">
+                    <a href="/work/spriig" class="work-menu-link tab-glow-hover">
                       <img class="work-menu-picture" src="/assets/lake-cam--spriig--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Spriig</span>
                       <span class="work-menu-kind">Web and 3D</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/work/capstone" class="work-menu-link">
-                      <img class="work-menu-picture" src="/assets/lake-cam--capstone--menu-thumb.webp" width="168" height="112" alt="" />
-                      <span>Capstone</span>
-                      <span class="work-menu-kind">Coming soon</span>
                     </a>
                   </li>
                 </ul>
               </div>
             </li>
             <li class="nav-branding-item">
-              <a href="/about" class="nav-link-primary">About</a>
+              <a href="/about" class="nav-link-primary" data-toggle-btn>About</a>
             </li>
+            <li class="nav-toggle-bg tab-glow" aria-hidden="true"></li>
           </ul>
         </li>
       </ul>
@@ -654,65 +663,41 @@
         <section class="full-width-section no-background">
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <h2>Interface foundations</h2>
-            </div>
-          </div>
-          <div class="section-container foundations-row reveal-stagger">
-            <div class="section-item col-5">
-              <h3 class="foundations-label">Colour and texture</h3>
-            </div>
-            <div class="section-item col-fill">
-              <figure class="figure-card figure-card-bare">
-                <picture>
-                  <source media="(max-width: 767px)" srcset="/assets/lake-cam--poba--art-direction-colour-palette-phone.webp" width="1074" height="2165" />
-                  <img src="/assets/lake-cam--poba--art-direction-colour-palette.svg" width="1272" height="369" alt="Colour palette: primary blue #0A60B8, five secondary colours, six neutrals and two textures" loading="lazy" decoding="async" />
-                </picture>
-                <figcaption>
-                  <span class="figure-card-text">I used deep blue as the interface’s primary colour. The saturated secondary colours, grain and checker patterns draw on the tactile qualities of board games.</span>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="section-container foundations-row reveal-stagger">
-            <div class="section-item col-5">
-              <h3 class="foundations-label">Type</h3>
-            </div>
-            <div class="section-item col-fill">
-              <div class="poba-type">
-                <div class="poba-type-specimen">
-                  <h4>MD Nichrome · Headings</h4>
-                  <img src="/assets/lake-cam--poba--art-direction-md-nichrome-specimen.svg" width="207" height="245" alt="MD Nichrome, a bold condensed face: Aa, the alphabet and the numbers" loading="lazy" decoding="async" />
-                  <p class="poba-type-note">A display face for screen titles and night names</p>
+              <div class="bouncy-tabs" data-bouncy-tabs-init>
+                <div class="bouncy-tabs-heading">
+                  <p class="eyebrow">Design system</p>
+                  <h2>Interface foundations</h2>
                 </div>
-                <picture class="poba-type-scale">
-                  <source media="(max-width: 767px)" srcset="/assets/lake-cam--poba--art-direction-md-nichrome-scale-phone.svg" width="358" height="171" />
-                  <img src="/assets/lake-cam--poba--art-direction-md-nichrome-scale.svg" width="620" height="190" alt="MD Nichrome sizes: HOME as tab title, Bold 64; Let’s start… as onboarding title, Dark 44; CATAN, EASY NIGHT as night title, Black 40" loading="lazy" decoding="async" />
-                </picture>
-              </div>
-              <div class="poba-type">
-                <div class="poba-type-specimen">
-                  <h4>Cereal · Everything else</h4>
-                  <img src="/assets/lake-cam--poba--art-direction-cereal-specimen.svg" width="270" height="246" alt="Cereal, a geometric sans: Aa, the alphabet and the numbers" loading="lazy" decoding="async" />
-                  <p class="poba-type-note">Keeps longer interface text readable where uppercase display type would tire the eye</p>
+                <div class="bouncy-tabs-nav" data-bouncy-tabs-nav role="tablist">
+                  <div class="bouncy-tabs-ghost" data-bouncy-tabs-ghost></div>
+                  <div class="bouncy-tabs-indicator" data-bouncy-tabs-indicator></div>
+                  <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab" data-active>Colour</button>
+                  <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab">Typography</button>
+                  <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab">Logo</button>
                 </div>
-                <picture class="poba-type-scale">
-                  <source media="(max-width: 767px)" srcset="/assets/lake-cam--poba--art-direction-cereal-scale-phone.svg" width="358" height="281" />
-                  <img src="/assets/lake-cam--poba--art-direction-cereal-scale.svg" width="620" height="202" alt="Cereal type sizes, from Extra Bold 20 section titles down to Medium 14 dates and tab labels" loading="lazy" decoding="async" />
-                </picture>
+                <div class="bouncy-tabs-collection" data-bouncy-tabs-card>
+                  <div class="bouncy-tabs-list" data-bouncy-tabs-panels>
+                    <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel" data-active>
+                        <picture>
+                          <source media="(max-width: 767px)" srcset="/assets/lake-cam--poba--art-direction-colour-palette-phone.webp" width="310" height="900" />
+                          <img class="bouncy-tabs-full" src="/assets/lake-cam--poba--art-direction-colour-palette.webp?v=2" width="1206" height="544" alt="Colour palette: primary blue #0A60B8, five secondary colours, six neutrals and two textures" decoding="async" />
+                        </picture>
+                    </div>
+                    <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel">
+                        <div class="bouncy-tabs-type">
+                          <div><img src="/assets/lake-cam--poba--art-direction-md-nichrome-specimen.svg" width="207" height="245" alt="MD Nichrome, a bold condensed face: Aa, the alphabet and the numbers" decoding="async" /><img src="/assets/lake-cam--poba--art-direction-md-nichrome-scale.svg" width="620" height="190" alt="MD Nichrome sizes: HOME as tab title, Bold 64; Let’s start… as onboarding title, Dark 44; CATAN, EASY NIGHT as night title, Black 40" decoding="async" /></div>
+                          <div><img src="/assets/lake-cam--poba--art-direction-cereal-specimen.svg" width="270" height="246" alt="Cereal, a geometric sans: Aa, the alphabet and the numbers" decoding="async" /><img src="/assets/lake-cam--poba--art-direction-cereal-scale.svg" width="620" height="202" alt="Cereal type sizes, from Extra Bold 20 section titles down to Medium 14 dates and tab labels" decoding="async" /></div>
+                        </div>
+                    </div>
+                    <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel">
+                        <div class="bouncy-tabs-logo">
+                          <img src="/assets/lake-cam--poba--logo-icon.webp" width="480" height="481" alt="Poba icon: cyan, green, yellow and violet rounded shapes in a two-by-two grid" decoding="async" />
+                          <img src="/assets/lake-cam--poba--logo-wordmark.svg" width="972" height="481" alt="POBA" decoding="async" />
+                        </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-          <div class="section-container foundations-row reveal-stagger">
-            <div class="section-item col-5">
-              <h3 class="foundations-label">Logo</h3>
-            </div>
-            <div class="section-item col-fill">
-              <figure class="figure-card figure-card-bare poba-logo">
-                <img src="/assets/lake-cam--poba--look-and-feel--logo.webp" width="1472" height="481" alt="Poba logo: cyan, green, yellow and violet rounded shapes in a two-by-two grid beside a bold POBA wordmark" loading="lazy" decoding="async" />
-                <figcaption>
-                  <span class="figure-card-text">Four geometric shapes form a die. Two can read as speech bubbles, and together they suggest people gathered around a shared activity.</span>
-                </figcaption>
-              </figure>
             </div>
           </div>
         </section>
@@ -736,8 +721,10 @@
     </div>
 
     <!-- Project switcher -->
-    <div class="project-switcher-blur" aria-hidden="true"></div>
+    <nav class="section-rail" aria-label="Sections on this page"><ol></ol><span class="section-rail-label" aria-hidden="true"></span></nav>
+    <div class="project-switcher-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     <nav class="project-switcher" aria-label="Case studies">
+      <ul class="project-switcher-sections" id="project-sections"></ul>
       <div class="project-switcher-card" aria-hidden="true">
         <div class="project-switcher-picture">
           <img data-preview="prev" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/lake-cam--monty--hero-screen-product-design-mac-app.webp" alt="" loading="lazy" decoding="async" />
@@ -752,11 +739,11 @@
         <a class="project-switcher-arrow" data-preview="prev" href="/work/monty" aria-label="Previous case study: Monty">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14.25 8H2M8.25 1.75 2 8l6.25 6.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </a>
-        <p class="project-switcher-name">Poba</p>
+        <button type="button" class="project-switcher-name" aria-expanded="false" aria-controls="project-sections" aria-label="Poba: sections on this page">Poba</button>
         <a class="project-switcher-arrow" data-preview="next" href="/work/spriig" aria-label="Next case study: Spriig">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.75 8H14M7.75 1.75 14 8l-6.25 6.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </a>
-        <span class="project-switcher-progress" aria-hidden="true"><i></i><i></i><i class="is-current"></i><i></i><i></i></span>
+        <span class="project-switcher-progress" aria-hidden="true"><i></i><i></i><i class="is-current"></i><i></i></span>
       </div>
     </nav>
 
@@ -771,25 +758,29 @@
       //     document.getElementById("header-placeholder").innerHTML = data;
       //   });
 
-      fetch("/includes/footer-1.html")
+      fetch("/includes/footer-1.html?v=2")
         .then((response) => response.text())
         .then((data) => {
           document.getElementById("footer-placeholder").innerHTML = data;
           document.getElementById("copyright-years").textContent = new Date().getFullYear();
         });
     </script>
-    <script defer src="/js/sticky-nav.js"></script>
+    <script defer src="/js/sticky-nav.js?v=20261210b"></script>
     <script defer src="/js/mobile-nav.js"></script>
     <script defer src="/js/work-menu.js"></script>
+    <script defer src="/js/nav-toggle.js?v=20261210g"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script defer src="/js/logo-pulse.js"></script>
     <script defer src="/js/scroll-reveal.js"></script>
     <script defer src="/js/user-cursor.js"></script>
-    <script defer src="/js/project-switcher.js?v=20261209b"></script>
+    <script defer src="/js/project-switcher.js?v=20261210d"></script>
+    <script defer src="/js/section-rail.js?v=20261210c"></script>
     <script defer src="/js/paper-wireframe.js"></script>
     <script defer src="/js/linked-markers.js?v=20261209b"></script>
     <script defer src="/js/before-after.js"></script>
     <script defer src="/js/glass-cursor.js"></script>
     <script defer src="/js/image-zoom.js?v=20261209"></script>
+    <script defer src="/js/bouncy-tabs.js?v=20261210d"></script>
+    <script defer src="/js/page-transition.js?v=20261210g"></script>
   </body>
 </html>
