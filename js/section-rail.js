@@ -35,11 +35,15 @@ if (rail) {
 
   // Section names read in title case here, whatever case the eyebrow uses
   const small = ["a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to"];
+  // Words already capitalised inside, like 3D or UX, keep their capitals
   const titleCase = (text) =>
     text
-      .toLowerCase()
       .split(" ")
-      .map((word, i) => (i > 0 && small.includes(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)))
+      .map((word, i) => {
+        if (/[A-Z]/.test(word.slice(1))) return word;
+        const lower = word.toLowerCase();
+        return i > 0 && small.includes(lower) ? lower : lower.charAt(0).toUpperCase() + lower.slice(1);
+      })
       .join(" ");
 
   const links = sections.map((section) => {
