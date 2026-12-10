@@ -206,25 +206,32 @@
       // comes up to meet it
       let tip = hold;
       const at0 = headingTops.findLastIndex((headingTop) => headingTop <= hold);
-      if (at0 > -1) {
+      // Lumat and Spriig have no step headings, so their line sets off
+      // once the first caption reaches the hold line
+      if (at0 > -1 || (!headings.length && captions[0].getBoundingClientRect().top + dotAt <= hold)) {
         const next = headings[at0 + 1];
-        const fromY = at(headings[at0].parentElement).y;
-        const toY = next ? at(next.parentElement).y : top + height;
+        // Where the next heading's dot (or the end of the line) is on screen,
+        // read from the layout so a heading still sliding in doesn't move it
+        const floor = sectionTop + (next ? at(next.parentElement).y + next.offsetHeight / 2 : top + height);
         const scene = lists.find((list) => list.getBoundingClientRect().bottom > hold);
-        const passed = Math.min(1, Math.max(0, (hold - (sectionTop + fromY)) / Math.max(1, toY - fromY)));
         if (scene && scene.shown > -1) {
           // From the current step's dot to the next one (or the next heading's)
           const steps = [...scene.querySelectorAll(scene.classList.contains("story-player") ? ".story-player-caption" : "figcaption")];
           // Where each dot is on screen now: the caption rows scroll, only their words hold
-          const dot = (i) => (steps[i] ? steps[i].getBoundingClientRect().top + dotAt : next ? headingTops[at0 + 1] + next.offsetHeight / 2 : sectionTop + top + height);
+          const dot = (i) => (steps[i] ? steps[i].getBoundingClientRect().top + dotAt : floor);
           const a = dot(scene.shown);
           const b = dot(scene.shown + 1);
-          const scrolled = (hold - a) / Math.max(1, b - a);
-          // The tip runs twice as fast as the page, so it always moves down
-          // the screen and meets the next dot halfway up
-          tip = a + Math.min(1, Math.max(0, scrolled * 2)) * (b - a);
+          // The tip runs as fast again as the page, so it always moves down the
+          // screen and meets the next dot halfway. On rows so long that halfway
+          // is off screen (Spriig's), it slows to meet the dot low down instead
+          const half = hold + (b - a) / 2;
+          const meet = half < window.innerHeight ? half : window.innerHeight * 0.85;
+          const pace = (meet - hold) / Math.max(1, b - a + hold - meet);
+          tip = a > hold ? a : Math.min(b, hold + (hold - a) * pace);
         } else {
-          const floor = next ? headingTops[at0 + 1] + next.offsetHeight / 2 : sectionTop + top + height;
+          const fromY = headings[at0] ? at(headings[at0].parentElement).y : top;
+          const toY = next ? at(next.parentElement).y : top + height;
+          const passed = Math.min(1, Math.max(0, (hold - (sectionTop + fromY)) / Math.max(1, toY - fromY)));
           tip = Math.max(hold, Math.min(floor, hold + passed * (window.innerHeight * 0.85 - hold)));
         }
       }
