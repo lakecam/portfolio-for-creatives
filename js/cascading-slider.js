@@ -56,6 +56,7 @@ function initCascadingSlider() {
           const clone = original.cloneNode(true);
           clone.setAttribute("data-clone", "");
           clone.setAttribute("aria-hidden", "true");
+          clone.querySelectorAll("[tabindex]").forEach((el) => (el.tabIndex = -1)); // Copies stay out of the tab order
           viewport.appendChild(clone);
           slides.push(clone);
         });
