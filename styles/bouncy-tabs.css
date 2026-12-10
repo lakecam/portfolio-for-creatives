@@ -188,7 +188,7 @@
   gap: 48px;
 }
 
-/* Lumat's tabs: a frosted white bar with a pink pill, and a white card
+/* Lumat's tabs: a zinc 50 bar with a pink pill, and a white card
    edged with a hairline. Spriig's and Poba's share the sizes and type,
    in their own colours */
 .project-lumat .bouncy-tabs-nav,
@@ -200,9 +200,7 @@
 .project-lumat .bouncy-tabs-nav,
 .project-poba .bouncy-tabs-nav,
 .project-spriig .bouncy-tabs-nav {
-  background-color: rgb(255 255 255 / 0.72);
-  -webkit-backdrop-filter: blur(17px);
-  backdrop-filter: blur(17px);
+  background-color: #fafafa; /* Zinc 50 */
 }
 .project-lumat .bouncy-tabs-indicator {
   background-color: #f6cfff;
@@ -241,7 +239,7 @@
   color: #192e03;
 }
 
-/* Poba's tabs: the same frosted bar, with a green pill on a white card */
+/* Poba's tabs: the same bar, with a green pill on a white card */
 .project-poba .bouncy-tabs {
   --card-color: #ffffff;
 }
