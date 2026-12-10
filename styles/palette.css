@@ -1,0 +1,95 @@
+/* ------------------------------------------------------------------- */
+/* Palette                                                             */
+/* A brand's colours as real swatches, one column per colour. Pointing */
+/* at a swatch brings it forward; clicking copies its hex code.        */
+/* Needs palette.js. Safely delete this file if unused.                */
+/* ------------------------------------------------------------------- */
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
+}
+
+.palette-group {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+.palette-swatch {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 3rem;
+  padding: 0.75rem;
+  border: 0;
+  background: var(--swatch);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: flex-grow 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.palette-swatch:first-child {
+  flex-grow: 2.4;
+}
+.palette-swatch.is-light {
+  color: #ffffff;
+}
+.palette-swatch.is-dark {
+  color: #18181b;
+}
+.palette-swatch span {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.palette-swatch code {
+  margin-top: auto;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The swatch under the pointer grows within its column */
+@media (hover: hover) {
+  .palette-swatch:hover {
+    flex-grow: 3;
+  }
+}
+.palette-swatch:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+@media (max-width: 767px) {
+  .palette {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .palette-group:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palette-swatch {
+    transition: none;
+  }
+}
+
+/* Texture swatches: the same columns, each texture over the colour it
+   sits on, then on its own. They don't copy anything */
+.palette-textures {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.palette-textures .palette-swatch {
+  cursor: default;
+}

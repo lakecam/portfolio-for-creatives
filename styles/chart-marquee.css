@@ -72,13 +72,6 @@
   }
 }
 
-.chart-marquee-note {
-  max-width: 45rem;
-  color: #525252;
-  font-size: 0.875rem;
-  line-height: 1.4;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .chart-marquee.is-ready .chart-marquee-track {
     animation: none;

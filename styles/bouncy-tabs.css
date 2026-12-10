@@ -1,0 +1,315 @@
+/* ------------------------------------------------------------------- */
+/* Bouncy Tabs                                                         */
+/* A pill of tab buttons over one card. The dark pill springs to the  */
+/* chosen tab and the card squeezes as its contents swap. The card is */
+/* the only container: what's inside it has no fill of its own.       */
+/* Bouncy Content Tabs (Osmo Supply), fitted to this site.            */
+/* Needs bouncy-tabs.js and GSAP. Safely delete this file if unused.  */
+/* ------------------------------------------------------------------- */
+
+.bouncy-tabs {
+  --card-color: #f4f4f5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* The tabs sit at the left edge of the card */
+  gap: 2rem;
+  width: 100%;
+}
+
+.bouncy-tabs-nav {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0.4em;
+  border-radius: 100em;
+  background-color: rgb(24 24 27 / 0.08);
+}
+
+/* The soft pill that follows the pointer */
+.bouncy-tabs-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 2em;
+  border-radius: 100em;
+  background-color: rgb(24 24 27 / 0.1);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* The dark pill behind the chosen tab */
+.bouncy-tabs-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 3em;
+  border-radius: 100em;
+  background-color: #18181b;
+  pointer-events: none;
+}
+
+.bouncy-tabs-button {
+  position: relative;
+  z-index: 3;
+  padding: 0.65em 1.25em;
+  border: 0;
+  border-radius: 100em;
+  background-color: transparent;
+  color: rgb(24 24 27 / 0.65);
+  font: inherit;
+  font-size: 0.9375rem;
+  appearance: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+[data-bouncy-tabs-button][data-active] {
+  color: #fafafa;
+}
+.bouncy-tabs-button:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 2px;
+}
+
+/* The card: the one container for whatever tab is chosen */
+.bouncy-tabs-collection {
+  width: 100%;
+  padding: 3rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background-color: var(--card-color);
+}
+
+.bouncy-tabs-list {
+  position: relative;
+  width: 100%;
+}
+
+.bouncy-tabs-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-bouncy-tabs-panel]:not([data-active]) {
+  opacity: 0;
+  visibility: hidden;
+}
+/* Assets keep their shape and stop at a set height, centred in the card */
+.bouncy-tabs-item > img,
+.bouncy-tabs-item > picture > img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 28rem;
+}
+.bouncy-tabs-item > picture {
+  display: block;
+}
+/* A picture drawn to the card's full width in Figma, shown at that size */
+.bouncy-tabs-item > picture:has(.bouncy-tabs-full) {
+  width: 100%;
+}
+.bouncy-tabs-item img.bouncy-tabs-full {
+  width: 100%;
+  max-height: none;
+}
+.bouncy-tabs-item > .palette {
+  height: 26rem;
+}
+
+/* Two typefaces side by side, each specimen over its sizes */
+.bouncy-tabs-type {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+  width: 100%;
+}
+.bouncy-tabs-type > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.bouncy-tabs-type img:first-child {
+  width: auto;
+  height: 9rem;
+}
+.bouncy-tabs-type img:last-child {
+  width: 100%;
+  height: auto;
+}
+
+/* The icon and the wordmark, side by side as in the logo */
+.bouncy-tabs-logo {
+  display: flex;
+  align-items: center;
+  gap: 2.5%;
+  width: min(100%, 46rem);
+}
+.bouncy-tabs-logo img:first-child {
+  width: 33%;
+  height: auto;
+}
+.bouncy-tabs-logo img:last-child {
+  width: 64.5%;
+  height: auto;
+}
+
+/* With a heading inside, the heading sits on the left and the tabs on
+   the right of one row, with the card under both */
+.bouncy-tabs:has(> .bouncy-tabs-heading) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 48px;
+}
+.bouncy-tabs:has(> .bouncy-tabs-heading) > .bouncy-tabs-collection {
+  grid-column: 1 / -1;
+}
+.bouncy-tabs-heading > :last-child {
+  margin-bottom: 0;
+}
+
+/* Each case study's card takes its own paper colour */
+.project-spriig .bouncy-tabs {
+  --card-color: #f4f2ee;
+}
+.project-lumat .bouncy-tabs {
+  --card-color: #ffffff;
+}
+.project-lumat .bouncy-tabs,
+.project-spriig .bouncy-tabs,
+.project-poba .bouncy-tabs {
+  gap: 48px;
+}
+
+/* Lumat's tabs: a frosted white bar with a pink pill, and a white card
+   edged with a hairline. Spriig's and Poba's share the sizes and type,
+   in their own colours */
+.project-lumat .bouncy-tabs-nav,
+.project-spriig .bouncy-tabs-nav,
+.project-poba .bouncy-tabs-nav {
+  padding: 6px;
+  border: 1px solid rgb(24 24 27 / 0.06); /* Barely there, like the design's hairline */
+}
+.project-lumat .bouncy-tabs-nav,
+.project-poba .bouncy-tabs-nav,
+.project-spriig .bouncy-tabs-nav {
+  background-color: rgb(255 255 255 / 0.72);
+  -webkit-backdrop-filter: blur(17px);
+  backdrop-filter: blur(17px);
+}
+.project-lumat .bouncy-tabs-indicator {
+  background-color: #f6cfff;
+}
+.project-lumat .bouncy-tabs-ghost {
+  background-color: rgb(246 207 255 / 0.4);
+}
+.project-lumat .bouncy-tabs-button,
+.project-spriig .bouncy-tabs-button,
+.project-poba .bouncy-tabs-button {
+  width: 116.88px;
+  height: 51.5px;
+  padding: 10.4px 0; /* Figma's 20px sides, with longer labels centred past them */
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.project-lumat .bouncy-tabs-button,
+.project-poba .bouncy-tabs-button,
+.project-spriig .bouncy-tabs-button {
+  color: #3f3f47;
+}
+
+/* Spriig's three tabs share the same bar, so each is wider, with a lime pill */
+.project-spriig .bouncy-tabs-button {
+  width: 155.83px;
+}
+.project-spriig .bouncy-tabs-indicator {
+  background-color: #bbd33f;
+}
+.project-spriig .bouncy-tabs-ghost {
+  background-color: rgb(187 211 63 / 0.4);
+}
+.project-spriig [data-bouncy-tabs-button][data-active] {
+  color: #192e03;
+}
+
+/* Poba's tabs: the same frosted bar, with a green pill on a white card */
+.project-poba .bouncy-tabs {
+  --card-color: #ffffff;
+}
+.project-poba .bouncy-tabs-indicator {
+  background-color: #9ff08e;
+}
+.project-poba .bouncy-tabs-ghost {
+  background-color: rgb(159 240 142 / 0.4);
+}
+.project-poba [data-bouncy-tabs-button][data-active] {
+  color: #192e03;
+}
+.project-lumat [data-bouncy-tabs-button][data-active] {
+  color: #192e03;
+}
+.project-lumat .bouncy-tabs-collection,
+.project-spriig .bouncy-tabs-collection,
+.project-poba .bouncy-tabs-collection {
+  --card-pad: 48px;
+  padding: var(--card-pad);
+  border: 1px solid rgb(24 24 27 / 0.06);
+  border-radius: 24px;
+}
+.project-lumat .bouncy-tabs-item {
+  align-items: flex-start;
+}
+
+@media (max-width: 767px) {
+  .bouncy-tabs-nav {
+    border-radius: 1.25em;
+  }
+  .bouncy-tabs:has(> .bouncy-tabs-heading) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+  /* Lumat's, Spriig's and Poba's tabs share the width in one row */
+  .project-lumat .bouncy-tabs-nav,
+  .project-spriig .bouncy-tabs-nav,
+  .project-poba .bouncy-tabs-nav {
+    display: flex;
+    width: 100%;
+    border-radius: 100em;
+  }
+  .project-lumat .bouncy-tabs-button,
+  .project-spriig .bouncy-tabs-button,
+  .project-poba .bouncy-tabs-button {
+    flex: 1 1 0;
+    width: auto;
+    padding: 10.4px 4px;
+    font-size: 14px;
+  }
+  .project-lumat .bouncy-tabs-collection,
+  .project-spriig .bouncy-tabs-collection,
+  .project-poba .bouncy-tabs-collection {
+    --card-pad: 24px;
+  }
+  .bouncy-tabs-type {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .bouncy-tabs-item > .palette {
+    height: auto;
+  }
+  /* Phones get the tall version of a wide asset, at full width */
+  .bouncy-tabs-item > picture > img {
+    max-height: none;
+  }
+  .bouncy-tabs-collection {
+    padding: 1.5rem;
+  }
+}

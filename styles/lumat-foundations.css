@@ -1,0 +1,411 @@
+/* ------------------------------------------------------------------- */
+/* Lumat Foundations                                                   */
+/* What sits inside Lumat's design system tabs: the colour ramps with */
+/* their contrast levels, the type scale, spacing and corners.        */
+/* Sits inside the Bouncy Tabs card (bouncy-tabs.css).                */
+/* ------------------------------------------------------------------- */
+
+/* The section: grid paper, with a pink flower off the top right and a
+   lime one off the bottom left (the same flower as the reflection cards) */
+.full-width-section.lumat-foundations {
+  position: relative;
+  overflow: clip;
+  background: #f2eeec url("/assets/lake-cam--lumat--foundations-background.svg") 70% 60% / cover no-repeat;
+}
+.lumat-foundations::before,
+.lumat-foundations::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  opacity: 0.75;
+  -webkit-mask: url("/assets/lake-cam--lumat--reflection-shape-flower.svg") center / contain no-repeat;
+  mask: url("/assets/lake-cam--lumat--reflection-shape-flower.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+.lumat-foundations::before {
+  top: -115px;
+  right: -117px;
+  background-color: #f4a8ff;
+}
+.lumat-foundations::after {
+  bottom: -86px;
+  left: -73px;
+  background-color: #bbf451;
+}
+.lumat-foundations > .section-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* The panels follow the card's width, not the window's */
+.project-lumat .lumat-foundations .bouncy-tabs-collection {
+  container: lumat-card / inline-size;
+}
+
+.project-lumat .bouncy-tabs .lumat-colours,
+.project-lumat .bouncy-tabs .lumat-type,
+.project-lumat .bouncy-tabs .lumat-spacing,
+.project-lumat .bouncy-tabs .lumat-corners {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Allo", ui-sans-serif, system-ui, sans-serif;
+}
+.project-lumat .bouncy-tabs .lumat-colours *,
+.project-lumat .bouncy-tabs .lumat-type *,
+.project-lumat .bouncy-tabs .lumat-spacing *,
+.project-lumat .bouncy-tabs .lumat-corners * {
+  margin: 0;
+  font-family: inherit;
+}
+
+/* ---------- Colour ---------- */
+
+.project-lumat .bouncy-tabs .lumat-colours {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-lumat .bouncy-tabs .lumat-colours-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 80px;
+}
+
+.project-lumat .bouncy-tabs .lumat-colours-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  max-width: none;
+  height: 9px;
+  color: #27272a;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 9px;
+}
+.project-lumat .bouncy-tabs .lumat-colours-heading span {
+  color: rgb(0 0 0 / 0.5);
+  font-size: 8.31px;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: uppercase;
+}
+
+.project-lumat .bouncy-tabs .lumat-colours-swatches {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.project-lumat .bouncy-tabs .lumat-colours-swatches li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.04px;
+  border-radius: 4px;
+  background-color: var(--swatch);
+  font-size: 8.31px;
+  font-weight: 500;
+  line-height: normal;
+}
+.project-lumat .bouncy-tabs .lumat-colours-swatches .is-dark {
+  color: #1f2122;
+}
+.project-lumat .bouncy-tabs .lumat-colours-swatches .is-light {
+  color: #ffffff;
+}
+.project-lumat .bouncy-tabs .lumat-colours-swatches span {
+  font-size: 8.31px;
+  line-height: normal;
+}
+.project-lumat .bouncy-tabs .lumat-colours-swatches code {
+  font-size: 6.23px;
+  font-weight: 500;
+  line-height: normal;
+}
+
+/* The contrast level of the label on its swatch */
+.project-lumat .bouncy-tabs .lumat-colours-swatches small {
+  position: absolute;
+  top: 2.1px;
+  right: 2.33px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16.62px;
+  height: 8.31px;
+  padding: 0 1px;
+  border-radius: 3px;
+  background-color: rgb(255 255 255 / 0.6);
+  color: #09090b;
+  font-size: 6.23px;
+  font-weight: 500;
+  line-height: 1;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+/* ---------- Typography ---------- */
+
+.project-lumat .bouncy-tabs .lumat-type {
+  display: grid;
+  grid-template-columns: 151px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 48px;
+  color: #1f2122;
+}
+
+.project-lumat .bouncy-tabs .lumat-type-family {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 24px;
+}
+.project-lumat .bouncy-tabs .lumat-type-name {
+  max-width: none;
+  font-size: 33.92px;
+  font-weight: 700;
+  line-height: 37.69px;
+  letter-spacing: -0.94px;
+}
+.project-lumat .bouncy-tabs .lumat-type-sample {
+  text-align: center;
+  font-size: 113.06px;
+  font-weight: 700;
+  line-height: 113.06px;
+}
+
+.project-lumat .bouncy-tabs .lumat-type-rows,
+.project-lumat .bouncy-tabs .lumat-spacing {
+  padding: 0;
+  list-style: none;
+}
+/* The tabs share one height (the tallest), so the type layout stretches to it */
+.project-lumat .bouncy-tabs-item:has(> .lumat-type) {
+  display: flex;
+  flex-direction: column;
+}
+.project-lumat .bouncy-tabs .lumat-type {
+  flex: 1;
+}
+
+/* The type rows sit in a grey box that fills the card's height inside its
+   padding, with the rows spread evenly down it */
+.project-lumat .bouncy-tabs .lumat-type-rows {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+  border-radius: 20px;
+  background-color: #f4f4f5;
+}
+.project-lumat .bouncy-tabs .lumat-type-rows li {
+  flex: 1 1 auto;
+}
+.project-lumat .bouncy-tabs .lumat-type-rows li,
+.project-lumat .bouncy-tabs .lumat-spacing li {
+  display: grid;
+  grid-template-columns: 28px 44px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 56px;
+  min-height: 90.58px;
+  padding: 12px 16px;
+}
+/* One faint line between rows (not two stacked) */
+.project-lumat .bouncy-tabs .lumat-type-rows li + li,
+.project-lumat .bouncy-tabs .lumat-spacing li + li {
+  border-top: 1px solid rgb(24 24 27 / 0.06);
+}
+.project-lumat .bouncy-tabs .lumat-type-rows span,
+.project-lumat .bouncy-tabs .lumat-spacing span {
+  color: #414346;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+.project-lumat .bouncy-tabs .lumat-type-rows p {
+  max-width: none;
+  color: #1f2122;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.project-lumat .bouncy-tabs .lumat-type-rows .is-36 {
+  font-size: 36px;
+  line-height: 40px;
+}
+.project-lumat .bouncy-tabs .lumat-type-rows .is-24 {
+  font-size: 24px;
+  line-height: 28px;
+}
+.project-lumat .bouncy-tabs .lumat-type-rows .is-20 {
+  font-size: 20px;
+  line-height: 24px;
+}
+.project-lumat .bouncy-tabs .lumat-type-rows .is-heavy {
+  font-weight: 700;
+}
+
+/* ---------- Spacing ---------- */
+
+.project-lumat .bouncy-tabs .lumat-spacing li {
+  height: auto;
+  min-height: 52px;
+}
+.project-lumat .bouncy-tabs .lumat-spacing i {
+  width: var(--space);
+  height: var(--space);
+  border-radius: 2px;
+  background-color: #d8f999;
+}
+
+/* ---------- Corners ---------- */
+
+.project-lumat .bouncy-tabs .lumat-corners {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 24px;
+  padding: 0;
+}
+.project-lumat .bouncy-tabs .lumat-corners li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.project-lumat .bouncy-tabs .lumat-corners i {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 8px;
+  border-radius: var(--corner);
+  background-color: #e4e4e7;
+}
+.project-lumat .bouncy-tabs .lumat-corners span {
+  color: #414346;
+  font-size: 14px;
+  line-height: 20px;
+}
+.project-lumat .bouncy-tabs .lumat-corners span:first-of-type {
+  color: #27272a;
+  font-weight: 700;
+}
+
+/* ---------- Phones ---------- */
+
+/* ---------- Narrower cards ---------- */
+
+/* Laptops and tablets: the family sits above the type rows */
+@container lumat-card (max-width: 1000px) {
+  .project-lumat .bouncy-tabs .lumat-type {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .project-lumat .bouncy-tabs .lumat-type-family {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 32px;
+  }
+  .project-lumat .bouncy-tabs .lumat-type-rows li,
+  .project-lumat .bouncy-tabs .lumat-spacing li {
+    column-gap: 32px;
+  }
+  .project-lumat .bouncy-tabs .lumat-corners {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+}
+
+/* Too narrow for 11 swatches across: each ramp scrolls sideways */
+@container lumat-card (max-width: 820px) {
+  .project-lumat .bouncy-tabs .lumat-colours-swatches {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 113px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .project-lumat .bouncy-tabs .lumat-colours-swatches::-webkit-scrollbar {
+    display: none;
+  }
+  .project-lumat .bouncy-tabs .lumat-colours-swatches li {
+    scroll-snap-align: start;
+  }
+}
+
+/* Phones: each type sample drops under its label */
+@container lumat-card (max-width: 560px) {
+  .project-lumat .bouncy-tabs .lumat-type-family {
+    gap: 24px;
+  }
+  .project-lumat .bouncy-tabs .lumat-type-rows {
+    padding: 0 16px;
+  }
+  .project-lumat .bouncy-tabs .lumat-type-rows li {
+    grid-template-columns: 28px minmax(0, 1fr);
+    row-gap: 8px;
+    column-gap: 16px;
+    min-height: 0;
+    padding: 12px 0;
+  }
+  .project-lumat .bouncy-tabs .lumat-type-rows p {
+    grid-column: 1 / -1;
+  }
+  .project-lumat .bouncy-tabs .lumat-spacing li {
+    column-gap: 16px;
+    min-height: 44px;
+    padding: 10px 0;
+  }
+  .project-lumat .bouncy-tabs .lumat-corners {
+    gap: 16px 12px;
+  }
+  .project-lumat .bouncy-tabs .lumat-corners i {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* The flowers shrink with the screen */
+@media (max-width: 1023px) {
+  .lumat-foundations::before,
+  .lumat-foundations::after {
+    width: 260px;
+    height: 260px;
+  }
+  .lumat-foundations::before {
+    top: -86px;
+    right: -88px;
+  }
+  .lumat-foundations::after {
+    bottom: -64px;
+    left: -54px;
+  }
+}
+@media (max-width: 767px) {
+  .full-width-section.lumat-foundations {
+    background-position: 78% 50%;
+  }
+  .lumat-foundations::before,
+  .lumat-foundations::after {
+    width: 180px;
+    height: 180px;
+  }
+  .lumat-foundations::before {
+    top: -60px;
+    right: -60px;
+  }
+  .lumat-foundations::after {
+    bottom: -44px;
+    left: -38px;
+  }
+}

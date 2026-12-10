@@ -13,7 +13,7 @@
  * Visitors who prefer reduced motion see the rows standing still.
  */
 
-const chartMarqueeSpeed = 24; // Pixels per second, the same for every row
+const chartMarqueeSpeed = 30; // Pixels per second, the same for every row
 
 document.querySelectorAll("[data-chart-marquee]").forEach((marquee) => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
