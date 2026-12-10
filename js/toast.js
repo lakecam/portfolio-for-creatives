@@ -40,7 +40,7 @@
     setTimeout(() => toast.remove(), 120);
   };
 
-  const showToast = (title, text, failed = false) => {
+  const showToast = (title, text, failed = false, from = null) => {
     // One at a time: a new toast replaces the last
     region.querySelectorAll(".toast").forEach((old) => old.remove());
 
@@ -60,7 +60,22 @@
     toast.querySelector(".toast-close").addEventListener("click", () => hide(toast));
 
     region.append(toast);
-    requestAnimationFrame(() => toast.classList.add("is-shown"));
+
+    // Grows out of the button that was pressed, then springs into place
+    if (from && !reduceMotion) {
+      const a = from.getBoundingClientRect();
+      const b = toast.getBoundingClientRect();
+      toast.style.setProperty("--toast-from-x", `${a.left + a.width / 2 - (b.left + b.width / 2)}px`);
+      toast.style.setProperty("--toast-from-y", `${a.top + a.height / 2 - (b.top + b.height / 2)}px`);
+      // Jump to the button first, without a transition
+      toast.style.transition = "none";
+      toast.classList.add("toast-from-button");
+      toast.getBoundingClientRect();
+      toast.style.transition = "";
+    }
+    // Reading the size makes the browser place it before it starts moving
+    toast.getBoundingClientRect();
+    toast.classList.add("is-shown");
 
     // The line along the bottom times it, so hovering holds it.
     // With reduced motion there's no line, so a plain timer does it.
@@ -94,8 +109,8 @@
     button.addEventListener("click", async () => {
       const text = button.dataset.copy;
       const copied = await copyText(text);
-      if (copied) showToast(button.dataset.toast || "Copied", text);
-      else showToast("Couldn’t copy", text, true);
+      if (copied) showToast(button.dataset.toast || "Copied", text, false, button);
+      else showToast("Couldn’t copy", text, true, button);
     });
   });
 })();
