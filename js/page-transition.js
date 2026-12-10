@@ -113,7 +113,10 @@
 
   // Coming back with the browser's Back button shows the page uncovered
   window.addEventListener("pageshow", (event) => {
+    // pageshow also fires when a new page finishes loading, often mid-slide,
+    // so the direction is only cleared on a page restored from history
+    if (!event.persisted) return;
     delete root.dataset.slide;
-    if (event.persisted && leaving) window.location.reload();
+    if (leaving) window.location.reload();
   });
 })();
