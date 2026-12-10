@@ -2,7 +2,9 @@
    Sticky Screens
    ----------------------------------------------------------------
    Marks the caption nearest the middle of the window, and its
-   screen, as current; screens before it are marked as past. Each
+   screen, as current; screens before it are marked as past. On a
+   story player it only takes over on desktop, where the player's
+   own controls and autoplay are switched off. Each
    caption also gets --fill, how far the middle of the window has
    got through it (0 to 1), for the line beside the captions. The CSS only does anything with that on
    desktop, so phones and tablets keep the plain cards.
@@ -12,9 +14,12 @@
 ---------------------------------------------------------------- */
 
 (() => {
+  const desktop = window.matchMedia("(min-width: 992px)");
+
   document.querySelectorAll(".sticky-screens").forEach((list) => {
-    const captions = [...list.querySelectorAll("figcaption")];
-    const screens = [...list.querySelectorAll(".monty-screen-frame")];
+    const story = list.classList.contains("story-player");
+    const captions = [...list.querySelectorAll(story ? ".story-player-caption" : "figcaption")];
+    const screens = [...list.querySelectorAll(story ? ".story-player-slide" : ".monty-screen-frame")];
     if (!captions.length || captions.length !== screens.length) return;
 
     const show = (index) => {
@@ -22,6 +27,7 @@
       screens.forEach((screen, i) => {
         screen.classList.toggle("is-current", i === index);
         screen.classList.toggle("is-past", i < index);
+        if (story) screen.toggleAttribute("aria-hidden", i !== index);
       });
     };
 
@@ -32,6 +38,7 @@
     let ticking = false;
     const pick = () => {
       ticking = false;
+      if (story && !desktop.matches) return;
       const middle = window.innerHeight / 2;
       let best = 0;
       let bestGap = Infinity;

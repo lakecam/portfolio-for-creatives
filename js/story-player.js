@@ -44,7 +44,9 @@
     let last = 0;
     let frame = 0;
     let visible = false;
-    let paused = reduced;
+    // On desktop a sticky-screens player is moved by scrolling instead
+    const scrolled = player.classList.contains("sticky-screens") ? window.matchMedia("(min-width: 992px)") : null;
+    let paused = reduced || Boolean(scrolled && scrolled.matches);
     let held = false;
     slides.forEach((slide, i) => (slide.inert = i !== current));
 
@@ -56,6 +58,7 @@
     };
 
     const show = (index) => {
+      if (scrolled && scrolled.matches) return;
       const next = (index + slides.length) % slides.length;
       if (next === current) return;
       const from = slides[current];
@@ -144,6 +147,7 @@
 
     setPaused(paused);
     fill();
+    if (scrolled) scrolled.addEventListener("change", () => setPaused(reduced || scrolled.matches));
 
     new IntersectionObserver((entries) => {
       visible = entries.some((entry) => entry.isIntersecting);
