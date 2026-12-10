@@ -193,7 +193,7 @@
     measureEdge();
     window.addEventListener("resize", measureEdge);
 
-    const lists = [...section.querySelectorAll(".story-player.sticky-screens")];
+    const lists = [...section.querySelectorAll(".sticky-screens")];
     let dotAt = 0; // How far down its row each caption's dot sits
 
     // Fills down to the hold line, where the current caption's words sit
@@ -210,18 +210,19 @@
         const next = headings[at0 + 1];
         const fromY = at(headings[at0].parentElement).y;
         const toY = next ? at(next.parentElement).y : top + height;
-        const scene = lists.find((list) => at(list).y > fromY && at(list).y < toY);
+        const scene = lists.find((list) => list.getBoundingClientRect().bottom > hold);
         const passed = Math.min(1, Math.max(0, (hold - (sectionTop + fromY)) / Math.max(1, toY - fromY)));
         if (scene && scene.shown > -1) {
           // From the current step's dot to the next one (or the next heading's)
-          const steps = [...scene.querySelectorAll(".story-player-caption")];
-          const dot = (i) => (steps[i] ? at(steps[i]).y + dotAt : next ? at(next.parentElement).y + next.offsetHeight / 2 : top + height);
+          const steps = [...scene.querySelectorAll(scene.classList.contains("story-player") ? ".story-player-caption" : "figcaption")];
+          // Where each dot is on screen now: the caption rows scroll, only their words hold
+          const dot = (i) => (steps[i] ? steps[i].getBoundingClientRect().top + dotAt : next ? headingTops[at0 + 1] + next.offsetHeight / 2 : sectionTop + top + height);
           const a = dot(scene.shown);
           const b = dot(scene.shown + 1);
-          const scrolled = (hold - (sectionTop + a)) / Math.max(1, b - a);
+          const scrolled = (hold - a) / Math.max(1, b - a);
           // The tip runs twice as fast as the page, so it always moves down
           // the screen and meets the next dot halfway up
-          tip = sectionTop + a + Math.min(1, Math.max(0, scrolled * 2)) * (b - a);
+          tip = a + Math.min(1, Math.max(0, scrolled * 2)) * (b - a);
         } else {
           const floor = next ? headingTops[at0 + 1] + next.offsetHeight / 2 : sectionTop + top + height;
           tip = Math.max(hold, Math.min(floor, hold + passed * (window.innerHeight * 0.85 - hold)));
