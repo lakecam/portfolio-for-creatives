@@ -4,7 +4,8 @@
 /* stage built from the design's own layers. As each caption scrolls   */
 /* in, the cursor moves, keys press and panels open, the way the app   */
 /* would. The stage is drawn at the design's size (1728 × 1117) and    */
-/* scaled to fit. Phones keep the plain screens.                       */
+/* scaled to fit. Distill's screens each hold a stage of their own,    */
+/* drawn at 1176 × 760. Phones keep the plain screens.                 */
 /* Needs app-stage.js and Motion. Safely delete this file if unused.   */
 /* ------------------------------------------------------------------- */
 
@@ -13,7 +14,7 @@
 }
 
 @media (min-width: 992px) {
-  .story-player.sticky-screens .app-stage {
+  :is(.story-player.sticky-screens, .section-container.sticky-screens) .app-stage {
     position: absolute;
     inset: 0;
     z-index: 3;
@@ -240,6 +241,196 @@
     opacity: 0;
   }
 
+  /* Distill: each screen's stage slides up and stacks with its screen */
+  .section-container.sticky-screens .monty-screen-frame .app-stage {
+    opacity: 0;
+    transform: translateY(3rem);
+    transition:
+      opacity 700ms cubic-bezier(0.2, 0, 0, 1),
+      transform 900ms cubic-bezier(0.2, 0, 0, 1),
+      filter 700ms ease;
+  }
+  .section-container.sticky-screens .monty-screen-frame.is-past .app-stage {
+    opacity: 1;
+    transform: scale(0.96);
+    filter: brightness(0.6);
+  }
+  .section-container.sticky-screens .monty-screen-frame.is-current .app-stage {
+    opacity: 1;
+    transform: none;
+  }
+  /* The plain screen stays underneath for screen readers, never on show */
+  .section-container.sticky-screens .monty-screen-frame:has(.app-stage) > img {
+    opacity: 0;
+  }
+  .monty-screen-frame .app-stage .app-stage-scene {
+    width: 1176px;
+    height: 760px;
+  }
+  /* The layers keep their own size and stay still; only the stage moves */
+  .section-container.sticky-screens .monty-screen-frame .app-stage .app-stage-scene img {
+    width: auto;
+    height: auto;
+    opacity: 1;
+    transform: none;
+    transition: none;
+    filter: none;
+  }
+  .section-container.sticky-screens .monty-screen-frame .app-stage .app-stage-scene .app-stage-desktop {
+    width: 1176px;
+    height: 760px;
+  }
+  .section-container.sticky-screens .monty-screen-frame .app-stage .app-stage-scene .app-stage-cursor {
+    width: 70px;
+    height: 70px;
+    opacity: 0;
+  }
+  /* The control under the cursor, lit in Monty's yellow */
+  .monty-screen-frame .app-stage .app-stage-lit {
+    border-radius: 8px;
+    background: rgb(255 253 99 / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(255 253 99 / 0.7);
+    opacity: 0;
+  }
+
+  /* Rooms: the Inbox row, the captures and the front of Bugroom's folder */
+  [data-scene="rooms"] .app-stage-lit {
+    top: 212px;
+    left: 11px;
+    width: 159px;
+    height: 32px;
+  }
+  .section-container.sticky-screens .monty-screen-frame .app-stage .app-stage-scene .app-stage-card {
+    top: 150px;
+    left: 398px;
+    width: 58px;
+    opacity: 0;
+  }
+  [data-scene="rooms"] .app-stage-folder {
+    top: 215px;
+    left: 360px;
+    transform-origin: 50% 100%;
+  }
+
+  /* Group: the three themes, the question and Monty's answer */
+  [data-scene="group"] .app-stage-posters {
+    top: 144px;
+    left: 255px;
+  }
+  [data-scene="group"] .app-stage-decor {
+    top: 304px;
+    left: 646px;
+  }
+  [data-scene="group"] .app-stage-inspo {
+    top: 412px;
+    left: 240px;
+  }
+  [data-scene="group"] .app-stage-ask {
+    top: 113px;
+    left: 946px;
+  }
+  [data-scene="group"] .app-stage-answer {
+    top: 157px;
+    left: 945px;
+  }
+  [data-scene="group"] .app-stage-lit {
+    top: 666px;
+    left: 951px;
+    width: 211px;
+    height: 79px;
+  }
+
+  /* Canvas: every capture where it lands, the arrows and their words */
+  [data-scene="canvas"] .app-stage-photo {
+    top: 129px;
+    left: 270px;
+  }
+  [data-scene="canvas"] .app-stage-try-purple {
+    top: 140px;
+    left: 877px;
+  }
+  [data-scene="canvas"] .app-stage-palette {
+    top: 156px;
+    left: 609px;
+  }
+  [data-scene="canvas"] .app-stage-poster-wall {
+    top: 273px;
+    left: 428px;
+  }
+  [data-scene="canvas"] .app-stage-inspo {
+    top: 289px;
+    left: 771px;
+  }
+  [data-scene="canvas"] .app-stage-gradient {
+    top: 340px;
+    left: 949px;
+  }
+  [data-scene="canvas"] .app-stage-try-green {
+    top: 357px;
+    left: 288px;
+  }
+  [data-scene="canvas"] .app-stage-lighting {
+    top: 528px;
+    left: 949px;
+  }
+  [data-scene="canvas"] .app-stage-other {
+    top: 588px;
+    left: 242px;
+  }
+  [data-scene="canvas"] .app-stage-board {
+    top: 512px;
+    left: 384px;
+  }
+  [data-scene="canvas"] .app-stage-desk {
+    top: 476px;
+    left: 766px;
+  }
+  /* Each arrow grows from the words it starts under */
+  [data-scene="canvas"] .app-stage-arrow-left {
+    top: 512px;
+    left: 532px;
+    transform-origin: 100% 0;
+  }
+  [data-scene="canvas"] .app-stage-arrow-right {
+    top: 516px;
+    left: 648px;
+    transform-origin: 0 0;
+  }
+  [data-scene="canvas"] .app-stage-words {
+    top: 480px;
+    left: 560px;
+  }
+  [data-scene="canvas"] .app-stage-lit {
+    top: 666px;
+    left: 608px;
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Feed: Recent, then the entries, newest at the top */
+  [data-scene="feed"] .app-stage-lit {
+    top: 362px;
+    left: 806px;
+    width: 66px;
+    height: 22px;
+  }
+  [data-scene="feed"] .app-stage-label {
+    top: 398px;
+    left: 304px;
+  }
+  [data-scene="feed"] .app-stage-tag {
+    top: 396px;
+    left: 487px;
+  }
+  [data-scene="feed"] .app-stage-entry-new {
+    top: 448px;
+    left: 500px;
+  }
+  [data-scene="feed"] .app-stage-entry-old {
+    top: 688px;
+    left: 499px;
+  }
+
   /* The keycaps, drawn at the stage's size */
   .app-stage .keycaps.keycaps-on-stage {
     --key: 123px;
@@ -275,5 +466,8 @@
 @media (prefers-reduced-motion: reduce) {
   .app-stage .app-stage-caret {
     animation: none;
+  }
+  .section-container.sticky-screens .monty-screen-frame .app-stage {
+    transform: none !important;
   }
 }

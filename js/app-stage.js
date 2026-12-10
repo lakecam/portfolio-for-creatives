@@ -9,8 +9,11 @@
    Going back up plays the earlier step again, so the stage always
    matches the caption.
 
-   Each part is placed in the design's own pixels (1728 × 1117) and
-   the whole scene is scaled to the frame.
+   Distill's four screens each get a scene of their own, which plays
+   when its caption is current and ends on the screen as designed.
+
+   Each part is placed in the design's own pixels (1728 × 1117, or
+   1176 × 760 for Distill) and the whole scene is scaled to the frame.
 
    Related files:
      • CSS: styles/app-stage.css
@@ -39,13 +42,13 @@
     const list = stage.closest(".sticky-screens");
     if (!scene || !list) return null;
 
-    // Scale the 1728px scene to the frame
-    const fit = () => scene.style.setProperty("--stage-scale", stage.clientWidth / 1728);
+    // Scale the scene to the frame
+    const fit = () => scene.style.setProperty("--stage-scale", stage.clientWidth / scene.offsetWidth);
     new ResizeObserver(fit).observe(stage);
     fit();
 
     const cursor = scene.querySelector(".app-stage-cursor");
-    const tools = { list, $: (name) => scene.querySelector(name), visible: false };
+    const tools = { list, $: (name) => scene.querySelector(name), $$: (name) => [...scene.querySelectorAll(name)], visible: false };
 
     // Loops only play while the stage is on screen
     new IntersectionObserver((entries) => {
@@ -102,7 +105,8 @@
         steps[index]();
       };
       // Start on whichever step is current already (the page may load part-way down)
-      const start = [...list.querySelectorAll(".story-player-caption")].findIndex((c) => c.classList.contains("is-current"));
+      const captions = list.querySelectorAll(list.classList.contains("story-player") ? ".story-player-caption" : "figcaption");
+      const start = [...captions].findIndex((c) => c.classList.contains("is-current"));
       go(Math.max(0, start));
       list.addEventListener("screenchange", (event) => go(event.detail.index));
       // The step starts over once most of the stage comes into view, so it isn't missed
@@ -299,5 +303,193 @@
         later(at + SETTINGS.beat * 3 + SETTINGS.glide - 0.1, () => run(actionLit, { opacity: 1 }, light));
       },
     ], [4.2, 2.4, 4.6]);
+  });
+
+  // Distill: one scene per screen. Before its caption the scene waits at
+  // its start, on its caption it plays, and after it rests on the screen
+  // as designed. Each says how long it plays, so scrolling on sooner
+  // plays the next one faster
+  const DISTILL = ["rooms", "group", "canvas", "feed"];
+  const DISTILL_SECONDS = [5.2, 5.6, 6.6, 4.4];
+  const distill = (name, scene) => {
+    document.querySelectorAll(`.app-stage[data-scene="${name}"]`).forEach((stage) => {
+      const tools = setup(stage);
+      if (!tools) return;
+      const { start, play, rest } = scene(tools);
+      const mine = DISTILL.indexOf(name);
+      // Scrolling back up resets it once its screen has slid away
+      const before = () =>
+        tools.later(0.9, () => {
+          start();
+          tools.hideCursor();
+        });
+      const own = () => {
+        start();
+        play();
+      };
+      tools.play(
+        DISTILL.map((_, i) => (i < mine ? before : i === mine && !reduced ? own : rest)),
+        DISTILL_SECONDS
+      );
+    });
+  };
+  // The hand's fingertip sits 28px in and 18px down at Distill's size
+  const pointAt = (tools, x, y) => tools.moveCursor(x - 28, y - 18);
+  const instant = { duration: 0 };
+
+  // Rooms: Inbox lights up, a click, and three captures drop into Bugroom
+  distill("rooms", (tools) => {
+    const { $, run, later, click, hideCursor } = tools;
+    const lit = $(".app-stage-lit");
+    const cards = tools.$$(".app-stage-card");
+    const folder = $(".app-stage-folder");
+    // From the Inbox row, up over the rooms, then down into the folder
+    const FROM = { x: -300, y: 70 };
+    return {
+      start: () => {
+        run(cards, { opacity: 0, x: FROM.x, y: FROM.y, scale: 0.9 }, instant);
+        run(lit, { opacity: 0 }, instant);
+        run(folder, { scale: 1 }, instant);
+      },
+      play: () => {
+        pointAt(tools, 70, 228);
+        later(1.4, () => run(lit, { opacity: 1 }, light));
+        later(1.9, click);
+        cards.forEach((card, i) => {
+          const at = 2.3 + i * 0.45;
+          later(at, () => {
+            run(card, { x: [FROM.x, FROM.x / 2, 0, 0], y: [FROM.y, -30, 0, 62] }, { duration: 1.5, times: [0, 0.4, 0.75, 1], ease: "easeInOut" });
+            run(card, { opacity: [0, 1, 1, 0], scale: [0.9, 1, 1, 0.92] }, { duration: 1.5, times: [0, 0.15, 0.8, 1] });
+          });
+          // The folder gives a little as each one lands
+          later(at + 1.3, () => run(folder, { scale: [1, 1.04, 1] }, { duration: 0.45, ease: "easeOut" }));
+        });
+        later(3.2, () => run(lit, { opacity: 0 }, fade));
+        later(3, () => pointAt(tools, 440, 270));
+      },
+      rest: () => {
+        run(cards, { opacity: 0 }, fade);
+        run(lit, { opacity: 0 }, fade);
+        hideCursor();
+      },
+    };
+  });
+
+  // Group: the question is sent, the room gathers into its themes,
+  // and Monty answers
+  distill("group", (tools) => {
+    const { $, run, later, click, hideCursor } = tools;
+    const lit = $(".app-stage-lit");
+    const ask = $(".app-stage-ask");
+    const answer = $(".app-stage-answer");
+    const themes = [$(".app-stage-posters"), $(".app-stage-inspo"), $(".app-stage-decor")];
+    // Every theme starts in one pile in the middle of the canvas
+    const PILE = [
+      { x: 180, y: 140 },
+      { x: 170, y: -100 },
+      { x: -210, y: 0 },
+    ];
+    return {
+      start: () => {
+        run(lit, { opacity: 0 }, instant);
+        run([ask, answer], { opacity: 0, y: 12 }, instant);
+        themes.forEach((theme, i) => run(theme, { opacity: 0, x: PILE[i].x, y: PILE[i].y, scale: 0.55 }, instant));
+      },
+      play: () => {
+        pointAt(tools, 1010, 694);
+        later(1.4, () => run(lit, { opacity: 1 }, light));
+        later(1.9, click);
+        later(2.2, () => {
+          run(lit, { opacity: 0 }, fade);
+          run(ask, { opacity: 1, y: 0 }, spring);
+          pointAt(tools, 1080, 560);
+        });
+        themes.forEach((theme, i) => {
+          later(2.7 + i * 0.1, () => run(theme, { opacity: 1 }, fade));
+          later(3.4 + i * 0.18, () => run(theme, { x: 0, y: 0, scale: 1 }, spring));
+        });
+        later(4.6, () => run(answer, { opacity: 1, y: 0 }, spring));
+      },
+      rest: () => {
+        run(lit, { opacity: 0 }, fade);
+        run([ask, answer, ...themes], { opacity: 1, x: 0, y: 0, scale: 1 }, fade);
+        hideCursor();
+      },
+    };
+  });
+
+  // Canvas: captures are placed, one is dragged into place, then the pen
+  // links two of them with arrows
+  distill("canvas", (tools) => {
+    const { $, run, later, click, moveCursor, hideCursor } = tools;
+    const placed = tools.$$(".app-stage-capture");
+    const desk = $(".app-stage-desk");
+    const lit = $(".app-stage-lit");
+    const arrows = [$(".app-stage-arrow-left"), $(".app-stage-arrow-right")];
+    const words = $(".app-stage-words");
+    const DRAG = { x: 170, y: 40 };
+    const drag = { duration: 1.2, ease: [0.4, 0, 0.2, 1] };
+    return {
+      start: () => {
+        run(placed, { opacity: 0, y: 10, scale: 0.92 }, instant);
+        run(desk, { opacity: 0, x: DRAG.x, y: DRAG.y, scale: 1 }, instant);
+        run([...arrows, words, lit], { opacity: 0, scale: 0.9 }, instant);
+      },
+      play: () => {
+        placed.forEach((capture, i) => later(0.2 + i * 0.14, () => run(capture, { opacity: 1, y: 0, scale: 1 }, spring)));
+        // The desk photo comes in under the hand and is carried over
+        pointAt(tools, 827 + DRAG.x, 520 + DRAG.y);
+        later(1.4, () => run(desk, { opacity: 1, scale: 1.04 }, light));
+        later(1.6, click);
+        later(1.9, () => {
+          run(desk, { x: 0, y: 0 }, drag);
+          tools.run($(".app-stage-cursor"), { x: 827 - 28, y: 520 - 18 }, drag);
+        });
+        later(3.1, () => run(desk, { scale: 1 }, spring));
+        // The pen, then the arrows from the words to the two captures
+        later(3.4, () => pointAt(tools, 628, 686));
+        later(4.8, () => run(lit, { opacity: 1, scale: 1 }, light));
+        later(5.1, click);
+        arrows.forEach((arrow, i) => later(5.4 + i * 0.3, () => run(arrow, { opacity: 1, scale: 1 }, spring)));
+        later(5.9, () => run(words, { opacity: 1, scale: 1 }, spring));
+        later(6.2, () => {
+          run(lit, { opacity: 0 }, fade);
+          moveCursor(860, 690);
+        });
+      },
+      rest: () => {
+        run([...placed, desk, ...arrows, words], { opacity: 1, x: 0, y: 0, scale: 1 }, fade);
+        run(lit, { opacity: 0 }, fade);
+        hideCursor();
+      },
+    };
+  });
+
+  // Feed: Recent is picked, and the entries come in newest first
+  distill("feed", (tools) => {
+    const { $, run, later, click, moveCursor, hideCursor } = tools;
+    const lit = $(".app-stage-lit");
+    const entries = [[$(".app-stage-label"), $(".app-stage-tag")], $(".app-stage-entry-new"), $(".app-stage-entry-old")];
+    return {
+      start: () => {
+        run(lit, { opacity: 0 }, instant);
+        run(entries.flat(), { opacity: 0, y: 16 }, instant);
+      },
+      play: () => {
+        pointAt(tools, 840, 374);
+        later(1.4, () => run(lit, { opacity: 1 }, light));
+        later(1.9, click);
+        entries.forEach((entry, i) => later(2.3 + i * 0.4, () => run(entry, { opacity: 1, y: 0 }, spring)));
+        later(2.8, () => {
+          run(lit, { opacity: 0 }, fade);
+          moveCursor(960, 540);
+        });
+      },
+      rest: () => {
+        run(lit, { opacity: 0 }, fade);
+        run(entries.flat(), { opacity: 1, y: 0 }, fade);
+        hideCursor();
+      },
+    };
   });
 })();
