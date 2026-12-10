@@ -108,6 +108,7 @@
     // A caption takes over once the top of its row reaches the hold line.
     // Every position is read first and every change made after, so the
     // page is only laid out once a frame
+    let later = 0;
     const pick = () => {
       if (story && !desktop.matches) return;
       const tops = captions.map((caption) => caption.getBoundingClientRect().top);
@@ -117,9 +118,25 @@
       });
       // A caption lights up once its row reaches the hold line
       captions.forEach((caption, i) => caption.classList.toggle("is-reached", tops[i] < hold));
+
+      // A live scene (App Stage) says how long its step plays. The page
+      // and the line keep scrolling, but the screen moves on one step at
+      // a time, and only once the step before has finished
+      if (story && shown > -1 && current > shown) {
+        const wait = (list.busyUntil || 0) - performance.now();
+        if (wait > 0) {
+          clearTimeout(later);
+          later = setTimeout(pick, wait + 20);
+          return;
+        }
+        current = shown + 1;
+        clearTimeout(later);
+        later = setTimeout(pick, 20); // Checks again for the step after
+      }
       show(current);
     };
     whileNear(list, pick);
+
   });
 
   // One line through every set of captions in a section
