@@ -4,9 +4,8 @@
    Sticker Effect on Click (Osmo Supply), fitted to this site.
 
    Instead of placing stickers on click, each pet sticker on the About
-   page rolls on from one corner the first time it scrolls into view,
-   and peels up from wherever it's grabbed while it's being dragged
-   (about-float.js does the dragging). The roll is drawn on a canvas
+   page peels up from wherever it's grabbed while it's being dragged
+   (about-float.js does the dragging). The peel is drawn on a canvas
    over the image, then the image takes over again once it's flat.
    Shadows from the original are left out.
 
@@ -15,10 +14,8 @@
 ---------------------------------------------------------------- */
 
 function initStickerEffect() {
-  const duration = 1.2;
   const rollEase = 3;
   const backingColor = "#FFFFFF";
-  const startProgress = 0.2;
   const rollSteps = 50;
   const peelProgress = 0.72; // How much stays stuck down while it's held: 0.72 = 72%
   const peelDuration = 0.22;
@@ -147,21 +144,6 @@ function initStickerEffect() {
     return () => cancelAnimationFrame(frame);
   }
 
-  // Rolls on from a random corner the first time it's seen
-  function place(image) {
-    if (!image.offsetParent || !image.naturalWidth || !(image.offsetWidth > 0)) {
-      image.removeAttribute("data-stickers-status");
-      return;
-    }
-    const direction = ((45 + Math.floor(Math.random() * 4) * 90) * Math.PI) / 180;
-    const sticker = createSticker(image, direction);
-    sticker.canvas.dataset.stickersStatus = "active";
-    tween(sticker, startProgress, 1, duration, rollEase, () => {
-      image.removeAttribute("data-stickers-status");
-      sticker.canvas.remove();
-    });
-  }
-
   // Peels up from the point it's held while about-float.js drags it
   function peel(image, event) {
     if (image.hasAttribute("data-stickers-status") || !image.classList.contains("is-dragging")) return;
@@ -201,25 +183,10 @@ function initStickerEffect() {
   }
 
   images.forEach((image) => {
-    image.setAttribute("data-stickers-status", "waiting");
     image.addEventListener("pointerdown", (event) => {
       if (event.button === 0) peel(image, event);
     });
   });
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        const image = entry.target;
-        if (image.complete) place(image);
-        else image.addEventListener("load", () => place(image), { once: true });
-      });
-    },
-    { threshold: 0.5 }
-  );
-  images.forEach((image) => observer.observe(image));
 }
 
 // Initialize Sticker Effect
