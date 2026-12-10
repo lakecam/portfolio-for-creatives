@@ -1,0 +1,161 @@
+/* ------------------------------------------------------------------- */
+/* Cascading Slider                                                    */
+/* A row of renders where the one in the middle is wide and the ones  */
+/* either side narrow down to slivers. Moving on slides the next one  */
+/* into the middle and opens it out. Click a sliver, use the arrows   */
+/* or the left and right keys.                                        */
+/* Cascading Slider (Osmo Supply), fitted to this site.               */
+/* Needs cascading-slider.js and GSAP. Safely delete if unused.       */
+/* ------------------------------------------------------------------- */
+
+[data-cascading-viewport] {
+  --gap: 0.5rem;
+}
+
+[data-cascading-slide] {
+  --clip: 0;
+  --radius: 0.75rem;
+}
+
+.cascading-slider {
+  position: relative;
+  width: 100%;
+}
+
+.cascading-slider-list {
+  position: relative;
+  width: 100%;
+  height: 32rem;
+  overflow: hidden;
+}
+
+.cascading-slider-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  color: #ffffff;
+  cursor: pointer;
+  clip-path: inset(0px calc(var(--clip) * 1px) round var(--radius));
+  will-change: transform, clip-path;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.cascading-slider-item[data-status="active"] {
+  cursor: default;
+}
+
+.cascading-slider-item-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transition: opacity 0.65s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+/* The renders either side fade back, so the one in the middle stands out */
+.cascading-slider-item:not([data-status="active"]) .cascading-slider-item-inner {
+  opacity: 0.4;
+}
+
+.cascading-slider-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The caption rises in once its render is in the middle */
+.cascading-slider-item-content {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  padding: 2rem 2rem 1.75rem;
+  background-image: linear-gradient(0deg, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0));
+}
+.cascading-slider-caption {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(0.5em);
+  transition-property: opacity, transform;
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+[data-cascading-slide][data-status="active"] .cascading-slider-caption {
+  opacity: 1;
+  transform: none;
+  transition-delay: 400ms;
+}
+
+.cascading-slider-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.cascading-slider-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #18181b;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.cascading-slider-button:hover {
+  background-color: #e4e4e7;
+}
+.cascading-slider-button:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 2px;
+}
+.cascading-slider-button svg {
+  width: 100%;
+  height: 100%;
+}
+.cascading-slider-button svg.is-prev {
+  transform: rotate(-180deg);
+}
+
+@media (max-width: 991px) {
+  .cascading-slider-list {
+    height: 24rem;
+  }
+}
+@media (max-width: 767px) {
+  /* Edge to edge on phones, so the renders either side are easy to tap */
+  .cascading-slider {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+  .cascading-slider-list {
+    height: 18rem;
+  }
+  .cascading-slider-item-content {
+    padding: 1.25rem 1.25rem 1rem;
+  }
+  .cascading-slider-caption {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 479px) {
+  .cascading-slider-list {
+    height: 14rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cascading-slider-item-inner,
+  .cascading-slider-caption {
+    transition: none;
+  }
+}

@@ -1,0 +1,38 @@
+/* ------------------------------------------------------------------- */
+/* Drawn Line                                                          */
+/* A hand-drawn line down a list of findings that draws itself as you */
+/* scroll, with each finding coming in as the line reaches it.        */
+/* Needs drawn-line.js. Safely delete this file if unused.            */
+/* ------------------------------------------------------------------- */
+
+[data-drawn-line] {
+  position: relative;
+}
+
+/* Sits behind the bullets, down their middle */
+.drawn-line {
+  position: absolute;
+  left: 0;
+  width: 18px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.drawn-line path {
+  fill: none;
+  stroke: #9f9fa9;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The drawn line takes over from the straight one */
+[data-drawn-line].is-drawing > li::after,
+[data-drawn-line].is-drawn > li::after {
+  display: none;
+}
+
+/* Findings wait for the line; drawn-line.js brings each one in */
+[data-drawn-line].is-drawing > li {
+  opacity: 0;
+}

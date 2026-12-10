@@ -18,27 +18,46 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="The Spriig website project page, with a 3D render of a wooden play structure and UFO lookout under a tree" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href="/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Allo-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="/assets/lake-cam--spriig--hero--website-ufo.webp" imagesrcset="/assets/lake-cam--spriig--hero--website-ufo-1280.webp 1280w, /assets/lake-cam--spriig--hero--website-ufo-1920.webp 1920w, /assets/lake-cam--spriig--hero--website-ufo.webp 2560w, /assets/lake-cam--spriig--hero--website-ufo-3456.webp 3456w, /assets/lake-cam--spriig--hero--website-ufo-4320.webp 4320w" imagesizes="(min-aspect-ratio: 2/1) 100vw, (min-width: 992px) and (max-aspect-ratio: 3/2) 133vw, (max-width: 37.5rem) 130vh, 192vh" fetchpriority="high" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css" />
     <link rel="stylesheet" href="/styles/primitive.css" />
     <link rel="stylesheet" href="/styles/button-045.css" />
     <script>
       document.documentElement.classList.add("js");
+      if (sessionStorage.getItem("page-transition")) document.documentElement.classList.add("is-arriving");
+      // Arriving from the project switcher: this page slides in beside the last one
+      // (page-transition.js). Any other way in, the page just appears.
+      window.addEventListener("pagereveal", (event) => {
+        if (!event.viewTransition) return;
+        const way = sessionStorage.getItem("page-slide");
+        sessionStorage.removeItem("page-slide");
+        if (!way) return event.viewTransition.skipTransition();
+        document.documentElement.dataset.slide = way;
+        event.viewTransition.finished.finally(() => delete document.documentElement.dataset.slide);
+      });
     </script>
-    <link rel="stylesheet" href="/styles/style.css?v=20261232h" />
+    <link rel="stylesheet" href="/styles/style.css?v=20261248mt" />
     <link rel="stylesheet" href="/styles/work-menu.css" />
     <link rel="stylesheet" href="/styles/mobile-nav.css" />
     <link rel="stylesheet" href="/styles/scroll-reveal.css" />
-    <link rel="stylesheet" href="/styles/tab-glow.css" />
+    <link rel="stylesheet" href="/styles/tab-glow.css?v=20261210" />
+    <link rel="stylesheet" href="/styles/nav-toggle.css?v=20261210g" />
     <link rel="stylesheet" href="/styles/user-cursor.css" />
-    <link rel="stylesheet" href="/styles/project-switcher.css?v=20261209e" />
+    <link rel="stylesheet" href="/styles/project-switcher.css?v=20261210k" />
+    <link rel="stylesheet" href="/styles/section-rail.css?v=20261210d" />
     <link rel="stylesheet" href="/styles/cloth-background.css" />
     <link rel="stylesheet" href="/styles/lazy-video.css" />
     <link rel="stylesheet" href="/styles/playground-3d.css?v=20261208j" />
-    <link rel="stylesheet" href="/styles/prism-carousel.css?v=20261212b" />
+    <link rel="stylesheet" href="/styles/cascading-slider.css?v=20261210d" />
     <link rel="stylesheet" href="/styles/image-zoom.css?v=20261209" />
     <link rel="stylesheet" href="/styles/persona-deck.css" />
+    <link rel="stylesheet" href="/styles/palette.css?v=20261210u" />
+    <link rel="stylesheet" href="/styles/bouncy-tabs.css?v=20261210q" />
+    <link rel="stylesheet" href="/styles/page-transition.css?v=20261210l" />
+    <link rel="stylesheet" href="/styles/sticky-screens.css?v=20261210i" />
+    <link rel="stylesheet" href="/styles/page-scroll.css?v=20261210d" />
+    <link rel="stylesheet" href="/styles/drawn-line.css?v=20261210" />
   </head>
 
   <body class="work-page project-page project-1 project-spriig">
@@ -59,56 +78,50 @@
           </button>
         </li>
         <li class="nav-branding-item">
-          <ul class="nav-branding-group" id="nav-menu">
+          <ul class="nav-branding-group" id="nav-menu" data-toggle-init>
             <li class="nav-branding-item">
-              <a href="/" class="nav-link-primary">Home</a>
+              <a href="/" class="nav-link-primary" data-toggle-btn>Home</a>
             </li>
             <li class="nav-branding-item work-menu-item">
-              <a href="/#work" class="nav-link-primary tab-glow" aria-current="page">Work</a>
+              <a href="/#work" class="nav-link-primary" data-toggle-btn data-toggle-active aria-current="page">Work</a>
               <!-- Projects under Work, see js/work-menu.js -->
               <div class="work-menu">
                 <ul class="work-menu-list" aria-label="Projects">
                   <li>
-                    <a href="/work/lumat" class="work-menu-link">
+                    <a href="/work/lumat" class="work-menu-link tab-glow-hover">
                       <img class="work-menu-picture" src="/assets/lake-cam--lumat--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Lumat</span>
                       <span class="work-menu-kind">Mac app</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/work/monty" class="work-menu-link">
+                    <a href="/work/monty" class="work-menu-link tab-glow-hover">
                       <img class="work-menu-picture" src="/assets/lake-cam--monty--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Monty</span>
                       <span class="work-menu-kind">Mac app</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/work/poba" class="work-menu-link">
+                    <a href="/work/poba" class="work-menu-link tab-glow-hover">
                       <img class="work-menu-picture" src="/assets/lake-cam--poba--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Poba</span>
                       <span class="work-menu-kind">iOS app</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/work/spriig" class="work-menu-link" aria-current="page">
+                    <a href="/work/spriig" class="work-menu-link tab-glow-hover" aria-current="page">
                       <img class="work-menu-picture" src="/assets/lake-cam--spriig--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Spriig</span>
                       <span class="work-menu-kind">Web and 3D</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/work/capstone" class="work-menu-link">
-                      <img class="work-menu-picture" src="/assets/lake-cam--capstone--menu-thumb.webp" width="168" height="112" alt="" />
-                      <span>Capstone</span>
-                      <span class="work-menu-kind">Coming soon</span>
                     </a>
                   </li>
                 </ul>
               </div>
             </li>
             <li class="nav-branding-item">
-              <a href="/about" class="nav-link-primary">About</a>
+              <a href="/about" class="nav-link-primary" data-toggle-btn>About</a>
             </li>
+            <li class="nav-toggle-bg tab-glow" aria-hidden="true"></li>
           </ul>
         </li>
       </ul>
@@ -150,9 +163,7 @@
           <div class="project-description col-5">
             <span class="eyebrow">Designer</span>
             <p>Lake Cam &amp;
-              <a href="https://kaylado.online">
-                Kayla Do
-              </a>
+              <a class="external-link" href="https://kaylado.online" target="_blank" rel="noopener">Kayla Do<svg class="external-link-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M14.25 3.75 3.75 14.25M8.24 3.75h6.01v6.01" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
             </p>
           </div>
           <div class="project-description col-5">
@@ -229,7 +240,7 @@
           <div class="section-container spriig-research-desk reveal-stagger">
             <div class="section-item">
               <h3 class="spriig-research-label">Research findings</h3>
-              <ul class="spriig-research-list">
+              <ul class="spriig-research-list" data-drawn-line>
                 <li class="spriig-research-orange">
                   <p class="eyebrow">More ways to play</p>
                   <p>Our research pointed to opportunities for more varied play and natural materials, so <b>we proposed themed playgrounds made</b> from recycled chopsticks to encourage imaginative play.</p>
@@ -321,7 +332,7 @@
         <section class="full-width-section background-spriig-stone spriig-problem">
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <p class="eyebrow">Design challenge</p>
+              <p class="eyebrow">Challenge</p>
               <h2>Why choose Spriig?</h2>
               <p>Planners needed enough information to justify their supplier choices, including a clear explanation of the materials and design approach. We used 3D models to present the proposed playgrounds, a trade show booth concept and a website where clients could explore the projects and play ideas or get in&nbsp;touch.</p>
             </div>
@@ -343,7 +354,7 @@
         <section class="full-width-section no-background">
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <p class="eyebrow">Design strategy</p>
+              <p class="eyebrow">Strategy</p>
               <h2>Make the work easy to explore</h2>
               <p>
                 We organized the website around what prospective clients would need to know before enquiring: how we work with the materials, what the playgrounds look like and what we can&nbsp;design.
@@ -384,32 +395,35 @@
         <section class="full-width-section background-spriig-stone">
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <p class="eyebrow">Design decisions</p>
+              <p class="eyebrow">Decisions</p>
               <h2>What we chose to show</h2>
-              <p>Based on our research, the project pages needed enough detail to help planners compare suppliers. We also developed an educational trade show booth to explain the recycled materials, and a UFO-themed playground concept to show our imaginative approach to&nbsp;play.</p>
+              <p>Based on our research, the project pages needed enough detail to help planners compare suppliers. We also developed an educational trade show booth to explain the recycled materials, and a UFO-themed playground concept to highlight a more adventurous&nbsp;theme.</p>
             </div>
           </div>
-          <div class="section-container cards-equal-height reveal-stagger">
+          <div class="section-container scrapbook-cards reveal-stagger">
             <div class="section-item col-3">
-              <div class="project-page-problem-tile problem-tile-white">
-                <p class="eyebrow">Projects</p>
-                <h3>Project details in context</h3>
-                <p>We paired images with each project’s location, date and scale, alongside the rationale for its design. Planners could use those details and metrics to judge the approach.</p>
-              </div>
+              <figure class="scrapbook">
+                <img src="/assets/lake-cam--spriig--decisions--projects.webp" width="888" height="635" alt="A topographic map of the Vancouver area, taped over lime and orange paper" loading="lazy" decoding="async" style="--x: -6.6%; --y: 0%; --w: 109.15%" />
+              </figure>
+              <p class="eyebrow">Projects</p>
+              <h3>Project details in context</h3>
+              <p>We paired images with each project’s location, date and scale, alongside the rationale for its design. Planners could use those details and metrics to judge the approach.</p>
             </div>
             <div class="section-item col-3">
-              <div class="project-page-problem-tile problem-tile-white">
-                <p class="eyebrow">Booth</p>
-                <h3>Chopsticks to playgrounds</h3>
-                <p>For the booth concept, we paired modelled playground elements with a recycling infographic that explains how used chopsticks become material for the proposed structures.</p>
-              </div>
+              <figure class="scrapbook">
+                <img src="/assets/lake-cam--spriig--decisions--booth.webp" width="871" height="677" alt="The trade show booth drawn in blue and cream, taped over red, kraft and lime paper" loading="lazy" decoding="async" style="--x: -3.54%; --y: -6.53%; --w: 107.05%" />
+              </figure>
+              <p class="eyebrow">Booth</p>
+              <h3>Chopsticks to playgrounds</h3>
+              <p>For the booth concept, we paired modelled playground elements with a recycling infographic that explains how used chopsticks become material for the proposed structures.</p>
             </div>
             <div class="section-item col-3">
-              <div class="project-page-problem-tile problem-tile-white">
-                <p class="eyebrow">Playground</p>
-                <h3>A recognisable theme</h3>
-                <p>Our art director chose the UFO theme for its playful, recognisable form. We developed it into a 3D playground concept designed for&nbsp;make-believe.</p>
-              </div>
+              <figure class="scrapbook">
+                <img src="/assets/lake-cam--spriig--decisions--playground.webp" width="872" height="672" alt="The UFO play pod drawn in blue and cream, taped over ruled, blue and lined paper" loading="lazy" decoding="async" style="--x: -3.37%; --y: -8.39%; --w: 107.18%" />
+              </figure>
+              <p class="eyebrow">Playground</p>
+              <h3>A recognisable theme</h3>
+              <p>Our art director, Kayla Do, chose the UFO theme for its playful, recognizable form, but with the potential for varied structures. We developed it into a 3D playground concept designed for&nbsp;make-believe.</p>
             </div>
           </div>
         </section>
@@ -417,42 +431,78 @@
         <section class="full-width-section no-background">
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <p class="eyebrow">Brand system · led by Kayla Do</p>
-              <h2>Bright colour, <span class="text-highlight">tactile materials</span></h2>
-              <p>
-                We wanted the brand to appeal to planners as well as families, so we paired bright colours with fabric, paper and wood-grain textures to give the website a more tactile, playful&nbsp;quality.
-              </p>
-            </div>
-          </div>
-          <div class="section-container cards-equal-height reveal-stagger">
-            <div class="section-item col-2">
-              <figure class="figure-card spriig-brand-card">
-                <img class="palette-swatches" src="/assets/lake-cam--spriig--visual-identity--palette.webp" width="1243" height="812" alt="Palette swatches: orange, green and blue in two shades each, a tint pair and six neutrals" loading="lazy" decoding="async" />
-                <figcaption>
-                  <span class="main-caption">Colour</span>
-                  <span class="figure-card-text">The palette, plus a blue added for the web</span>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="section-item col-2">
-              <figure class="figure-card spriig-brand-card">
-                <img class="figure-image-cover" src="/assets/lake-cam--spriig--visual-identity--wordmark-graphic-shapes.webp" width="1236" height="800" alt="Spriig wordmark with a ladder-like mark, above four cut-corner shapes in light blue, lime, coral and green" loading="lazy" decoding="async" />
-                <figcaption>
-                  <span class="main-caption">Wordmark and graphic shapes</span>
-                  <span class="figure-card-text">Cut shapes that guide the eye to content</span>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="section-container reveal-stagger">
-            <div class="section-item col-1">
-              <figure class="figure-card spriig-brand-card">
-                <img class="figure-image-cover figure-image-cover-sketches" src="/assets/kayla-do--spriig--concept-sketches-ufo.webp" width="1272" height="544" alt="White sketches on a blue grid trace the design from leaf and spiral forms to a UFO pod." loading="lazy" decoding="async" />
-                <figcaption>
-                  <span class="main-caption">An analogue touch</span>
-                  <span class="figure-card-text">We used hand-drawn sketches and textured backgrounds on the website to carry over the physical qualities of our design process.</span>
-                </figcaption>
-              </figure>
+              <div class="bouncy-tabs" data-bouncy-tabs-init>
+                <div class="bouncy-tabs-heading">
+                  <p class="eyebrow">Brand system</p>
+                  <h2>Bright tactility</h2>
+                </div>
+                <div class="bouncy-tabs-nav" data-bouncy-tabs-nav role="tablist">
+                  <div class="bouncy-tabs-ghost" data-bouncy-tabs-ghost></div>
+                  <div class="bouncy-tabs-indicator" data-bouncy-tabs-indicator></div>
+                  <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab" data-active>Colour</button>
+                  <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab">Texture</button>
+                  <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab">Logo</button>
+                </div>
+                <div class="bouncy-tabs-collection" data-bouncy-tabs-card>
+                  <div class="bouncy-tabs-list" data-bouncy-tabs-panels>
+                    <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel" data-active>
+                        <div class="palette" data-palette>
+                            <div class="palette-group">
+                              <button type="button" class="palette-swatch is-dark" style="--swatch: #E34E30" data-palette-hex="#E34E30" aria-label="Copy Orange #E34E30"><span>Orange</span><code>#E34E30</code></button>
+                              <button type="button" class="palette-swatch is-dark" style="--swatch: #EB6F4D" data-palette-hex="#EB6F4D" aria-label="Copy Orange #EB6F4D"><code>#EB6F4D</code></button>
+                            </div>
+                            <div class="palette-group">
+                              <button type="button" class="palette-swatch is-dark" style="--swatch: #2B91C8" data-palette-hex="#2B91C8" aria-label="Copy Accent blue #2B91C8"><span>Accent blue</span><code>#2B91C8</code></button>
+                              <button type="button" class="palette-swatch is-dark" style="--swatch: #8FC6E4" data-palette-hex="#8FC6E4" aria-label="Copy Accent blue #8FC6E4"><code>#8FC6E4</code></button>
+                            </div>
+                            <div class="palette-group">
+                              <button type="button" class="palette-swatch is-dark" style="--swatch: #6C9D23" data-palette-hex="#6C9D23" aria-label="Copy Green #6C9D23"><span>Green</span><code>#6C9D23</code></button>
+                              <button type="button" class="palette-swatch is-dark" style="--swatch: #BBD33F" data-palette-hex="#BBD33F" aria-label="Copy Green #BBD33F"><code>#BBD33F</code></button>
+                            </div>
+                            <div class="palette-group">
+                              <button type="button" class="palette-swatch is-dark" style="--swatch: #EEECDD" data-palette-hex="#EEECDD" aria-label="Copy Tint #EEECDD"><span>Tint</span><code>#EEECDD</code></button>
+                              <button type="button" class="palette-swatch is-dark" style="--swatch: #F5F6EE" data-palette-hex="#F5F6EE" aria-label="Copy Tint #F5F6EE"><code>#F5F6EE</code></button>
+                            </div>
+                            <div class="palette-group">
+                              <button type="button" class="palette-swatch is-light" style="--swatch: #080E11" data-palette-hex="#080E11" aria-label="Copy Neutral #080E11"><span>Neutral</span><code>#080E11</code></button>
+                              <button type="button" class="palette-swatch is-light" style="--swatch: #30444F" data-palette-hex="#30444F" aria-label="Copy Neutral #30444F"><code>#30444F</code></button>
+                              <button type="button" class="palette-swatch is-light" style="--swatch: #627884" data-palette-hex="#627884" aria-label="Copy Neutral #627884"><code>#627884</code></button>
+                              <button type="button" class="palette-swatch is-dark" style="--swatch: #9BA9B0" data-palette-hex="#9BA9B0" aria-label="Copy Neutral #9BA9B0"><code>#9BA9B0</code></button>
+                              <button type="button" class="palette-swatch is-dark" style="--swatch: #D6DADC" data-palette-hex="#D6DADC" aria-label="Copy Neutral #D6DADC"><code>#D6DADC</code></button>
+                              <button type="button" class="palette-swatch is-dark" style="--swatch: #FAF8F4" data-palette-hex="#FAF8F4" aria-label="Copy Neutral #FAF8F4"><code>#FAF8F4</code></button>
+                            </div>
+                          </div>
+                    </div>
+                    <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel">
+                        <ul class="palette palette-textures" aria-label="The printer noise textures laid over Spriig's colours on the website">
+                            <li class="palette-group">
+                              <div class="palette-swatch is-dark" style="--swatch: url(/assets/lake-cam--spriig--texture-045.webp) center / cover"><span>Texture 045</span><code>Overlay</code></div>
+                              <div class="palette-swatch is-dark" style="--swatch: url(/assets/lake-cam--spriig--texture-045-raw.webp) center / cover"><code>Raw</code></div>
+                            </li>
+                            <li class="palette-group">
+                              <div class="palette-swatch is-dark" style="--swatch: url(/assets/lake-cam--spriig--texture-075.webp) center / cover"><span>Texture 075</span><code>Overlay</code></div>
+                              <div class="palette-swatch is-dark" style="--swatch: url(/assets/lake-cam--spriig--texture-075-raw.webp) center / cover"><code>Raw</code></div>
+                            </li>
+                            <li class="palette-group">
+                              <div class="palette-swatch is-dark" style="--swatch: url(/assets/lake-cam--spriig--texture-089.webp) center / cover"><span>Texture 089</span><code>Normal</code></div>
+                              <div class="palette-swatch is-dark" style="--swatch: url(/assets/lake-cam--spriig--texture-089-raw.webp) center / cover"><code>Raw</code></div>
+                            </li>
+                            <li class="palette-group">
+                              <div class="palette-swatch is-light" style="--swatch: url(/assets/lake-cam--spriig--texture-078.webp) center / cover"><span>Texture 078</span><code>Overlay</code></div>
+                              <div class="palette-swatch is-dark" style="--swatch: url(/assets/lake-cam--spriig--texture-078-raw.webp) center / cover"><code>Raw</code></div>
+                            </li>
+                            <li class="palette-group">
+                              <div class="palette-swatch is-light" style="--swatch: url(/assets/lake-cam--spriig--texture-067.webp) center / cover"><span>Texture 067</span><code>Hard light</code></div>
+                              <div class="palette-swatch is-dark" style="--swatch: url(/assets/lake-cam--spriig--texture-067-raw.webp) center / cover"><code>Raw</code></div>
+                            </li>
+                          </ul>
+                    </div>
+                    <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel">
+                        <img src="/assets/lake-cam--spriig--visual-identity--wordmark-graphic-shapes.svg" width="1736" height="1600" alt="Spriig wordmark with a ladder-like mark, above four cut-corner shapes in light blue, lime, coral and green" decoding="async" />
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -460,17 +510,17 @@
         <section class="full-width-section background-black">
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <p class="eyebrow">Website design</p>
+              <p class="eyebrow">Web design</p>
               <h2>Making our ideas tangible</h2>
               <p>We used the website to present our playground concepts and approach to sustainability. We carried the brand’s mix of analogue and digital elements into the site so prospective clients could get a sense of the work and the values behind it before&nbsp;enquiring.</p>
             </div>
           </div>
-          <div class="section-container reveal-stagger">
+          <div class="section-container sticky-screens reveal-stagger">
             <div class="section-item col-1">
               <figure class="figure-card figure-card-dark">
-                <div class="desktop-stage desktop-stage-wide">
-                  <div class="desktop">
-                    <video data-src="/assets/lake-cam--spriig--website--home.mp4" data-poster="/assets/lake-cam--spriig--final-website--home.webp" width="1440" height="900" autoplay muted loop playsinline aria-label="Spriig Home page scrolling from the chopsticks headline and lime play structure past illustrative partner logos, Why us, a case study and a closing call to action"></video>
+                <div class="spriig-screen-frame">
+                  <div class="page-scroll" data-page-scroll>
+                    <img src="/assets/lake-cam--spriig--website-page--home-1100.webp?v=3" srcset="/assets/lake-cam--spriig--website-page--home-1100.webp?v=3 1100w, /assets/lake-cam--spriig--website-page--home.webp?v=3 1728w" sizes="(min-width: 992px) 60vw, 100vw" width="1728" height="4361" alt="Spriig’s home page: the headline about turning discarded chopsticks into play structures, client logos, why us, project counts, latest work and a closing call to action" loading="lazy" decoding="async" />
                   </div>
                 </div>
                 <figcaption>
@@ -479,13 +529,11 @@
                 </figcaption>
               </figure>
             </div>
-          </div>
-          <div class="section-container reveal-stagger">
-            <div class="section-item col-2">
+            <div class="section-item col-1">
               <figure class="figure-card figure-card-dark">
-                <div class="desktop-stage">
-                  <div class="desktop">
-                    <video data-src="/assets/lake-cam--spriig--website--about.mp4" data-poster="/assets/lake-cam--spriig--final-website--about.webp" width="1120" height="700" autoplay muted loop playsinline aria-label="Spriig About page scrolling from a team photo collage through a 2020 to 2026 timeline and team portraits to a call to action"></video>
+                <div class="spriig-screen-frame">
+                  <div class="page-scroll" data-page-scroll>
+                    <img src="/assets/lake-cam--spriig--website-page--about-1100.webp?v=3" srcset="/assets/lake-cam--spriig--website-page--about-1100.webp?v=3 1100w, /assets/lake-cam--spriig--website-page--about.webp?v=3 1728w" sizes="(min-width: 992px) 60vw, 100vw" width="1728" height="3768" alt="Spriig’s about page: the company story timeline, why join us, the team and a call to action" loading="lazy" decoding="async" />
                   </div>
                 </div>
                 <figcaption>
@@ -494,11 +542,11 @@
                 </figcaption>
               </figure>
             </div>
-            <div class="section-item col-2">
+            <div class="section-item col-1">
               <figure class="figure-card figure-card-dark">
-                <div class="desktop-stage">
-                  <div class="desktop">
-                    <video data-src="/assets/lake-cam--spriig--website--projects.mp4" data-poster="/assets/lake-cam--spriig--website--projects.webp" width="1120" height="700" autoplay muted loop playsinline aria-label="Spriig Projects page scrolling from the featured Someplace in Space card through past work, testimonials and a project map to a contact call to action"></video>
+                <div class="spriig-screen-frame">
+                  <div class="page-scroll" data-page-scroll>
+                    <img src="/assets/lake-cam--spriig--website-page--projects-1100.webp?v=3" srcset="/assets/lake-cam--spriig--website-page--projects-1100.webp?v=3 1100w, /assets/lake-cam--spriig--website-page--projects.webp?v=3 1728w" sizes="(min-width: 992px) 60vw, 100vw" width="1728" height="4079" alt="Spriig’s projects page: a featured project, a grid of past work, testimonials and a map of project sites" loading="lazy" decoding="async" />
                   </div>
                 </div>
                 <figcaption>
@@ -507,13 +555,11 @@
                 </figcaption>
               </figure>
             </div>
-          </div>
-          <div class="section-container figure-row-fill reveal-stagger">
-            <div class="section-item col-2">
-              <figure class="figure-card figure-card-dark figure-card-fill">
-                <div class="desktop-stage">
-                  <div class="desktop">
-                    <video data-src="/assets/lake-cam--spriig--website--featured-project.mp4" data-poster="/assets/lake-cam--spriig--website--featured-project.webp" width="1120" height="700" autoplay muted loop playsinline aria-label="Someplace in Space project page scrolling from the UFO playground render and its location, date and size through context, research and design to a video walkthrough"></video>
+            <div class="section-item col-1">
+              <figure class="figure-card figure-card-dark">
+                <div class="spriig-screen-frame">
+                  <div class="page-scroll" data-page-scroll>
+                    <img src="/assets/lake-cam--spriig--website-page--case-1100.webp?v=3" srcset="/assets/lake-cam--spriig--website-page--case-1100.webp?v=3 1100w, /assets/lake-cam--spriig--website-page--case.webp?v=3 1400w" sizes="(min-width: 992px) 60vw, 100vw" width="1728" height="8210" alt="The Someplace in Space project page: context, problem space, research, ideation sketches, design renders and a video walkthrough" loading="lazy" decoding="async" />
                   </div>
                 </div>
                 <figcaption>
@@ -522,7 +568,9 @@
                 </figcaption>
               </figure>
             </div>
-            <div class="section-item col-2">
+          </div>
+          <div class="section-container reveal-stagger">
+            <div class="section-item col-1 spriig-phone-video">
               <figure class="figure-card figure-card-dark figure-card-fill">
                 <div class="phone-pair">
                   <div class="phone">
@@ -544,13 +592,12 @@
                 </figcaption>
               </figure>
             </div>
-          </div>
         </section>
 
         <section class="full-width-section background-spriig-stone">
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <p class="eyebrow">Trade show booth</p>
+              <p class="eyebrow">3D design</p>
               <h2>Yes! These are <span class="text-highlight">chopsticks</span></h2>
               <p>
                 The booth needed a playful, memorable presence on a busy show floor.
@@ -591,29 +638,43 @@
           </div>
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <div class="prism-carousel" role="region" aria-roledescription="carousel" aria-label="Renders of the booth. Drag, or use the arrow keys, to move between them." tabindex="0">
-                <ul class="prism-carousel-items">
-                  <li>
-                    <img src="/assets/lake-cam--spriig--trade-show-booth--full-booth.webp" width="1320" height="825" alt="3D render of the booth: the UFO pod under the “Yes! These are chopsticks.” banner, with a meeting nook" loading="lazy" decoding="async" />
-                    <span class="main-caption">The full booth</span>
-                  </li>
-                  <li>
-                    <img src="/assets/lake-cam--spriig--trade-show-booth--from-the-aisle.webp?v=20261209" width="1272" height="800" alt="Booth from the aisle: a green-and-wood sign wall in front of the UFO pod and banner" loading="lazy" decoding="async" />
-                    <span class="main-caption">From the aisle</span>
-                  </li>
-                  <li>
-                    <img src="/assets/lake-cam--spriig--trade-show-booth--process-wall.webp?v=20261209" width="1272" height="800" alt="Wooden wall titled “The process”, with 7 numbered pictograms running from loose chopsticks to stacked boards to a finished dome shape" loading="lazy" decoding="async" />
-                    <span class="main-caption">The process wall</span>
-                  </li>
-                  <li>
-                    <img src="/assets/lake-cam--spriig--trade-show-booth--side-view.webp?v=20261209" width="1272" height="800" alt="Booth from the side: the banner on its post, the UFO pod on a green base and the wooden back wall" loading="lazy" decoding="async" />
-                    <span class="main-caption">Side view</span>
-                  </li>
-                  <li>
-                    <img src="/assets/lake-cam--spriig--trade-show-booth--entrance-view.webp?v=20261209" width="1272" height="800" alt="Under a Spriig-branded wooden arch are the collection bin, UFO pod and meeting table beside a framed playground render." loading="lazy" decoding="async" />
-                    <span class="main-caption">Entrance view</span>
-                  </li>
-                </ul>
+              <div class="cascading-slider" data-cascading-slider-wrap aria-roledescription="carousel" aria-label="Renders of the booth">
+                <div class="cascading-slider-list" data-cascading-viewport>
+                  <div class="cascading-slider-item" data-cascading-slide role="group" aria-roledescription="slide" aria-label="1 of 5">
+                    <div class="cascading-slider-item-inner">
+                      <img src="/assets/lake-cam--spriig--trade-show-booth--full-booth.webp" width="1320" height="825" alt="3D render of the booth: the UFO pod under the “Yes! These are chopsticks.” banner, with a meeting nook" loading="eager" decoding="async" draggable="false" />
+                      <div class="cascading-slider-item-content"><span class="cascading-slider-caption">The full booth</span></div>
+                    </div>
+                  </div>
+                  <div class="cascading-slider-item" data-cascading-slide role="group" aria-roledescription="slide" aria-label="2 of 5">
+                    <div class="cascading-slider-item-inner">
+                      <img src="/assets/lake-cam--spriig--trade-show-booth--from-the-aisle.webp?v=20261209" width="1272" height="800" alt="Booth from the aisle: a green-and-wood sign wall in front of the UFO pod and banner" loading="lazy" decoding="async" draggable="false" />
+                      <div class="cascading-slider-item-content"><span class="cascading-slider-caption">From the aisle</span></div>
+                    </div>
+                  </div>
+                  <div class="cascading-slider-item" data-cascading-slide role="group" aria-roledescription="slide" aria-label="3 of 5">
+                    <div class="cascading-slider-item-inner">
+                      <img src="/assets/lake-cam--spriig--trade-show-booth--process-wall.webp?v=20261209" width="1272" height="800" alt="Wooden wall titled “The process”, with 7 numbered pictograms running from loose chopsticks to stacked boards to a finished dome shape" loading="lazy" decoding="async" draggable="false" />
+                      <div class="cascading-slider-item-content"><span class="cascading-slider-caption">The process wall</span></div>
+                    </div>
+                  </div>
+                  <div class="cascading-slider-item" data-cascading-slide role="group" aria-roledescription="slide" aria-label="4 of 5">
+                    <div class="cascading-slider-item-inner">
+                      <img src="/assets/lake-cam--spriig--trade-show-booth--side-view.webp?v=20261209" width="1272" height="800" alt="Booth from the side: the banner on its post, the UFO pod on a green base and the wooden back wall" loading="lazy" decoding="async" draggable="false" />
+                      <div class="cascading-slider-item-content"><span class="cascading-slider-caption">Side view</span></div>
+                    </div>
+                  </div>
+                  <div class="cascading-slider-item" data-cascading-slide role="group" aria-roledescription="slide" aria-label="5 of 5">
+                    <div class="cascading-slider-item-inner">
+                      <img src="/assets/lake-cam--spriig--trade-show-booth--entrance-view.webp?v=20261209" width="1272" height="800" alt="Under a Spriig-branded wooden arch are the collection bin, UFO pod and meeting table beside a framed playground render." loading="lazy" decoding="async" draggable="false" />
+                      <div class="cascading-slider-item-content"><span class="cascading-slider-caption">Entrance view</span></div>
+                    </div>
+                  </div>
+                </div>
+                <nav class="cascading-slider-nav" aria-label="Move between the booth renders">
+                  <button type="button" class="cascading-slider-button" data-cascading-slider-prev aria-label="Previous render"><svg viewBox="0 0 24 24" fill="none" class="is-prev" aria-hidden="true"><path d="M14 19L21 12L14 5" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5" /><path d="M21 12H2" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5" /></svg></button>
+                  <button type="button" class="cascading-slider-button" data-cascading-slider-next aria-label="Next render"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 19L21 12L14 5" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5" /><path d="M21 12H2" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5" /></svg></button>
+                </nav>
               </div>
             </div>
           </div>
@@ -622,7 +683,7 @@
         <section class="full-width-section no-background">
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <p class="eyebrow">Playground concept</p>
+              <p class="eyebrow">3D design</p>
               <h2>Someplace in Space</h2>
               <p>
                 The UFO theme gives children a setting for make-believe. A ramp improves accessibility, and open sightlines support&nbsp;supervision.
@@ -663,29 +724,43 @@
           </div>
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
-              <div class="prism-carousel" role="region" aria-roledescription="carousel" aria-label="Renders of the playground. Drag, or use the arrow keys, to move between them." tabindex="0">
-                <ul class="prism-carousel-items">
-                  <li>
-                    <img src="/assets/lake-cam--spriig--playground-concept--ramp-and-deck.webp" width="1320" height="825" alt="The wooden UFO playground render shows a ramp and slide leading to a round deck around a tree." loading="lazy" decoding="async" />
-                    <span class="main-caption">Ramp and deck</span>
-                  </li>
-                  <li>
-                    <img src="/assets/lake-cam--spriig--playground-concept--ufo-pod.webp?v=20261209" width="1272" height="800" alt="The UFO pod on splayed legs with a ladder up to it, beside the long deck with swings hanging beneath" loading="lazy" decoding="async" />
-                    <span class="main-caption">The UFO pod</span>
-                  </li>
-                  <li>
-                    <img src="/assets/lake-cam--spriig--playground-concept--pod-from-front.webp?v=20261209" width="1272" height="800" alt="Head-on view of the pod’s solid lower bowl and slatted dome, with a figure inside and a ladder between its legs" loading="lazy" decoding="async" />
-                    <span class="main-caption">The pod from the front</span>
-                  </li>
-                  <li>
-                    <img src="/assets/lake-cam--spriig--playground-concept--slide-side.webp?v=20261209" width="1272" height="800" alt="Wide view with the pod at left, the deck circling the tree trunk above swings, and the slide coming down at right" loading="lazy" decoding="async" />
-                    <span class="main-caption">The slide side</span>
-                  </li>
-                  <li>
-                    <img src="/assets/lake-cam--spriig--playground-concept--on-the-deck.webp?v=20261209" width="1272" height="800" alt="View along the railed deck toward the pod, with a telescope on a tripod and a figure standing by it" loading="lazy" decoding="async" />
-                    <span class="main-caption">On the deck</span>
-                  </li>
-                </ul>
+              <div class="cascading-slider" data-cascading-slider-wrap aria-roledescription="carousel" aria-label="Renders of the playground">
+                <div class="cascading-slider-list" data-cascading-viewport>
+                  <div class="cascading-slider-item" data-cascading-slide role="group" aria-roledescription="slide" aria-label="1 of 5">
+                    <div class="cascading-slider-item-inner">
+                      <img src="/assets/lake-cam--spriig--playground-concept--ramp-and-deck.webp" width="1320" height="825" alt="The wooden UFO playground render shows a ramp and slide leading to a round deck around a tree." loading="eager" decoding="async" draggable="false" />
+                      <div class="cascading-slider-item-content"><span class="cascading-slider-caption">Ramp and deck</span></div>
+                    </div>
+                  </div>
+                  <div class="cascading-slider-item" data-cascading-slide role="group" aria-roledescription="slide" aria-label="2 of 5">
+                    <div class="cascading-slider-item-inner">
+                      <img src="/assets/lake-cam--spriig--playground-concept--ufo-pod.webp?v=20261209" width="1272" height="800" alt="The UFO pod on splayed legs with a ladder up to it, beside the long deck with swings hanging beneath" loading="lazy" decoding="async" draggable="false" />
+                      <div class="cascading-slider-item-content"><span class="cascading-slider-caption">The UFO pod</span></div>
+                    </div>
+                  </div>
+                  <div class="cascading-slider-item" data-cascading-slide role="group" aria-roledescription="slide" aria-label="3 of 5">
+                    <div class="cascading-slider-item-inner">
+                      <img src="/assets/lake-cam--spriig--playground-concept--pod-from-front.webp?v=20261209" width="1272" height="800" alt="Head-on view of the pod’s solid lower bowl and slatted dome, with a figure inside and a ladder between its legs" loading="lazy" decoding="async" draggable="false" />
+                      <div class="cascading-slider-item-content"><span class="cascading-slider-caption">The pod from the front</span></div>
+                    </div>
+                  </div>
+                  <div class="cascading-slider-item" data-cascading-slide role="group" aria-roledescription="slide" aria-label="4 of 5">
+                    <div class="cascading-slider-item-inner">
+                      <img src="/assets/lake-cam--spriig--playground-concept--slide-side.webp?v=20261209" width="1272" height="800" alt="Wide view with the pod at left, the deck circling the tree trunk above swings, and the slide coming down at right" loading="lazy" decoding="async" draggable="false" />
+                      <div class="cascading-slider-item-content"><span class="cascading-slider-caption">The slide side</span></div>
+                    </div>
+                  </div>
+                  <div class="cascading-slider-item" data-cascading-slide role="group" aria-roledescription="slide" aria-label="5 of 5">
+                    <div class="cascading-slider-item-inner">
+                      <img src="/assets/lake-cam--spriig--playground-concept--on-the-deck.webp?v=20261209" width="1272" height="800" alt="View along the railed deck toward the pod, with a telescope on a tripod and a figure standing by it" loading="lazy" decoding="async" draggable="false" />
+                      <div class="cascading-slider-item-content"><span class="cascading-slider-caption">On the deck</span></div>
+                    </div>
+                  </div>
+                </div>
+                <nav class="cascading-slider-nav" aria-label="Move between the playground renders">
+                  <button type="button" class="cascading-slider-button" data-cascading-slider-prev aria-label="Previous render"><svg viewBox="0 0 24 24" fill="none" class="is-prev" aria-hidden="true"><path d="M14 19L21 12L14 5" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5" /><path d="M21 12H2" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5" /></svg></button>
+                  <button type="button" class="cascading-slider-button" data-cascading-slider-next aria-label="Next render"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 19L21 12L14 5" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5" /><path d="M21 12H2" stroke="currentColor" stroke-miterlimit="10" stroke-width="1.5" /></svg></button>
+                </nav>
               </div>
             </div>
           </div>
@@ -710,27 +785,29 @@
     </div>
 
     <!-- Project switcher -->
-    <div class="project-switcher-blur" aria-hidden="true"></div>
+    <nav class="section-rail" aria-label="Sections on this page"><ol></ol><span class="section-rail-label" aria-hidden="true"></span></nav>
+    <div class="project-switcher-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     <nav class="project-switcher" aria-label="Case studies">
+      <ul class="project-switcher-sections" id="project-sections"></ul>
       <div class="project-switcher-card" aria-hidden="true">
         <div class="project-switcher-picture">
           <img data-preview="prev" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/lake-cam--poba--hero-screens-product-design-ios-app.webp" alt="" loading="lazy" decoding="async" />
-          <img data-preview="next" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/lake-cam--capstone--hero.webp" alt="" loading="lazy" decoding="async" />
+          <img data-preview="next" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/lake-cam--lumat--hero-screen-product-design-mac-app.webp" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="project-switcher-text">
           <p data-preview="prev"><span class="project-switcher-card-name">Poba</span><span class="project-switcher-card-kind">iOS app</span></p>
-          <p data-preview="next"><span class="project-switcher-card-name">Capstone</span><span class="project-switcher-card-kind">Coming soon</span></p>
+          <p data-preview="next"><span class="project-switcher-card-name">Lumat</span><span class="project-switcher-card-kind">Mac app</span></p>
         </div>
       </div>
       <div class="project-switcher-bar">
         <a class="project-switcher-arrow" data-preview="prev" href="/work/poba" aria-label="Previous case study: Poba">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14.25 8H2M8.25 1.75 2 8l6.25 6.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </a>
-        <p class="project-switcher-name">Spriig</p>
-        <a class="project-switcher-arrow" data-preview="next" href="/work/capstone" aria-label="Next case study: Capstone, coming soon">
+        <button type="button" class="project-switcher-name" aria-expanded="false" aria-controls="project-sections" aria-label="Spriig: sections on this page">Spriig</button>
+        <a class="project-switcher-arrow" data-preview="next" href="/work/lumat" aria-label="Next case study: Lumat">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.75 8H14M7.75 1.75 14 8l-6.25 6.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </a>
-        <span class="project-switcher-progress" aria-hidden="true"><i></i><i></i><i></i><i class="is-current"></i><i></i></span>
+        <span class="project-switcher-progress" aria-hidden="true"><i></i><i></i><i></i><i class="is-current"></i></span>
       </div>
     </nav>
 
@@ -745,26 +822,35 @@
       //     document.getElementById("header-placeholder").innerHTML = data;
       //   });
 
-      fetch("/includes/footer-1.html")
+      fetch("/includes/footer-1.html?v=2")
         .then((response) => response.text())
         .then((data) => {
           document.getElementById("footer-placeholder").innerHTML = data;
           document.getElementById("copyright-years").textContent = new Date().getFullYear();
         });
     </script>
-    <script defer src="/js/sticky-nav.js"></script>
+    <script defer src="/js/sticky-nav.js?v=20261210b"></script>
     <script defer src="/js/mobile-nav.js"></script>
     <script defer src="/js/work-menu.js"></script>
+    <script defer src="/js/nav-toggle.js?v=20261210g"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script defer src="/js/logo-pulse.js"></script>
     <script defer src="/js/scroll-reveal.js"></script>
     <script defer src="/js/user-cursor.js"></script>
-    <script defer src="/js/project-switcher.js?v=20261209b"></script>
+    <script defer src="/js/project-switcher.js?v=20261210d"></script>
+    <script defer src="/js/section-rail.js?v=20261210c"></script>
     <script defer src="/js/cloth-background.js"></script>
     <script defer src="/js/lazy-video.js"></script>
     <script defer src="/js/playground-3d.js?v=20261208h"></script>
     <script defer src="/js/image-zoom.js?v=20261209"></script>
     <script defer src="/js/persona-deck.js"></script>
-    <script type="module" src="/js/prism-carousel.js?v=20261212"></script>
+    <script defer src="/js/cascading-slider.js?v=20261210b"></script>
+    <script defer src="/js/bouncy-tabs.js?v=20261210d"></script>
+    <script defer src="/js/palette.js?v=20261210"></script>
+    <script defer src="/js/page-transition.js?v=20261210g"></script>
+    <script defer src="/js/sticky-screens.js?v=20261210f"></script>
+    <script defer src="/js/page-scroll.js?v=20261210d"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js"></script>
+    <script defer src="/js/drawn-line.js?v=20261210b"></script>
   </body>
 </html>
