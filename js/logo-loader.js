@@ -1,9 +1,15 @@
 // Logo Stack Loader (Osmo Supply)
-// Plays once when the page opens, then hides itself.
+// Plays when the page opens, then hides itself. The first time in a visit
+// it plays at full length; coming back to Home later it plays twice as fast.
 
 function initLogoLoader() {
   const loader = document.querySelector("[data-logo-loader-init]");
   if (!loader) return;
+  let seen = false;
+  try {
+    seen = Boolean(sessionStorage.getItem("lakecam:intro"));
+    sessionStorage.setItem("lakecam:intro", "seen");
+  } catch (error) {}
 
   const bg = loader.querySelector("[data-logo-loader-bg]");
   const stack = loader.querySelector("[data-logo-loader-stack]");
@@ -79,6 +85,9 @@ function initLogoLoader() {
   }
 
   timeline.set(loader, { display: "none" });
+
+  // Already seen this visit: the same intro, just quicker
+  if (seen) timeline.timeScale(2);
 }
 
 // Initialize Logo Loader

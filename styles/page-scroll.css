@@ -1,0 +1,76 @@
+/* ------------------------------------------------------------------- */
+/* Page Scroll                                                         */
+/* A whole web page inside a screen-sized window. As you scroll past, */
+/* the page scrolls inside the window from top to bottom, so the full */
+/* design reads without a video.                                      */
+/* Needs page-scroll.js. Safely delete this file if unused.           */
+/* ------------------------------------------------------------------- */
+
+/* Spriig's website screens sit on the same near-black frame as Lumat's */
+.spriig-screen-frame {
+  padding: 2.5rem;
+  border-radius: 12px;
+  background: #0f0f0f;
+}
+
+/* The window: a desktop screen's shape, with the page running past */
+.page-scroll {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1728 / 1117;
+  border-radius: 8px;
+  background: #ffffff;
+}
+.page-scroll img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translateY(var(--page-y, 0px));
+  will-change: transform;
+}
+
+/* In a phone, the window is the phone's screen below the status bar */
+.phone-screen .page-scroll {
+  aspect-ratio: 402 / 840;
+  border-radius: 0;
+}
+
+/* Two phones side by side inside the same frame */
+.spriig-screen-frame .phone-pair {
+  padding: 0;
+  background: none;
+}
+
+/* Desktop: the phones' frame keeps the same shape as the browser
+   windows, since they all stack in one spot */
+@media (min-width: 992px) {
+  .spriig-screen-frame .phone-pair {
+    align-items: center;
+    aspect-ratio: 1728 / 1117;
+    gap: 8%;
+    border-radius: 8px;
+    background: #0f0f0f; /* covers the screens stacked under it */
+  }
+  .spriig-screen-frame .phone {
+    width: 24%;
+  }
+}
+
+/* The phone recordings after the website screens: the card runs the
+   full width, but the phones keep the size they had in a half-width card */
+.spriig-phone-video .phone-pair {
+  padding-left: max(0px, calc(50% - 20rem));
+  padding-right: max(0px, calc(50% - 20rem));
+}
+
+@media (max-width: 37.5rem) {
+  .spriig-screen-frame {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-scroll img {
+    transform: none;
+  }
+}

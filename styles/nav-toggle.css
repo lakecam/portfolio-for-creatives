@@ -1,0 +1,88 @@
+/* ------------------------------------------------------------------- */
+/* Nav Toggle                                                          */
+/* The current tab's pill slides over to the tab you pick in the top  */
+/* navbar, then that page opens. Same size, colour and glow as the    */
+/* old active tab; only now there is one pill and it moves.           */
+/* Toggle Switch (Osmo Supply), fitted to this site.                  */
+/* Needs nav-toggle.js and tab-glow.css. Safely delete if unused.     */
+/* ------------------------------------------------------------------- */
+
+@media (min-width: 37.5625rem) {
+  .work-page .hero-header .nav-branding-group[data-toggle-init] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Frosted glass behind the tabs. It sits on its own layer so the Work
+     menu inside the bar can still blur the page behind it */
+  .work-page .hero-header .nav-branding-group[data-toggle-init]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    -webkit-backdrop-filter: blur(40px) saturate(1.8); /* Heavy frost, like etched glass */
+    backdrop-filter: blur(40px) saturate(1.8);
+    pointer-events: none;
+  }
+
+  /* The tabs sit above the pill */
+  .work-page .hero-header [data-toggle-init] > .nav-branding-item {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* The links drop their own pill: the sliding one stands in for it */
+  .work-page .hero-header [data-toggle-init] a.nav-link-primary[aria-current="page"] {
+    background: none;
+    box-shadow: none;
+  }
+
+  /* The pill starts under the current page's tab before the script runs,
+     so it doesn't slide over from Home when a page opens */
+  .work-page .hero-header [data-toggle-init]:has(> li:nth-child(2) > [data-toggle-active]) {
+    --toggle-active: 1;
+  }
+  .work-page .hero-header [data-toggle-init]:has(> li:nth-child(3) > [data-toggle-active]) {
+    --toggle-active: 2;
+  }
+  /* Arriving at Work on the home page (from /#work) */
+  body:has(#work:target) .hero-header [data-toggle-init] {
+    --toggle-active: 1;
+  }
+
+  .nav-toggle-bg {
+    position: absolute;
+    top: var(--nav-pad);
+    left: var(--nav-pad);
+    z-index: 0;
+    width: var(--tab-width);
+    height: var(--tab-height);
+    border-radius: calc(var(--nav-font) * 0.8);
+    background: rgb(255 255 255 / 0.16);
+    isolation: isolate;
+    transform: translateX(calc(var(--toggle-active, 0) * 100%));
+    transition:
+      transform 0.5s cubic-bezier(0.625, 0.05, 0, 1),
+      opacity 0.2s ease;
+    pointer-events: none;
+  }
+
+  /* No current page (the 404): the pill waits until a tab is picked */
+  [data-toggle-empty] > .nav-toggle-bg {
+    opacity: 0;
+  }
+}
+
+/* Phones use the hamburger menu, which has its own current-page colour */
+@media (max-width: 37.5rem) {
+  .nav-toggle-bg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-toggle-bg {
+    transition: none;
+  }
+}

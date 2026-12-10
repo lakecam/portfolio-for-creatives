@@ -3,6 +3,8 @@
    ----------------------------------------------------------------
    A streak of light travels around the edge of the element.
    ::before is the sharp ring and ::after is a blurred copy for the glow.
+   .tab-glow shows it all the time (the current tab); .tab-glow-hover
+   only while the pointer is over it (the projects in the Work menu).
 ---------------------------------------------------------------- */
 
 @property --tab-glow-angle {
@@ -12,7 +14,9 @@
 }
 
 .tab-glow::before,
-.tab-glow::after {
+.tab-glow::after,
+.tab-glow-hover::before,
+.tab-glow-hover::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -38,7 +42,8 @@
   pointer-events: none;
 }
 
-.tab-glow::after {
+.tab-glow::after,
+.tab-glow-hover::after {
   inset: -4px;
   padding: 4px;
   filter: blur(6px);
@@ -47,6 +52,28 @@
 
 .tab-glow {
   animation: tab-glow-orbit 4.5s linear infinite;
+}
+
+/* The hover version fades in and starts circling when the pointer arrives */
+.tab-glow-hover {
+  position: relative;
+  isolation: isolate;
+}
+.tab-glow-hover::before,
+.tab-glow-hover::after {
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+@media (hover: hover) {
+  .tab-glow-hover:hover {
+    animation: tab-glow-orbit 4.5s linear infinite;
+  }
+  .tab-glow-hover:hover::before {
+    opacity: 1;
+  }
+  .tab-glow-hover:hover::after {
+    opacity: 0.85;
+  }
 }
 
 @keyframes tab-glow-orbit {

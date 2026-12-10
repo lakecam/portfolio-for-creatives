@@ -1,0 +1,222 @@
+/* ------------------------------------------------------------------- */
+/* Page Transition                                                     */
+/* Moving between case studies with the project switcher: two panels  */
+/* wipe across the page one after the other, the way the arrow points */
+/* (next from the right, previous from the left), then the second one */
+/* carries on across to show the next page.                           */
+/* Double Wipe Page Transition (Osmo Supply), fitted to this site.    */
+/* Needs page-transition.js and GSAP. Safely delete if unused.        */
+/* ------------------------------------------------------------------- */
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 45; /* Over the page and the switcher, under the navbar */
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* Both panels wait just off the side they'll come in from */
+.page-transition-panel {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 100%;
+  height: 100%;
+}
+.page-transition[data-direction="prev"] .page-transition-panel {
+  left: -100%;
+}
+/* The first panel takes the next project's colour */
+.page-transition-panel:first-child {
+  background-color: #a6c1d1;
+}
+.page-transition-panel:last-child {
+  background-color: #09090b;
+  background-image: linear-gradient(90deg, #27272a, #09090b);
+}
+
+/* On arrival the screen starts covered, until the panel moves off */
+html.is-arriving::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background-color: #09090b;
+  background-image: linear-gradient(90deg, #27272a, #09090b);
+}
+
+/* The navbar stays on top the whole time, on its dark glass bar (the
+   one it gets on scroll) so it reads over every panel colour */
+html.is-arriving .work-page .hero-header .nav-branding,
+html.is-wiping .work-page .hero-header .nav-branding {
+  margin: calc(var(--nav-pad) * -1) calc(var(--nav-pad) * -1) calc(var(--nav-pad) * -1) calc(var(--nav-height) * -0.3);
+  padding: var(--nav-pad) var(--nav-pad) var(--nav-pad) calc(var(--nav-height) * 0.3);
+}
+html.is-arriving .work-page .hero-header .nav-branding::before,
+html.is-wiping .work-page .hero-header .nav-branding::before {
+  opacity: 1;
+}
+html.is-arriving .work-page .hero-header .nav-branding-group,
+html.is-wiping .work-page .hero-header .nav-branding-group {
+  background-color: transparent;
+}
+html.is-arriving .work-page .hero-header .nav-branding-logo img,
+html.is-wiping .work-page .hero-header .nav-branding-logo img {
+  filter: brightness(0) invert(1);
+  opacity: 1;
+}
+
+/* From tablets up the logo and tabs each keep their own glass instead */
+@media (min-width: 37.5625rem) {
+  html.is-arriving .work-page .hero-header .nav-branding,
+  html.is-wiping .work-page .hero-header .nav-branding {
+    margin: 0;
+    padding: 0;
+  }
+  html.is-arriving .work-page .hero-header .nav-branding-logo::before,
+  html.is-wiping .work-page .hero-header .nav-branding-logo::before {
+    opacity: 1;
+  }
+  html.is-arriving .work-page .hero-header .nav-branding-group,
+  html.is-wiping .work-page .hero-header .nav-branding-group {
+    background-color: rgb(39 39 42 / 0.42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-arriving::after {
+    content: none;
+  }
+}
+
+/* ------------------------------------------------------------------- */
+/* Side by side, where the browser can animate between pages           */
+/* The page sinks back and slides off while the next project slides    */
+/* in beside it and comes forward; rounded corners while they move.    */
+/* Side by Side Page Transition (Osmo Supply), fitted to this site.    */
+/* page-transition.js and each page's head decide when it runs.        */
+/* ------------------------------------------------------------------- */
+
+@view-transition {
+  navigation: auto;
+}
+
+/* The navbar, switcher and section rail stay put while the pages move.
+   Named only during the switch: a named element can't blur what's behind
+   it, so the navbar's frosted glass would stop working the rest of the time */
+html[data-slide] .hero-header {
+  view-transition-name: site-nav;
+}
+html[data-slide] .project-switcher {
+  view-transition-name: project-switcher;
+}
+html[data-slide] .section-rail {
+  view-transition-name: section-rail;
+}
+
+/* The dark behind both pages while they're apart */
+::view-transition {
+  background-color: #09090b;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 1.6s;
+  animation-fill-mode: both;
+  overflow: clip;
+}
+::view-transition-old(root) {
+  animation-name: page-slide-away;
+}
+::view-transition-new(root) {
+  animation-name: page-slide-in;
+}
+html[data-slide="prev"]::view-transition-old(root) {
+  animation-name: page-slide-away-prev;
+}
+html[data-slide="prev"]::view-transition-new(root) {
+  animation-name: page-slide-in-prev;
+}
+
+/* Sinks back to 70%, then slides off */
+@keyframes page-slide-away {
+  0% {
+    transform: none;
+    clip-path: inset(0 round 0);
+    animation-timing-function: cubic-bezier(0.625, 0.05, 0, 1);
+  }
+  35% {
+    transform: scale(0.7);
+    clip-path: inset(0 round 2.15em);
+    animation-timing-function: cubic-bezier(0.625, 0.05, 0, 1);
+  }
+  75%,
+  100% {
+    transform: translateX(-110%) scale(0.7);
+    clip-path: inset(0 round 2.15em);
+  }
+}
+
+/* Slides in from the side, then comes forward */
+@keyframes page-slide-in {
+  0%,
+  35% {
+    transform: translateX(110%) scale(0.7);
+    clip-path: inset(0 round 2.15em);
+    animation-timing-function: cubic-bezier(0.625, 0.05, 0, 1);
+  }
+  75% {
+    transform: scale(0.7);
+    clip-path: inset(0 round 2.15em);
+    animation-timing-function: cubic-bezier(0.625, 0.05, 0, 1);
+  }
+  100% {
+    transform: none;
+    clip-path: inset(0 round 0);
+  }
+}
+
+/* Going back: the same, the other way */
+@keyframes page-slide-away-prev {
+  0% {
+    transform: none;
+    clip-path: inset(0 round 0);
+    animation-timing-function: cubic-bezier(0.625, 0.05, 0, 1);
+  }
+  35% {
+    transform: scale(0.7);
+    clip-path: inset(0 round 2.15em);
+    animation-timing-function: cubic-bezier(0.625, 0.05, 0, 1);
+  }
+  75%,
+  100% {
+    transform: translateX(110%) scale(0.7);
+    clip-path: inset(0 round 2.15em);
+  }
+}
+@keyframes page-slide-in-prev {
+  0%,
+  35% {
+    transform: translateX(-110%) scale(0.7);
+    clip-path: inset(0 round 2.15em);
+    animation-timing-function: cubic-bezier(0.625, 0.05, 0, 1);
+  }
+  75% {
+    transform: scale(0.7);
+    clip-path: inset(0 round 2.15em);
+    animation-timing-function: cubic-bezier(0.625, 0.05, 0, 1);
+  }
+  100% {
+    transform: none;
+    clip-path: inset(0 round 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

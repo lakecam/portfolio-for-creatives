@@ -117,13 +117,30 @@
 
 .project-switcher-name {
   flex: 1;
+  align-self: stretch;
   margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
   font-size: 14px;
   font-weight: 600;
   line-height: 16px;
   letter-spacing: -0.14px;
   text-align: center;
   white-space: nowrap;
+}
+
+.project-switcher-name:disabled {
+  cursor: default;
+}
+
+.project-switcher-name:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 20px;
 }
 
 /* One short mark per project, the current one stretched in its colour */
@@ -168,9 +185,7 @@
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.85),
     inset 0 -1px 0 rgba(255, 255, 255, 0.25),
-    0 0 0 0.5px rgba(24, 24, 27, 0.08),
-    0 8px 24px -6px rgba(24, 24, 27, 0.14),
-    0 24px 48px -16px rgba(24, 24, 27, 0.16);
+    0 0 0 0.5px rgba(24, 24, 27, 0.08);
   -webkit-backdrop-filter: blur(24px) saturate(1.8);
   backdrop-filter: blur(24px) saturate(1.8);
   pointer-events: none;
@@ -275,6 +290,85 @@
 }
 
 /* ================================================= */
+/* Sections list                                     */
+/* Hovering (or tapping) the project name opens the  */
+/* sections of the page above the pill.              */
+/* ================================================= */
+
+.project-switcher-sections {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  min-width: 100%;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(250, 250, 250, 0.9), rgba(250, 250, 250, 0.82));
+  border: 0.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 0 0 0.5px rgba(24, 24, 27, 0.08);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  translate: -50% 6px;
+  transition:
+    opacity 130ms ease-in,
+    translate 130ms ease-in,
+    visibility 0s 130ms;
+}
+
+.project-switcher.is-listing .project-switcher-sections {
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  translate: -50% 0;
+  transition:
+    opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    translate 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* The list takes the place of the preview card while it's open */
+.project-switcher.is-listing .project-switcher-card {
+  opacity: 0;
+}
+
+.project-switcher .project-switcher-sections a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 100px;
+  color: #27272a;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.project-switcher .project-switcher-sections a:focus-visible {
+  outline: 2px solid #27272a;
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-switcher .project-switcher-sections a:hover {
+    background: rgba(24, 24, 27, 0.06);
+  }
+}
+
+.project-switcher .project-switcher-sections a[aria-current] {
+  background: #27272a;
+  color: #fafafa;
+}
+
+/* ================================================= */
 /* Dark backgrounds                                  */
 /* ================================================= */
 
@@ -297,7 +391,6 @@
 .project-switcher.is-on-dark .project-switcher-card {
   background: linear-gradient(180deg, rgba(24, 24, 27, 0.72), rgba(24, 24, 27, 0.6));
   border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.4);
 }
 
 .project-switcher.is-on-dark .project-switcher-card-kind {
@@ -320,33 +413,83 @@
   outline-color: #fafafa;
 }
 
+.project-switcher.is-on-dark .project-switcher-sections {
+  background: linear-gradient(180deg, rgba(24, 24, 27, 0.8), rgba(24, 24, 27, 0.68));
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+.project-switcher.is-on-dark .project-switcher-sections a {
+  color: #e4e4e7;
+}
+
+.project-switcher.is-on-dark .project-switcher-sections a[aria-current] {
+  background: #fafafa;
+  color: #18181b;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-switcher.is-on-dark .project-switcher-sections a:hover:not([aria-current]) {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
 /* ================================================= */
-/* Soft blur around the pill                         */
+/* Progressive blur along the bottom                 */
 /* ================================================= */
 
-/* Only the patch right around the pill, fading out at the edges, with
-   no tint so dark and light pages both keep their own colour */
+/* Progressive Blur (Osmo Supply), fitted to this site. Five layers,
+   each blurring a little more and masked to a band lower down, so the
+   page softens gradually towards the bottom edge behind the pill */
 .project-switcher-blur {
   position: fixed;
-  left: 50%;
+  left: 0;
   bottom: 0;
   z-index: 39;
-  width: 320px;
-  height: 104px;
-  translate: -50% 0;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent);
-  mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  width: 100%;
+  height: 10em; /* Shallow, so only the last strip of the page softens */
+  overflow: hidden;
+  isolation: isolate;
+  contain: paint;
+  transform: translateZ(0);
+  transform-style: preserve-3d;
   pointer-events: none;
   transition: opacity 200ms ease-out;
 }
-
-/* Desktop: follows the pill down, so it stays centred on it */
-@media (min-width: 992px) {
-  .project-switcher-blur {
-    bottom: -8px;
-  }
+.project-switcher-blur span {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.project-switcher-blur span:nth-child(1) {
+  -webkit-backdrop-filter: blur(0.05em);
+  backdrop-filter: blur(0.05em);
+  -webkit-mask: linear-gradient(#0000 50%, #000 62.5% 75%, #0000 87.5%);
+  mask: linear-gradient(#0000 50%, #000 62.5% 75%, #0000 87.5%);
+}
+.project-switcher-blur span:nth-child(2) {
+  -webkit-backdrop-filter: blur(0.1em);
+  backdrop-filter: blur(0.1em);
+  -webkit-mask: linear-gradient(#0000 62.5%, #000 75% 87.5%, #0000 100%);
+  mask: linear-gradient(#0000 62.5%, #000 75% 87.5%, #0000 100%);
+}
+.project-switcher-blur span:nth-child(3) {
+  -webkit-backdrop-filter: blur(0.2em);
+  backdrop-filter: blur(0.2em);
+  -webkit-mask: linear-gradient(#0000 75%, #000 87.5% 100%);
+  mask: linear-gradient(#0000 75%, #000 87.5% 100%);
+}
+.project-switcher-blur span:nth-child(4) {
+  -webkit-backdrop-filter: blur(0.375em);
+  backdrop-filter: blur(0.375em);
+  -webkit-mask: linear-gradient(#0000 82%, #000 92% 100%);
+  mask: linear-gradient(#0000 82%, #000 92% 100%);
+}
+.project-switcher-blur span:nth-child(5) {
+  -webkit-backdrop-filter: blur(0.75em);
+  backdrop-filter: blur(0.75em);
+  -webkit-mask: linear-gradient(#0000 88%, #000 100%);
+  mask: linear-gradient(#0000 88%, #000 100%);
 }
 
 .js .project-switcher-blur:not(.is-shown) {
@@ -361,3 +504,4 @@
     animation: none;
   }
 }
+

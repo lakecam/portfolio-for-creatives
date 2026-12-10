@@ -3,6 +3,8 @@
    ----------------------------------------------------------------
    The pill at the bottom of each case study. Hovering an arrow (or
    tabbing to it) shows a preview of that project above the pill.
+   Hovering the project name (or tapping it) lists the sections of
+   the page instead, with the one being read marked.
 
    The pill only shows once the project details at the top have
    scrolled clear of it, so it never sits on them, and it hides
@@ -27,8 +29,11 @@ if (switcher) {
   // Preview card                                      //
   // ================================================= //
 
+  // The preview belongs to the arrows, so hovering one closes the
+  // sections list straight away instead of waiting behind it
   function openPreview(which) {
     clearTimeout(closeTimer);
+    if (switcher.classList.contains("is-listing")) closeList();
     switcher.dataset.preview = which;
     switcher.classList.add("is-open");
   }
@@ -58,9 +63,127 @@ if (switcher) {
     });
   });
 
-  // Esc closes the card, left and right arrow keys follow the links
+  // ================================================= //
+  // Sections list                                     //
+  // ================================================= //
+
+  // Built from the eyebrow at the top of each section
+  const nameButton = switcher.querySelector(".project-switcher-name");
+  const list = switcher.querySelector(".project-switcher-sections");
+  // A run of sections under the same eyebrow (Spriig's two 3D design
+  // sections) gets one entry, pointing at the first of them
+  const sections = [...document.querySelectorAll("main section")]
+    .filter((section) => section.querySelector(".eyebrow"))
+    .filter((section, i, all) => {
+      const name = (s) => s.querySelector(".eyebrow").textContent.trim().toLowerCase();
+      return i === 0 || name(section) !== name(all[i - 1]);
+    });
+  // Section names read in title case here, whatever case the eyebrow uses
+  const small = ["a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to"];
+  const titleCase = (text) =>
+    text
+      .toLowerCase()
+      .split(" ")
+      .map((word, i) => (i > 0 && small.includes(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)))
+      .join(" ");
+
+  const links = sections.map((section) => {
+    const eyebrow = section.querySelector(".eyebrow").textContent.trim();
+    const label = titleCase(eyebrow);
+    if (!section.id) section.id = eyebrow.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = "#" + section.id;
+    link.textContent = label;
+    item.append(link);
+    list.append(item);
+    return link;
+  });
+
+  // On wide screens the section rail does this job instead
+  const railShows = window.matchMedia("(min-width: 1280px)");
+  const hasRail = Boolean(document.querySelector(".section-rail"));
+
+  function useRail() {
+    nameButton.disabled = hasRail && railShows.matches;
+  }
+  railShows.addEventListener("change", useRail);
+  useRail();
+
+  let listTimer;
+
+  function openList() {
+    if (nameButton.disabled) return;
+    clearTimeout(listTimer);
+    closePreview();
+    switcher.classList.add("is-listing");
+    nameButton.setAttribute("aria-expanded", "true");
+  }
+
+  function closeList() {
+    clearTimeout(listTimer);
+    switcher.classList.remove("is-listing");
+    nameButton.setAttribute("aria-expanded", "false");
+  }
+
+  const isListing = () => switcher.classList.contains("is-listing");
+
+  // The section whose top has passed the middle of the screen
+  function markCurrent() {
+    let current = -1;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top < window.innerHeight * 0.45) current = i;
+    });
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  nameButton.addEventListener("click", () => {
+    if (canHover.matches) openList();
+    else if (isListing()) closeList();
+    else openList();
+  });
+
+  // The list stays open while the pointer is on the name or the list
+  [nameButton, list].forEach((el) => {
+    el.addEventListener("pointerenter", () => {
+      if (canHover.matches) openList();
+    });
+    el.addEventListener("pointerleave", () => {
+      if (canHover.matches) listTimer = setTimeout(closeList, 120);
+    });
+  });
+
+  links.forEach((link) => link.addEventListener("click", closeList));
+
+  // Tapping anywhere else closes it
+  document.addEventListener("click", (event) => {
+    if (isListing() && !switcher.contains(event.target)) closeList();
+  });
+
+  switcher.addEventListener("focusout", (event) => {
+    if (!switcher.contains(event.relatedTarget)) closeList();
+  });
+
+  // Esc closes either one, left and right arrow keys follow the links,
+  // up and down move through the sections list
   switcher.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closePreview();
+    if (event.key === "Escape") {
+      if (isListing()) nameButton.focus();
+      closeList();
+      closePreview();
+    }
+    if (isListing() && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+      event.preventDefault();
+      const at = links.indexOf(document.activeElement);
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      const next = at === -1 ? (step === 1 ? 0 : links.length - 1) : (at + step + links.length) % links.length;
+      links[next].focus();
+      return;
+    }
+    if (list.contains(event.target)) return;
     if (event.key === "ArrowLeft") arrows[0].click();
     if (event.key === "ArrowRight") arrows[1].click();
   });
@@ -114,7 +237,11 @@ if (switcher) {
 
     // While hidden it can't be reached with the keyboard either
     switcher.inert = !shown;
-    if (!shown) closePreview();
+    if (!shown) {
+      closePreview();
+      closeList();
+    }
+    markCurrent();
   }
 
   window.addEventListener("scroll", update, { passive: true });
