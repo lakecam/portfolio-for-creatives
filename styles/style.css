@@ -655,7 +655,7 @@ a:hover {
 }
 
 /* Focus — when a link is focused (keyboard navigation) */
-a:focus {
+a:focus-visible {
   outline: 2px solid var(--color-accent-primary);
   outline-offset: 2px;
 }
@@ -6056,7 +6056,7 @@ That’s a wrap, class! 🧑‍🎓✨
   letter-spacing: 0.05em;
 }
 .project-page.project-spriig .spriig-phone-video .figure-card-text {
-  color: #8b8b94;
+  color: #90909a;
   font-size: 0.875rem;
   line-height: 1.5;
 }
