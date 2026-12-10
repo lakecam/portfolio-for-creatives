@@ -140,38 +140,51 @@
     };
     whileNear(list, pick);
 
-    // While a live scene's step plays, the page waits just before the
-    // next caption would take over (or, on the last step, before the
-    // screen would scroll away), so no step is skipped
+    // While a live scene's step plays, the page holds where the step
+    // began, so no step is skipped and the screen never scrolls away
+    // mid-step. The scrolling still counts: it runs the yellow line on
     if (story) {
-      const stage = list.querySelector(".story-player-stage");
-      const wouldLeave = (distance) => {
-        if (!desktop.matches || distance <= 0 || !(list.busyUntil > performance.now())) return false;
-        const box = list.getBoundingClientRect();
-        if (box.top >= 0) return false;
+      const left = () => {
+        if (!desktop.matches || shown < 0) return Infinity;
+        if (list.getBoundingClientRect().top > window.innerHeight) return Infinity;
+        // While a step plays, the page stays where that step began
+        if (list.busyUntil > performance.now()) return captions[shown].getBoundingClientRect().top - hold + 1;
+        // Otherwise it can go as far as the next step, which then starts
         const next = captions[shown + 1];
-        if (next) return next.getBoundingClientRect().top - distance <= hold + 1;
-        return box.bottom - distance < stage.getBoundingClientRect().bottom + 1;
+        return next ? next.getBoundingClientRect().top - hold + 2 : Infinity;
       };
-      // While it waits, the scroll still runs the yellow line on down
-      const holdBack = (event, distance) => {
-        event.preventDefault();
+      const room = (distance) => (distance <= 0 ? distance : Math.min(distance, Math.max(0, left())));
+      const keepUp = (distance) => {
         list.held = (list.held || 0) + distance;
         list.dispatchEvent(new CustomEvent("held", { bubbles: true }));
       };
+      // A fast swipe can't always be stopped, so anything past the limit
+      // is put back straight away and counted towards the line instead
       window.addEventListener(
-        "wheel",
-        (event) => {
-          if (wouldLeave(event.deltaY)) holdBack(event, event.deltaY);
+        "scroll",
+        () => {
+          const over = -left();
+          if (over > 1) {
+            window.scrollBy({ top: -over, behavior: "instant" });
+            keepUp(over);
+          }
         },
-        { passive: false }
+        { passive: true }
       );
+      // Scrolls as far as it may; the rest still runs the yellow line on down
+      const scroll = (event, distance) => {
+        const allowed = room(distance);
+        if (allowed >= distance) return;
+        event.preventDefault();
+        if (allowed > 0) window.scrollBy({ top: allowed, behavior: "instant" });
+        keepUp(distance - allowed);
+      };
+      window.addEventListener("wheel", (event) => scroll(event, event.deltaY), { passive: false });
       const keys = { ArrowDown: 40, PageDown: 0.9, " ": 0.9, End: 1e6 }; // Roughly how far each key scrolls
       window.addEventListener("keydown", (event) => {
         if (!(event.key in keys) || event.shiftKey || event.target.closest("input, textarea, select, [contenteditable]")) return;
         const step = keys[event.key];
-        const distance = step > 1 ? step : step * window.innerHeight;
-        if (wouldLeave(distance)) holdBack(event, Math.min(distance, 400));
+        scroll(event, step > 1 ? step : step * window.innerHeight);
       });
     }
   });
