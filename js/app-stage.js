@@ -79,31 +79,19 @@
       animate(cursor, { scale: [1, 0.9, 1] }, { duration: 0.4, ease: "easeInOut" });
     };
 
-    // Plays the steps as their captions become current. Each step says
-    // how long it plays, and Sticky Screens waits that long before the next
-    tools.play = (steps, seconds) => {
+    // Plays the steps as their captions become current
+    tools.play = (steps) => {
       let current = -1;
       const go = (index) => {
         if (!steps[index] || index === current) return;
         current = index;
         tools.stop();
         steps[index]();
-        if (!reduced) list.busyUntil = performance.now() + seconds[index] * 1000;
       };
       // Start on whichever step is current already (the page may load part-way down)
       const start = [...list.querySelectorAll(".story-player-caption")].findIndex((c) => c.classList.contains("is-current"));
       go(Math.max(0, start));
       list.addEventListener("screenchange", (event) => go(event.detail.index));
-      // The step starts over once most of the stage comes into view, so it isn't missed
-      new IntersectionObserver(
-        (entries) => {
-          if (!entries[0].isIntersecting) return;
-          const step = current;
-          current = -1;
-          go(step);
-        },
-        { threshold: 0.6 }
-      ).observe(scene.parentElement);
     };
     return tools;
   };
@@ -190,7 +178,7 @@
           run(toast, { opacity: 1, y: 0 }, { duration: 0 });
         }
       },
-    ], [2.4, 2.6, 4.4]);
+    ]);
   });
 
   document.querySelectorAll('.app-stage[data-scene="retrieve"]').forEach((stage) => {
@@ -287,6 +275,6 @@
         later(at + SETTINGS.beat * 3, () => moveCursor(700, 810));
         later(at + SETTINGS.beat * 3 + SETTINGS.glide - 0.1, () => run(actionLit, { opacity: 1 }, light));
       },
-    ], [4.2, 2.4, 4.6]);
+    ]);
   });
 })();

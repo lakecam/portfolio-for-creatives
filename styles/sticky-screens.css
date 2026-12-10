@@ -101,10 +101,6 @@
   .story-player.sticky-screens figcaption > .story-player-caption[hidden] {
     display: flex;
   }
-  /* The live scenes take a few seconds to play, so each step gets more scroll */
-  .story-player.sticky-screens figcaption > .story-player-caption {
-    min-height: 100vh;
-  }
 
   /* The card captions keep the same inset as the story players, so
      their dots sit on the line and their words under the step heading */
@@ -270,11 +266,9 @@
   /* The frame stays in view while its captions scroll past */
   /* A little room under the last caption, so it and the last screen
      hold for a moment before the section scrolls on */
-  .section-container.sticky-screens > .section-item:last-of-type figcaption {
-    min-height: calc(70vh + 85vh);
-  }
+  .section-container.sticky-screens > .section-item:last-of-type figcaption,
   .story-player.sticky-screens .story-player-caption:last-of-type {
-    min-height: calc(100vh + 85vh);
+    min-height: calc(70vh + 85vh);
   }
 
   .sticky-screens :is(.monty-screen-frame, .lumat-screen-frame, .spriig-screen-frame) {
