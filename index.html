@@ -22,15 +22,18 @@
     <meta property="og:image:alt" content="The Lake Cam wordmark in black on bright green" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css" />
-    <link rel="preload" href="/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Allo-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./styles/primitive.css" />
     <link rel="stylesheet" href="./styles/button-045.css" />
-    <link rel="stylesheet" href="./styles/style.css?v=20261232h" />
+    <link rel="stylesheet" href="./styles/style.css?v=20261248mt" />
     <link rel="stylesheet" href="./styles/work-menu.css" />
     <link rel="stylesheet" href="./styles/mobile-nav.css" />
     <link rel="stylesheet" href="./styles/hero-shader.css" />
-    <link rel="stylesheet" href="./styles/tab-glow.css" />
-    <link rel="stylesheet" href="./styles/logo-loader.css" />
+    <link rel="stylesheet" href="./styles/tab-glow.css?v=20261210" />
+    <link rel="stylesheet" href="./styles/nav-toggle.css?v=20261210g" />
+    <link rel="stylesheet" href="./styles/logo-loader.css?v=20261210b" />
+    <link rel="stylesheet" href="./styles/font-weight-hover.css" />
+    <link rel="preload" href="/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./styles/shape-grid.css" />
 
     <script type="application/ld+json">
@@ -85,58 +88,52 @@
           </button>
         </li>
         <li class="nav-branding-item">
-          <ul class="nav-branding-group" id="nav-menu">
+          <ul class="nav-branding-group" id="nav-menu" data-toggle-init>
             <li class="nav-branding-item">
-              <a href="/" class="nav-link-primary tab-glow" aria-current="page"
+              <a href="/" class="nav-link-primary" data-toggle-btn data-toggle-active aria-current="page"
                 >Home</a
               >
             </li>
             <li class="nav-branding-item work-menu-item">
-              <a href="#work" class="nav-link-primary">Work</a>
+              <a href="#work" class="nav-link-primary" data-toggle-btn>Work</a>
               <!-- Projects under Work, see js/work-menu.js -->
               <div class="work-menu">
                 <ul class="work-menu-list" aria-label="Projects">
                   <li>
-                    <a href="/work/lumat" class="work-menu-link">
+                    <a href="/work/lumat" class="work-menu-link tab-glow-hover">
                       <img class="work-menu-picture" src="/assets/lake-cam--lumat--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Lumat</span>
                       <span class="work-menu-kind">Mac app</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/work/monty" class="work-menu-link">
+                    <a href="/work/monty" class="work-menu-link tab-glow-hover">
                       <img class="work-menu-picture" src="/assets/lake-cam--monty--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Monty</span>
                       <span class="work-menu-kind">Mac app</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/work/poba" class="work-menu-link">
+                    <a href="/work/poba" class="work-menu-link tab-glow-hover">
                       <img class="work-menu-picture" src="/assets/lake-cam--poba--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Poba</span>
                       <span class="work-menu-kind">iOS app</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/work/spriig" class="work-menu-link">
+                    <a href="/work/spriig" class="work-menu-link tab-glow-hover">
                       <img class="work-menu-picture" src="/assets/lake-cam--spriig--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Spriig</span>
                       <span class="work-menu-kind">Web and 3D</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/work/capstone" class="work-menu-link">
-                      <img class="work-menu-picture" src="/assets/lake-cam--capstone--menu-thumb.webp" width="168" height="112" alt="" />
-                      <span>Capstone</span>
-                      <span class="work-menu-kind">Coming soon</span>
                     </a>
                   </li>
                 </ul>
               </div>
             </li>
             <li class="nav-branding-item">
-              <a href="/about" class="nav-link-primary">About</a>
+              <a href="/about" class="nav-link-primary" data-toggle-btn>About</a>
             </li>
+            <li class="nav-toggle-bg tab-glow" aria-hidden="true"></li>
           </ul>
         </li>
       </ul>
@@ -146,7 +143,7 @@
     <section class="hero gradient-animation">
       <canvas class="hero-shader" aria-hidden="true"></canvas>
       <div class="hero-headline-wrapper">
-        <h1 class="hero-headline">
+        <h1 class="hero-headline" data-font-weight-hover data-min="400" data-max="800" data-range="300">
           Lake Cam is a product designer and design engineer in Vancouver
         </h1>
       </div>
@@ -316,7 +313,7 @@
       //     document.getElementById("header-placeholder").innerHTML = data;
       //   });
 
-      fetch("/includes/footer-1.html")
+      fetch("/includes/footer-1.html?v=2")
         .then((response) => response.text())
         .then((data) => {
           document.getElementById("footer-placeholder").innerHTML = data;
@@ -344,15 +341,18 @@
       src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"
     ></script>
     <script defer src="./js/button-045.js"></script>
-    <script defer src="./js/logo-loader.js"></script>
+    <script defer src="./js/logo-loader.js?v=20261210b"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
+    <script defer src="./js/font-weight-hover.js"></script>
     <script>
       // The shader library is a big download, so it waits until the page has loaded
       window.addEventListener("load", () => import("./js/hero-shader.js"));
     </script>
 
-    <script defer src="/js/sticky-nav.js"></script>
+    <script defer src="/js/sticky-nav.js?v=20261210b"></script>
     <script defer src="/js/mobile-nav.js"></script>
     <script defer src="/js/work-menu.js"></script>
+    <script defer src="/js/nav-toggle.js?v=20261210g"></script>
     <script defer src="/js/shape-grid.js"></script>
     <script defer src="./js/logo-pulse.js"></script>
   </body>

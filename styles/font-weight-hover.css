@@ -1,0 +1,21 @@
+/* ------------------------------------------------------------------- */
+/* Font Weight Hover                                                   */
+/* The home hero headline in Allo Variable: each letter gets heavier   */
+/* the closer the cursor is. Variable Font Weight Hover (Osmo Supply), */
+/* fitted to this site. Needs font-weight-hover.js. Safely delete     */
+/* this file if unused.                                                */
+/* ------------------------------------------------------------------- */
+
+/* Allo by Josh Puckett (SIL Open Font License, see fonts/Allo-OFL.txt).
+   The variable cut, so each letter's weight can change smoothly */
+@font-face {
+  font-family: "Allo Variable";
+  src: url("../fonts/AlloVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.hero-headline[data-font-weight-hover] {
+  font-family: "Allo Variable", var(--font-hero);
+}

@@ -86,8 +86,17 @@
 }
 
 .error-home-link .button-045__inner {
+  gap: .5em;
   padding: .5rem 1rem;
   background: var(--neutral-950); /* Stays readable when letters pile up behind it */
+}
+
+/* Small house on the left of the label */
+.error-home-icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  margin-top: -0.1em;
 }
 
 .canvas-matter {
@@ -161,10 +170,4 @@
   letter-spacing: -0.04em;
   color: var(--pink-400);
   text-wrap: balance;
-}
-
-.capstone-note {
-  margin: 1.5rem 0 0;
-  font-size: 1.125rem;
-  color: var(--neutral-400);
 }

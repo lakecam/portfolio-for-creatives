@@ -526,6 +526,21 @@ th {
   line-height: 1.7;
 }
 
+/* Links that open another site get a small arrow after the name */
+.external-link-icon {
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.2em;
+  vertical-align: 0.05em;
+  transition: translate 150ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .external-link:hover .external-link-icon {
+    translate: 1.5px -1.5px;
+  }
+}
+
 @media (min-width: 992px) {
   /* The subtitle beside the title starts on the same top edge */
   .project-title + .project-description {
@@ -549,10 +564,16 @@ th {
   font-weight: 600;
 }
 
-/* Case study section headings: eyebrow, title, then the description */
+/* Case study section headings: eyebrow, title, then the description,
+   40px from the heading to the first letters below it (24px on phones) */
 .project-page p.eyebrow + h2 {
   margin-top: 1.5rem;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 37.5rem) {
+  .project-page p.eyebrow + h2 {
+    margin-bottom: 1.125rem;
+  }
 }
 
 /* ✨ Highlighted text — great for emphasis */
@@ -924,8 +945,115 @@ a.nav-link-primary:hover {
   opacity: 1;
 }
 
+/* Over dark sections the white text reads on its own, so the backing
+   turns to a light, mostly see-through glass. js/sticky-nav.js adds .is-on-dark */
+.work-page .hero-header.is-on-dark .nav-branding::before {
+  background-color: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.12);
+  transition:
+    opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 .work-page .hero-header.is-scrolled .nav-branding-group {
   background-color: transparent;
+}
+
+/* From tablets up the bar splits in two: once the page scrolls, the logo
+   gets its own glass chip and the tabs keep their own glass pill, instead
+   of one long bar between them. Phones keep the single bar (mobile-nav.css) */
+@media (min-width: 37.5625rem) {
+  .work-page .hero-header.is-scrolled .nav-branding {
+    margin: 0;
+    padding: 0;
+  }
+
+  .work-page .nav-branding::before {
+    content: none;
+  }
+
+  .work-page .nav-branding .nav-branding-logo {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* The chip is as tall as the tab pill and centred on the logo */
+  .work-page .nav-branding-logo::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: calc(var(--nav-height) * -0.3);
+    left: calc(var(--nav-height) * -0.3);
+    z-index: -1;
+    height: var(--nav-height);
+    translate: 0 -50%;
+    border-radius: var(--nav-font);
+    background-color: rgb(39 39 42 / 0.42);
+    box-shadow:
+      inset 0 0 0 0.5px rgb(255 255 255 / 0.22),
+      inset 0 1px 0 rgb(255 255 255 / 0.18);
+    -webkit-backdrop-filter: blur(40px) saturate(1.8);
+    backdrop-filter: blur(40px) saturate(1.8);
+    opacity: 0;
+    transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    pointer-events: none;
+  }
+
+  .work-page .hero-header.is-scrolled .nav-branding-logo::before {
+    opacity: 1;
+  }
+
+  /* Over light pages: frosted, glossy glass rather than a dark slab. The
+     frost is the blur behind it (nav-toggle.css); the gloss is a sheen
+     fading down from a bright top edge */
+  .work-page .hero-header.is-scrolled .nav-branding-group {
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.04) 55%, rgb(255 255 255 / 0.08)),
+      rgb(39 39 42 / 0.36);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      inset 0 0 0 0.5px rgb(255 255 255 / 0.3),
+      inset 0 -1px 0 rgb(255 255 255 / 0.1);
+  }
+
+  /* Over dark sections both turn to the light, see-through glass */
+  .work-page .hero-header.is-on-dark .nav-branding-logo::before,
+  .work-page .hero-header.is-scrolled.is-on-dark .nav-branding-group {
+    background-color: rgb(255 255 255 / 0.06);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.12);
+  }
+}
+
+/* Where the browser can link an animation to scrolling, the logo doesn't
+   follow the page down at all: it stays where it is at the top and scrolls
+   away with the hero, so only the tab pill stays pinned. (Elsewhere it
+   keeps its pinned glass chip, above.) */
+@media (min-width: 37.5625rem) {
+  @supports (animation-timeline: scroll()) {
+    .work-page .nav-branding .nav-branding-logo {
+      animation: logo-scroll-away linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 12rem;
+    }
+
+    .work-page .nav-branding-logo::before {
+      content: none;
+    }
+
+    /* It keeps the colour it has on the hero */
+    .work-page .hero-header.is-scrolled .nav-branding-logo img {
+      filter: none;
+      opacity: 0.8;
+    }
+  }
+}
+
+/* Moves up exactly as far as the page scrolls */
+@keyframes logo-scroll-away {
+  to {
+    translate: 0 -12rem;
+    visibility: hidden; /* Out of sight, it can't be tabbed to either */
+  }
 }
 
 /* On the dark bar the logo is always solid white, whether the page
@@ -1190,8 +1318,80 @@ a.nav-link-primary:hover {
 /* Allo by Josh Puckett (SIL Open Font License, see fonts/Allo-OFL.txt) */
 @font-face {
   font-family: "Allo";
-  src: url("../fonts/AlloVariable.woff2") format("woff2");
-  font-weight: 100 900;
+  src: url("../fonts/Allo-Thin.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("../fonts/Allo-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("../fonts/Allo-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("../fonts/Allo-Oblique.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("../fonts/Allo-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("../fonts/Allo-MediumOblique.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("../fonts/Allo-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("../fonts/Allo-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("../fonts/Allo-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("../fonts/Allo-Black.woff2") format("woff2");
+  font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
@@ -1320,6 +1520,7 @@ a.nav-link-primary:hover {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  text-box: trim-both cap alphabetic; /* Pill hugs the capitals, as in the design */
 }
 /* On phones the tile is short, so the sign gets smaller and comes down
    off the top edge */
@@ -1327,7 +1528,6 @@ a.nav-link-primary:hover {
   .capstone-tile-label {
     top: 13%;
     padding: 0.3125rem 0.875rem;
-    line-height: 1.2;
   }
 }
 
@@ -1407,6 +1607,14 @@ a.nav-link-primary:hover {
   color: var(--color-text-work-ink);
 }
 
+/* Title trimmed to its letters, 32px above the category, as in the design */
+@supports (text-box: trim-both cap alphabetic) {
+  .work-project-title {
+    margin-bottom: 2rem;
+    text-box: trim-both cap alphabetic;
+  }
+}
+
 .work-project-date {
   margin: 0;
   font-family: var(--font-hero);
@@ -1443,7 +1651,6 @@ a.nav-link-primary:hover {
   font-family: var(--font-hero);
   font-size: 1rem;
   font-weight: 700;
-  font-variation-settings: "opsz" 32; /* Display cut */
   letter-spacing: -0.01em;
   color: var(--btn-ink);
 }
@@ -1521,6 +1728,22 @@ a.nav-link-primary:hover {
   .work-project-body {
     padding-inline: 0;
   }
+
+  /* Stacked, the text is trimmed to its letters, as in the design:
+     16px from the title to the category */
+  .work-project-meta {
+    padding-bottom: 2px;
+  }
+  .work-project-title {
+    margin-bottom: 16px;
+  }
+  @supports (text-box: trim-both cap alphabetic) {
+    .work-project-title,
+    .work-project-date,
+    .work-project-summary {
+      text-box: trim-both cap alphabetic;
+    }
+  }
 }
 
 /* Phones: the heading drops below the A, and the first image goes full width */
@@ -1531,7 +1754,6 @@ a.nav-link-primary:hover {
 
   .work-section-heading {
     margin-bottom: 0.5rem;
-    text-box: normal;
   }
 }
 
@@ -1688,6 +1910,25 @@ a.nav-link-primary:hover {
   height: auto;
 }
 
+/* The photos: the portrait in front with one pet peeking out behind it,
+   placed as % of the box (--x, --y, --w). Each one can be dragged */
+.about-image {
+  aspect-ratio: 1163 / 1305;
+}
+.about-image .about-photo {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  max-width: none;
+  animation: none; /* Photos stay put until they're picked up */
+}
+@media (hover: hover) {
+  .about-image .about-photo:hover {
+    animation: none;
+  }
+}
+
 /* Beanie floats over the top corner of the photos */
 .about-image .about-beanie {
   position: absolute;
@@ -1696,12 +1937,51 @@ a.nav-link-primary:hover {
   width: 49.2%;
 }
 
-/* Hibiscus sits on the opposite corner */
-.about-image .about-hibiscus {
+/* The die sits on the opposite corner (shake it to roll, see dice-roll.js).
+   Its canvas is bigger than the die so the corners never get cut off */
+.about-image .about-die {
   position: absolute;
-  bottom: -4%;
-  left: -9%;
-  width: 30%;
+  bottom: -5.8%;
+  left: -9.25%;
+  width: 32.5%;
+}
+
+/* The other pet photos are scattered around the page in different sizes,
+   on the corners of the cards and along the shelf. They drag like the
+   other objects (about-float.js), but don't float */
+.about-pet {
+  position: absolute;
+  z-index: 2;
+  max-width: none;
+  height: auto;
+  animation: none;
+}
+@media (hover: hover) {
+  .about-pet:hover {
+    animation: none;
+  }
+}
+.about-grid-experience,
+.about-grid-education {
+  position: relative;
+}
+.about-pet-experience {
+  top: -7.25rem;
+  right: -2rem;
+  width: 10.5rem;
+}
+.about-pet-education {
+  top: -6.25rem;
+  right: -1.25rem;
+  width: 10rem;
+}
+/* Below 1400px there isn't room above the cards for a photo this size
+   without touching text, so the two corner photos only show on wide screens */
+@media (max-width: 1399px) {
+  .about-pet-experience,
+  .about-pet-education {
+    display: none;
+  }
 }
 
 /* Long words can't push the page wider */
@@ -1713,13 +1993,13 @@ a.nav-link-primary:hover {
 
 /* Courses stacks under Education in the same column */
 .about-panel + .about-panel {
-  margin-top: 1rem;
+  margin-top: 1.5rem;
 }
 
 /* Card behind each block of text */
 .about-panel {
   overflow: hidden; /* Keeps the glows inside the card */
-  padding: 2rem;
+  padding: 1rem; /* Tight sides, so the title lines up with the cards */
   border: 1px solid rgb(113 113 123 / 0.25);
   border-radius: 16px;
   background: var(--neutral-800);
@@ -1727,12 +2007,15 @@ a.nav-link-primary:hover {
   font-family: var(--font-hero);
 }
 
-/* Each card has its own colour: title, the line beside each item, and a glow */
+/* Each card has its own colour: title, the line beside each item, and a glow.
+   A half-strength coat of the card colour sits over the big glows to soften
+   them; the small one in Education's corner stays above it */
 
 .about-panel-experience {
   --panel-title: var(--amber-200);
-  --panel-line: var(--amber-200);
+  --panel-line: var(--amber-300);
   background:
+    linear-gradient(rgb(39 39 42 / 0.5) 0 0),
     url("/assets/lake-cam--about--glow-yellow.webp") right -168px top 8px / 400px no-repeat,
     url("/assets/lake-cam--about--glow-yellow.webp") left 80px bottom 200px / 400px no-repeat,
     url("/assets/lake-cam--about--glow-yellow.webp") left -120px bottom -128px / 400px no-repeat,
@@ -1743,22 +2026,24 @@ a.nav-link-primary:hover {
   --panel-title: var(--cyan-300);
   --panel-line: var(--cyan-400);
   background:
-    url("/assets/lake-cam--about--glow-cyan.webp") right -40px top -56px / 216px no-repeat,
     url("/assets/lake-cam--about--glow-cyan.webp") left -24px bottom -32px / 152px no-repeat,
+    linear-gradient(rgb(39 39 42 / 0.5) 0 0),
+    url("/assets/lake-cam--about--glow-cyan.webp") right -40px top -56px / 216px no-repeat,
     var(--neutral-800);
 }
 
 .about-panel-courses {
-  --panel-title: var(--pink-300);
+  --panel-title: var(--violet-400); /* The same purple as its lines and glow */
   --panel-line: var(--violet-400);
   background:
+    linear-gradient(rgb(39 39 42 / 0.5) 0 0),
     url("/assets/lake-cam--about--glow-purple.webp") right -56px top -16px / 376px no-repeat,
     var(--neutral-800);
 }
 
 .about-panel h1,
 .about-panel h2 {
-  margin: 0 0 2rem;
+  margin: 0 0 1.25rem;
   font-family: var(--font-hero);
   font-size: 2rem;
   font-weight: 800;
@@ -1768,36 +2053,15 @@ a.nav-link-primary:hover {
   color: var(--panel-title, var(--neutral-50));
 }
 
-/* Card titles are trimmed to the letters, so the space above and below
-   them matches the design (phones keep the full line, see below) */
-@supports (text-box: trim-both cap alphabetic) {
-  .about-panel h2 {
-    text-box: trim-both cap alphabetic;
-  }
-}
-
-/* Courses title and the education and course cards use the display cut */
+/* The Courses title sits a little tighter */
 .about-panel-courses h2 {
   letter-spacing: -0.01em;
-  font-variation-settings: "opsz" 32;
 }
 
-.about-panel-education .resume-item,
-.about-panel-courses .resume-item {
-  font-variation-settings: "opsz" 32;
-}
-
-/* No description under these, so the line runs nearly the full height
-   and the school sits a little lower */
-.about-panel-education .resume-item::before,
-.about-panel-courses .resume-item::before {
-  top: 1rem;
-  bottom: 1rem;
-}
-
+/* No description under these, so the school name sits a little lower */
 .about-panel-education .resume-place,
 .about-panel-courses .resume-place {
-  margin-top: 0.5rem;
+  margin-top: 1.25rem;
 }
 
 /* Intro beside the photo: a hand-lettered line, then the bio */
@@ -1807,7 +2071,7 @@ a.nav-link-primary:hover {
 }
 
 .about-intro h1 {
-  margin: 0 0 1.5rem;
+  margin: 0 0 2.5rem;
   font-family: "Dai Viet", cursive;
   font-size: 1.625rem;
   font-weight: 400;
@@ -1829,13 +2093,17 @@ a.nav-link-primary:hover {
   font-weight: 500;
 }
 
-@media (max-width: 37.5rem) {
-  .about-panel h2 {
-    text-box: normal;
+/* The intro is trimmed to its letters, so the gaps match the design */
+@supports (text-box: trim-both cap alphabetic) {
+  .about-intro h1,
+  .about-intro p {
+    text-box: trim-both cap alphabetic;
   }
+}
 
+@media (max-width: 37.5rem) {
   .about-intro h1 {
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
   }
 
   .about-intro p {
@@ -1845,29 +2113,37 @@ a.nav-link-primary:hover {
   .about-intro p + p {
     margin-top: 1.5rem;
   }
+
+  /* 48px down to Experience */
+  .about-grid-text {
+    margin-bottom: 1.5rem;
+  }
 }
 
 /* Phone, email and LinkedIn under the bio */
 .about-social {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
   gap: 1.5rem;
-  margin-top: 2rem;
+  margin-top: 1.0625rem;
 }
 
-.about-social a.about-phone {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--neutral-100);
-  text-decoration: underline;
-  text-decoration-color: rgb(244 244 245 / 0.4);
-  text-underline-offset: 4px;
+/* Phone and email sit at the left edge, LinkedIn at the right */
+.about-social > .social-orb:last-child {
+  margin-left: auto;
 }
 
-.about-social a.about-phone:hover {
-  text-decoration-color: currentColor;
+/* Phones: the buttons wrap, and LinkedIn stays next to the email */
+@media (max-width: 37.5rem) {
+  .about-social {
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+  }
+
+  .about-social > .social-orb:last-child {
+    margin-left: 0;
+  }
 }
 
 .about-social .social-orb {
@@ -1926,26 +2202,80 @@ a.nav-link-primary:hover {
   display: grid;
   grid-template-columns: 1fr auto;
   column-gap: 1.5rem;
-  padding: 9px 1.5rem;
+  padding: 1rem 1.5rem; /* 16px above and below, as in the design */
 }
 
+/* The cards sit above the photos and objects on About, so anything dragged
+   over a panel slides under its cards (the navbar, at 50, stays on top) */
 .resume-item {
   position: relative;
+  z-index: 40;
   border: 1px solid rgb(113 113 123 / 0.25);
   border-radius: 16px;
-  background: #2c2c30;
+  background: rgb(44 44 48 / 0.72); /* Glass: the glows and photos show through, blurred */
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
 
-/* Thin coloured line down the left of each card */
+/* Thin coloured line down the left of each card, running from the top of
+   the title to the bottom of the last line of text (the card's padding plus
+   the little gap the line height leaves above and below the letters) */
 .resume-item::before {
   content: "";
   position: absolute;
-  top: 1.5rem;
-  bottom: 1.5rem;
-  left: 12px;
+  top: 15px;
+  bottom: 15px;
+  left: 10px; /* 12px clear of the text, as in the design */
   width: 2px;
   border-radius: 999px;
   background: var(--panel-line, var(--neutral-500));
+  opacity: 0.5;
+  transition:
+    opacity 200ms ease,
+    box-shadow 200ms ease;
+}
+
+/* Hovering a card lights it up in its panel's colour: the edges glow all
+   the way round, the title glows, and the line goes to full strength */
+.resume-item,
+.resume-item h3,
+.resume-place,
+.resume-dates {
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    color 200ms ease,
+    text-shadow 200ms ease;
+}
+
+@media (hover: hover) {
+  .resume-item:hover {
+    border-color: color-mix(in srgb, var(--panel-line, var(--neutral-500)) 60%, transparent);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      inset 0 0 16px color-mix(in srgb, var(--panel-line, var(--neutral-500)) 14%, transparent),
+      0 0 20px color-mix(in srgb, var(--panel-line, var(--neutral-500)) 30%, transparent);
+  }
+
+  .resume-item:hover h3 {
+    color: var(--neutral-50);
+    text-shadow: 0 0 14px color-mix(in srgb, var(--panel-line, var(--neutral-500)) 70%, transparent);
+  }
+
+  /* The company and dates glow too, just a little */
+  .resume-item:hover .resume-place,
+  .resume-item:hover .resume-dates {
+    color: var(--neutral-300);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--panel-line, var(--neutral-500)) 35%, transparent);
+  }
+
+  .resume-item:hover::before {
+    opacity: 1;
+    box-shadow:
+      0 0 6px 0 var(--panel-line, var(--neutral-500)),
+      0 0 16px 2px color-mix(in srgb, var(--panel-line, var(--neutral-500)) 45%, transparent);
+  }
 }
 
 .resume-item h3 {
@@ -1953,11 +2283,11 @@ a.nav-link-primary:hover {
   grid-row: 1;
   margin: 0;
   font-family: var(--font-hero);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: 0;
-  color: var(--neutral-50);
+  color: rgb(250 250 250 / 0.8); /* Slightly dimmed, as in the design */
 }
 
 /* Company and dates in small grey caps */
@@ -1974,7 +2304,8 @@ a.nav-link-primary:hover {
 .resume-place {
   grid-column: 1 / -1; /* Can run under the dates */
   grid-row: 2;
-  margin-top: 0.25rem;
+  margin-top: 1rem;
+  font-size: 0.875rem;
 }
 
 .resume-dates {
@@ -1986,16 +2317,35 @@ a.nav-link-primary:hover {
 .resume-detail {
   grid-column: 1 / -1;
   grid-row: 3;
-  margin: 0.75rem 0 0;
+  margin: 1.5rem 0 0;
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.7;
+}
+
+/* Every line is trimmed to its letters, so the card padding and gaps
+   are the same as the design */
+@supports (text-box: trim-both cap alphabetic) {
+  .resume-item h3,
+  .resume-place,
+  .resume-dates,
+  .resume-detail {
+    text-box: trim-both cap alphabetic;
+  }
 }
 
 /* Phones: dates move under the company so long roles have room */
 @media (max-width: 37.5rem) {
   .resume-item {
     grid-template-columns: 1fr;
+  }
+
+  .resume-item h3 {
+    font-size: 1.25rem;
+  }
+
+  .resume-place {
+    font-size: 1rem;
   }
 
   .resume-dates {
@@ -2005,18 +2355,25 @@ a.nav-link-primary:hover {
 
   .resume-detail {
     grid-row: 4;
+    margin-top: 1.75rem;
   }
 
-  .about-panel-experience .resume-place,
+  .about-panel-experience .resume-place {
+    margin-top: 1.75rem;
+  }
+
   .about-panel-experience .resume-dates {
-    margin-top: 0.5rem;
+    margin-top: 1.25rem;
   }
 
   .about-panel-education .resume-place,
-  .about-panel-courses .resume-place,
+  .about-panel-courses .resume-place {
+    margin-top: 1.25rem;
+  }
+
   .about-panel-education .resume-dates,
   .about-panel-courses .resume-dates {
-    margin-top: 0.25rem;
+    margin-top: 0.75rem;
   }
 }
 
@@ -2053,6 +2410,21 @@ a.nav-link-primary:hover {
   75% {
     rotate: calc(var(--wobble, 2deg) * -3);
   }
+}
+
+/* On touch screens a vertical swipe over a photo scrolls the page;
+   a sideways drag still picks it up */
+@media (pointer: coarse) {
+  .about-photo.about-float,
+  .about-pet.about-float {
+    touch-action: pan-y;
+  }
+}
+
+/* Near a photo's corner the cursor turns into a rotate arrow (about-float.js) */
+.about-float.is-turnable,
+.about-float.is-turning {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%2318181b' stroke-width='4'%3E%3Cpath d='M19 12.5A7 7 0 1 1 16.9 7'/%3E%3Cpath d='M17.5 3.5v4h-4'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='2'%3E%3Cpath d='M19 12.5A7 7 0 1 1 16.9 7'/%3E%3Cpath d='M17.5 3.5v4h-4'/%3E%3C/g%3E%3C/svg%3E") 12 12, grab;
 }
 
 .about-float.is-dragging {
@@ -2107,23 +2479,25 @@ a.nav-link-primary:hover {
     width: 31%;
   }
 
-  .about-shelf .about-die {
-    top: 47%;
-    left: 37%;
-    width: 21%;
-  }
 
-  .about-shelf .about-cassette {
+  /* Pet photos along the bottom of the shelf, each a different size */
+  .about-shelf .about-pet-couch {
+    top: 52%;
+    left: -3%;
+    width: 38%;
+  }
+  .about-shelf .about-pet-floor {
     top: 70%;
-    left: 0;
-    width: 36%;
+    left: 31%;
+    width: 31%;
+  }
+  .about-shelf .about-pet-selfie {
+    top: 34%;
+    left: 57%;
+    width: 44%;
   }
 
-  .about-shelf .about-dog-bone {
-    top: 54%;
-    left: 71%;
-    width: 18%;
-  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2196,10 +2570,38 @@ a.nav-link-primary:hover {
   min-height: 3rem;
 }
 
-/* Case studies: just the footer bar, no sky or clouds */
+/* Case studies: just the footer bar, no sky or clouds. The footer sits over
+   the bottom of the last section, so that section's colour and any pattern
+   carry on behind it and the page ends in one block */
+.project-page {
+  --footer-height: 132px;
+}
 .project-page .site-footer {
+  position: relative;
+  z-index: 1;
   min-height: 0;
+  margin-top: calc(var(--footer-height) * -1);
   background: none;
+}
+.project-page main > section:last-of-type::after {
+  content: "";
+  display: block;
+  flex: none;
+  height: var(--footer-height);
+}
+.project-spriig .spriig-looking-back {
+  background: #f4f2ee;
+}
+
+/* A slim bar on case studies: 64px tall, as in the design */
+@media (min-width: 640px) {
+  .project-page {
+    --footer-height: 64px;
+  }
+  .project-page .site-footer-inner {
+    min-height: 64px;
+    padding: 8px clamp(1.25rem, 5.1vw, 5.5rem);
+  }
 }
 .project-page .footer-clouds {
   display: none;
@@ -2271,6 +2673,21 @@ a.nav-link-primary:hover {
     border-color: rgb(255 255 255 / 0.95);
     background-color: rgb(255 255 255 / 0.7);
     box-shadow: 0 4px 16px -4px rgb(9 9 11 / 0.25);
+  }
+}
+
+/* On the case studies' light footers a lighter hover barely shows, so the
+   button fills dark with a white icon instead */
+@media (hover: hover) and (pointer: fine) {
+  .project-page .site-footer .social-orb {
+    transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .project-page .site-footer .social-orb:hover {
+    color: #ffffff;
+  }
+  .project-page .site-footer .social-orb:hover .button-045__inner {
+    border-color: #18181b;
+    background-color: #18181b;
   }
 }
 
@@ -2391,6 +2808,13 @@ a.nav-link-primary:hover {
   color: var(--color-text-footer);
 }
 
+/* Phones: a 20px line, as in the design */
+@media (max-width: 37.5rem) {
+  .footer-fineprint {
+    line-height: 1.25rem;
+  }
+}
+
 /* New item badges */
 .badge-new {
   background: var(--color-highlight);
@@ -2486,7 +2910,7 @@ a.nav-link-primary:hover {
 
 .project-page-problem-tile.problem-tile-white {
   background: #fdfcfc;
-  border: 1px solid #9f9fa9;
+  border: 0.25px solid #9f9fa9;
   min-height: auto;
   justify-content: flex-start;
   gap: var(--gap-small);
@@ -2751,6 +3175,28 @@ a.nav-link-primary:hover {
   color: #27272a;
   font-size: 1rem;
   line-height: 1.7;
+  text-box: trim-both cap alphabetic; /* 20px from the title, letter to letter */
+}
+/* Monty: dark cards, each with one of Monty's glass pieces tucked
+   into a corner (drawn at the card's Figma size) */
+.monty-reflection-cards .reflection-card {
+  padding: 32px 40px;
+  border: 0;
+  background: #27272a no-repeat 0 0 / 417px 185px;
+}
+.monty-reflection-cards .monty-reflection-keyboard {
+  background-image: url("/assets/lake-cam--monty--reflection-decor-keyboard.svg");
+}
+.monty-reflection-cards .monty-reflection-magnifier {
+  background-image: url("/assets/lake-cam--monty--reflection-decor-magnifier.svg");
+  background-position: right bottom;
+}
+.monty-reflection-cards .monty-reflection-eye {
+  background-image: url("/assets/lake-cam--monty--reflection-decor-eye.svg");
+}
+.project-page main .monty-reflection-cards .reflection-card p {
+  position: relative;
+  color: #e4e4e7;
 }
 /* Tablets and phones: the cards stack */
 @media (max-width: 991px) {
@@ -2762,6 +3208,16 @@ a.nav-link-primary:hover {
   .reflection-cards {
     gap: 16px;
   }
+  /* Monty's phone cards are light and plain, as in Figma */
+  .monty-reflection-cards .reflection-card {
+    padding: 24px;
+    border: 1px solid rgb(0 0 0 / 0.04);
+    background: #fafafa;
+  }
+  .project-page main .monty-reflection-cards .reflection-card p {
+    color: #3f3f47;
+    line-height: 1.5;
+  }
   .reflection-card {
     padding: 24px;
     border-radius: 16px;
@@ -2769,6 +3225,13 @@ a.nav-link-primary:hover {
   .project-page main .reflection-card h3 {
     margin-bottom: 16px;
     font-size: 1.25rem;
+  }
+  /* Lumat's phone cards keep the desktop line height and gap */
+  .project-page main .lumat-reflection .reflection-card h3 {
+    margin-bottom: 20px;
+  }
+  .project-page main .lumat-reflection .reflection-card p {
+    line-height: 1.7;
   }
 }
 
@@ -3086,12 +3549,6 @@ a.nav-link-primary:hover {
     aspect-ratio: 626 / 440;
   }
 }
-/* Spriig brand: stone cards with a faint edge */
-.figure-card.spriig-brand-card {
-  border: 1px solid rgb(159 159 169 / 0.25);
-  background: #f4f2ee;
-}
-
 /* Spriig: desktop screen recordings sit in a dark frame, like the phones */
 .desktop-stage {
   display: flex;
@@ -3454,6 +3911,11 @@ a.nav-link-primary:hover {
   background: url("/assets/lumat-texture-purple.svg") center / cover no-repeat;
 }
 
+/* The same beige sheet as the foundations section */
+.background-lumat-texture-beige {
+  background: #f2eeec url("/assets/lake-cam--lumat--foundations-background.svg") center / cover no-repeat;
+}
+
 /* Previous/Next Arrow Styles */
 
 .project-navigation {
@@ -3737,6 +4199,13 @@ to keep your styles reusable and consistent.
   .project-page .nav-branding-group {
     background: rgb(9 9 11 / 0.65);
   }
+  /* Lumat's light hero takes a frosted white bar with dark tabs */
+  .project-lumat .nav-branding-group {
+    background: rgb(255 255 255 / 0.4);
+  }
+  .project-lumat .hero-header:not(.is-scrolled) a.nav-link-primary {
+    color: #18181b;
+  }
   
   .project-hero-image {
     position: absolute;
@@ -3847,6 +4316,11 @@ to keep your styles reusable and consistent.
     grid-gap: 2.5rem 3.5rem;
   }
 
+  /* Courses sits 32px below Education */
+  .about-panel + .about-panel {
+    margin-top: 2rem;
+  }
+
   /* Education sits under the photo, level with Experience */
   .about-grid-education {
     grid-column: 1 / 2;
@@ -3856,6 +4330,11 @@ to keep your styles reusable and consistent.
   .about-grid-experience {
     grid-column: 2 / 3;
     grid-row: 2 / 3;
+  }
+
+  /* Experience starts a little further in than the intro above it */
+  .about-panel-experience {
+    margin-left: 1.25rem;
   }
 
   /* The photos hang a little past the column, and the beanie up into the top */
@@ -3993,10 +4472,10 @@ That’s a wrap, class! 🧑‍🎓✨
   --type-h1-size: 4rem;
   --type-h1-leading: 4rem;
   --type-h2-size: 3rem;
-  --type-h2-leading: 3.5rem;
+  --type-h2-leading: 3.6rem;
   --type-h3-size: 1.5rem;
-  --type-h3-leading: 2rem;
-  --type-body-leading: 1.75rem;
+  --type-h3-leading: 1.8rem;
+  --type-body-leading: 1.7rem;
 }
 /* Tablets */
 @media (max-width: 991px) {
@@ -4090,6 +4569,11 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page main p + p {
   margin-top: 1rem;
 }
+/* The last paragraph in a column ends on its baseline, as text does in
+   Figma, so the gap under it is the one the design gives */
+.project-page main :is(.section-item, .lumat-problem-card) > p:last-child {
+  text-box: trim-end cap alphabetic;
+}
 
 /* Label: names, values and titles inside cards, tables and figures */
 .project-page .main-caption,
@@ -4171,10 +4655,12 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page main :where(p.eyebrow + h2) + p {
   max-width: 45rem;
 }
-.project-page .max-w-636 { max-width: 39.5rem; }
-.project-page .max-w-650 { max-width: 40.5rem; }
-.project-page .max-w-750 { max-width: 47rem; }
-.project-page .max-w-805 { max-width: 50.5rem; }
+/* Written on a paragraph, a width beats the 34rem body cap */
+.project-page :is(.max-w-600, main p.max-w-600) { max-width: 37.5rem; }
+.project-page :is(.max-w-636, main p.max-w-636) { max-width: 39.5rem; }
+.project-page :is(.max-w-650, main p.max-w-650) { max-width: 40.5rem; }
+.project-page :is(.max-w-750, main p.max-w-750) { max-width: 47rem; }
+.project-page :is(.max-w-805, main p.max-w-805) { max-width: 50.5rem; }
 .project-page .width-two-thirds > .width-two-thirds {
   width: auto;
 }
@@ -4600,6 +5086,10 @@ That’s a wrap, class! 🧑‍🎓✨
   .project-page .full-width-section .section-container.column-gap-64 {
     column-gap: 2.5rem;
   }
+  .project-page .full-width-section .section-container.column-gap-48 {
+    column-gap: 1.5rem;
+    align-items: flex-start;
+  }
 }
 
 /* Lumat decisions: both sketches on one purple grid sheet, as in Poba decision 02; stacked on phones */
@@ -4611,7 +5101,7 @@ That’s a wrap, class! 🧑‍🎓✨
 .lumat-decision-sheet-text {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 18px; /* Letter to letter, as in the design */
 }
 .project-page main .lumat-decision-sheet-text h3 {
   margin: 0;
@@ -4626,11 +5116,29 @@ That’s a wrap, class! 🧑‍🎓✨
   margin: 0;
   color: #52525c;
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.7;
+  max-width: 47rem;
+}
+@supports (text-box: trim-both cap alphabetic) {
+  .project-page main .lumat-decision-sheet-text p {
+    text-box: trim-both cap alphabetic;
+  }
 }
 .project-page main .lumat-decision-sheet-text p b {
   color: #18181b;
   font-weight: 600;
+}
+@media (max-width: 37.5rem) {
+  .lumat-decision-sheet-text {
+    gap: 15px;
+  }
+  .project-page main .lumat-decision-sheet-text h3 {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+  .project-page main .lumat-decision-sheet-text p {
+    line-height: 1.5;
+  }
 }
 .lumat-decision-art img,
 .lumat-decision-art-second {
@@ -4647,11 +5155,111 @@ That’s a wrap, class! 🧑‍🎓✨
   }
 }
 
+/* Lumat problem: the heading and text on a white card in the middle */
+.lumat-problem-card {
+  width: min(100%, 53.875rem);
+  margin-inline: auto;
+  padding: 3.5rem;
+  border-radius: 24px;
+  background: #ffffff;
+}
+.project-page main .lumat-problem-card h2 {
+  margin-bottom: 3.5rem; /* 64px to the letters below */
+}
+.project-page main .lumat-problem-card > p:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 37.5rem) {
+  .lumat-problem-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+  .project-page main .lumat-problem-card h2 {
+    margin-bottom: 1.125rem;
+  }
+}
+
+/* A paragraph beside a heading starts level with the heading's first line */
+@media (min-width: 992px) {
+  .project-page main .lumat-beside-heading {
+    margin-top: 1.625rem;
+  }
+}
+
+/* Discovery: 80px from the heading row to the research outcome (24px on phones) */
+@media (min-width: 992px) {
+  .project-page main .lumat-discovery .section-container:first-child + .section-container {
+    margin-top: 5rem;
+  }
+}
+@media (max-width: 37.5rem) {
+  .project-page main .lumat-discovery .section-container:first-child + .section-container {
+    margin-top: 1.5rem;
+  }
+}
+.project-page main p.lumat-beside-heading {
+  max-width: none;
+}
+
+/* Competitive research: 80px from the workflow table to the findings (48px on phones) */
+@media (min-width: 992px) {
+  .project-page main section .section-container.lumat-findings {
+    margin-top: 5rem;
+  }
+}
+@media (max-width: 37.5rem) {
+  .project-page main section .section-container.lumat-findings {
+    margin-top: 3rem;
+  }
+}
+
+/* Pivot: the two paragraphs sit 40px under the heading, and the picture
+   64px under them */
+.project-page main .lumat-pivot .section-container:first-child + .section-container {
+  margin-top: 2rem;
+}
+.project-page main .lumat-pivot .section-container:last-child {
+  margin-top: var(--space-head);
+}
+/* Phones: 24px under the heading, 40px between the paragraphs, and the
+   audience charts 32px under their text */
+@media (max-width: 37.5rem) {
+  .project-page main .lumat-pivot .section-container:first-child + .section-container {
+    margin-top: 1.125rem;
+    row-gap: 2.125rem;
+  }
+  .project-page main .section-item.lumat-audience-art {
+    margin-top: 1rem;
+  }
+}
+
+/* Audience: the two tilted charts hang out past their 500px column,
+   up and to the left, as in the design */
+@media (min-width: 992px) {
+  .col-480.lumat-audience-art {
+    flex-basis: 31.25rem;
+    width: 31.25rem;
+    height: 26.25rem;
+  }
+  .col-480.lumat-audience-art img {
+    width: 36.5625rem;
+    max-width: none;
+    margin: -4.6875rem 0 0 -5.625rem;
+  }
+}
+
 /* Lumat chart cards: three across, stacked on phones */
 .lumat-card-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
+}
+/* Survey cards beside a stack of three, at the widths in the design
+   (376, 376 and 508), so both end at the same height */
+@media (min-width: 768px) {
+  .lumat-card-row:has(.lumat-card-stack) {
+    grid-template-columns: 376fr 376fr 508fr;
+  }
 }
 .lumat-card-stack {
   display: flex;
@@ -4877,6 +5485,11 @@ That’s a wrap, class! 🧑‍🎓✨
 .project-page main .section-item > h3:has(+ :not(p)) {
   margin-bottom: 1.5rem;
 }
+@media (max-width: 37.5rem) {
+  .project-page main .section-item > h3:has(+ :not(p)) {
+    margin-bottom: 1rem;
+  }
+}
 
 /* Bare figure card: no grey frame, the image and caption sit on the page */
 .figure-card.figure-card-bare {
@@ -4980,6 +5593,33 @@ That’s a wrap, class! 🧑‍🎓✨
   margin: 0;
   color: #27272a;
 }
+/* Spriig's decisions: each picture taped over layered paper, with the
+   words upright under it. The paper and tape spill past the picture's
+   box by the amounts set on each image (--x, --y, --w) */
+.scrapbook-cards {
+  row-gap: 3.5rem;
+}
+.scrapbook {
+  position: relative;
+  aspect-ratio: 407 / 310;
+  margin: 0 0 2rem;
+}
+.scrapbook img {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  max-width: none;
+  height: auto;
+}
+.project-page main .scrapbook-cards .eyebrow {
+  margin-bottom: 0.75rem;
+  color: #3f3f47;
+}
+.project-page main .scrapbook-cards h3 {
+  margin-bottom: 0.75rem;
+}
+
 .spriig-research-photo {
   display: block;
   width: 100%;
@@ -5038,6 +5678,37 @@ That’s a wrap, class! 🧑‍🎓✨
     padding: 0;
     background: none;
   }
+  /* Monty's screen cards drop their box on phones: the screen sits in a
+     thin glass bezel and its caption sits under it as plain text */
+  .project-page .monty-card-rows .figure-card-dark {
+    padding: 0;
+    background: none;
+  }
+  .project-page .monty-card-rows .figure-card-dark .monty-screen-frame {
+    overflow: hidden;
+    padding: 6px;
+    border-radius: 18px;
+    background: rgb(255 255 255 / 0.06);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  .project-page .monty-card-rows .figure-card-dark :is(.monty-screen-frame img, .story-player-stage) {
+    border-radius: 12px;
+  }
+  .project-page .monty-card-rows .figure-card:is(.figure-card-dark, .figure-card-ink) figcaption {
+    padding: 1rem 0 0;
+  }
+  /* Each heading sits close to its screens; steps and screens part wider */
+  .project-page main .monty-stories .section-item > h3 {
+    margin-bottom: 1rem;
+  }
+  .project-page .monty-stories > .section-item + .section-item {
+    margin-top: 2rem;
+  }
+  .project-page .section-container.sticky-screens > .section-item + .section-item {
+    margin-top: 1.5rem;
+  }
   .lumat-screen-frame {
     padding: 0.5rem;
   }
@@ -5054,12 +5725,15 @@ That’s a wrap, class! 🧑‍🎓✨
   }
   .about-page .about-grid {
     width: calc(100% - 2rem);
+    padding-bottom: 3.5rem;
   }
   .resume-item {
-    padding: 0.75rem 1rem 0.75rem 1.25rem;
+    padding: 1.25rem 1rem 1.25rem 1.25rem;
   }
   .resume-item::before {
-    left: 8px;
+    top: 20px;
+    bottom: 20px;
+    left: 7px;
   }
 }
 
@@ -5083,12 +5757,5 @@ That’s a wrap, class! 🧑‍🎓✨
   to {
     visibility: hidden;
     pointer-events: none;
-  }
-}
-
-/* Capstone on phones: the note keeps the same 16px edge as the rest of the site */
-@media (max-width: 767px) {
-  .capstone-page .capstone-note {
-    padding-inline: 16px;
   }
 }
