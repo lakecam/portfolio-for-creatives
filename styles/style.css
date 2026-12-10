@@ -3193,6 +3193,24 @@ a.nav-link-primary:hover {
   position: relative;
   color: #e4e4e7;
 }
+/* Poba: cream cards on the pink pattern, with a hand-drawn heart
+   beside the heading, as in the Figma file */
+.poba-reflection-cards .reflection-card {
+  border-color: rgb(0 0 0 / 0.12);
+  background: #fbf4ef;
+}
+.project-page main .poba-reflection-cards .reflection-card h3 {
+  margin-bottom: 26px;
+  color: #09090b;
+  text-transform: capitalize;
+}
+.poba-reflection-heart {
+  display: inline-block;
+  width: 50px;
+  height: 42px;
+  vertical-align: -24px;
+  background: url("/assets/lake-cam--poba--reflection-heart.svg") no-repeat center / contain;
+}
 /* Tablets and phones: the cards stack */
 @media (max-width: 991px) {
   .reflection-cards {
@@ -3220,6 +3238,19 @@ a.nav-link-primary:hover {
   .project-page main .reflection-card h3 {
     margin-bottom: 16px;
     font-size: 1.25rem;
+  }
+  /* Poba's phone cards keep their round corners and space, and drop the heart */
+  .poba-reflection-cards {
+    gap: 24px;
+  }
+  .poba-reflection-cards .reflection-card {
+    border-radius: 24px;
+  }
+  .project-page main .poba-reflection-cards .reflection-card h3 {
+    margin-bottom: 20px;
+  }
+  .poba-reflection-heart {
+    display: none;
   }
   /* Lumat's phone cards keep the desktop line height and gap */
   .project-page main .lumat-reflection .reflection-card h3 {
