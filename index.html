@@ -9,8 +9,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      // Browsers without WebGPU show the still pictures straight away (see hero-shader.js)
-      if (!navigator.gpu) document.documentElement.classList.add("no-webgpu");
+      // Browsers that can't run WebGPU show the still pictures straight away
+      // (see hero-shader.js). Some have the API but no graphics card behind it
+      const noWebGPU = () => document.documentElement.classList.add("no-webgpu");
+      if (!navigator.gpu) noWebGPU();
+      else navigator.gpu.requestAdapter().then((adapter) => adapter || noWebGPU(), noWebGPU);
     </script>
     <link rel="icon" type="image/png" href="assets/branding-images/favicon.png" />
     <link rel="apple-touch-icon" href="assets/branding-images/apple-touch-icon.png" />
