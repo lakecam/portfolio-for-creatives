@@ -18,8 +18,8 @@
   /* Cards: the cards themselves fall away, leaving captions and screens */
   .project-page .section-container.sticky-screens {
     display: grid;
-    grid-template-columns: 22.5rem minmax(0, 1fr);
-    column-gap: 4rem;
+    grid-template-columns: 18.75rem minmax(0, 1fr);
+    column-gap: 2.5rem;
     align-items: start;
   }
   .section-container.sticky-screens > .section-item,
@@ -38,8 +38,8 @@
   }
   .project-page .story-player.sticky-screens {
     display: grid;
-    grid-template-columns: 22.5rem minmax(0, 1fr);
-    column-gap: 4rem;
+    grid-template-columns: 18.75rem minmax(0, 1fr);
+    column-gap: 2.5rem;
     align-items: start;
     padding: 0;
     background: none;
