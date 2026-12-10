@@ -2596,14 +2596,14 @@ a.nav-link-primary:hover {
   background: #f4f2ee;
 }
 
-/* A slim bar on case studies: 64px tall, as in the design */
+/* The same 96px bar as every other page */
 @media (min-width: 640px) {
   .project-page {
-    --footer-height: 64px;
+    --footer-height: 96px;
   }
   .project-page .site-footer-inner {
-    min-height: 64px;
-    padding: 8px clamp(1.25rem, 5.1vw, 5.5rem);
+    min-height: 96px;
+    padding: 24px clamp(1.25rem, 5.1vw, 5.5rem);
   }
 }
 .project-page .footer-clouds {
@@ -2619,7 +2619,7 @@ a.nav-link-primary:hover {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: clamp(24px, 3vw, 40px) clamp(1.25rem, 4.25vw, 4.6rem);
+  padding: 24px clamp(1.25rem, 4.25vw, 4.6rem);
 }
 
 @media (min-width: 640px) {
