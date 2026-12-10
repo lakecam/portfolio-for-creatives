@@ -137,6 +137,20 @@
     };
     whileNear(list, pick);
 
+    // The page only waits at the very end of a live scene, so its last
+    // step isn't scrolled away before it has played
+    if (story) {
+      window.addEventListener(
+        "wheel",
+        (event) => {
+          if (!desktop.matches || event.deltaY <= 0) return;
+          const playing = shown < captions.length - 1 || list.busyUntil > performance.now();
+          const box = list.getBoundingClientRect();
+          if (playing && box.top < 0 && box.bottom - event.deltaY < window.innerHeight) event.preventDefault();
+        },
+        { passive: false }
+      );
+    }
   });
 
   // One line through every set of captions in a section
