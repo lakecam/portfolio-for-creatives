@@ -1470,33 +1470,33 @@ a.nav-link-primary:hover {
 /* Project accent colours */
 .work-project-orange {
   --accent: #fe9a00;
-  --btn-top: #cf4a0a; /* Deeper than the accent so white text stays readable */
-  --btn-bottom: #c2410c;
-  --btn-ink: #ffffff;
+  --btn-top: #ffb257;
+  --btn-bottom: #ff8a2b;
+  --btn-ink: var(--neutral-950); /* Dark text, so the orange can stay bright */
 }
 .work-project-yellow {
   --accent: #f5f100;
-  --btn-top: #fffc3f;
-  --btn-bottom: #f5f100;
+  --btn-top: #fffb52;
+  --btn-bottom: #fff200;
   --btn-ink: var(--neutral-950);
 }
 .work-project-blue {
   --accent: #00bcff;
-  --btn-top: #0279ba; /* Deeper than the accent so white text stays readable */
-  --btn-bottom: #0369a1;
+  --btn-top: #0878cb; /* Deeper than the accent so white text stays readable */
+  --btn-bottom: #0070c2;
   --btn-ink: #ffffff;
 }
 .work-project-green {
   --accent: var(--lime-500);
-  --btn-top: var(--lime-300);
-  --btn-bottom: var(--lime-500);
+  --btn-top: #c4ff57;
+  --btn-bottom: #86e000;
   --btn-ink: var(--neutral-950);
 }
 
 .work-project-pink {
   --accent: var(--pink-400);
-  --btn-top: var(--pink-300);
-  --btn-bottom: var(--pink-400);
+  --btn-top: #ffa9dc;
+  --btn-bottom: #ff5fbf;
   --btn-ink: var(--neutral-950);
 }
 
