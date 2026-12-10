@@ -159,7 +159,7 @@
   .project-page:is(.project-monty, .project-spriig) .sticky-screens .main-caption,
   .project-page:is(.project-monty, .project-spriig) .sticky-screens figcaption .figure-card-text,
   :is(.project-monty, .project-spriig) .sticky-screens .sticky-screens-note {
-    color: #8b8b94;
+    color: #90909a;
   }
   :is(.project-monty, .project-spriig) .sticky-screens-text::before {
     top: 0;
