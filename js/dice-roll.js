@@ -107,7 +107,7 @@ function restingOn(value, yaw) {
   return turn.multiply(up);
 }
 
-function initDiceRoll() {
+async function initDiceRoll() {
   const die = document.querySelector(".about-die");
   if (!die) return;
 
@@ -152,6 +152,10 @@ function initDiceRoll() {
   const cube = new THREE.Mesh(new RoundedBoxGeometry(1, 1, 1, 10, 0.16), materials);
   cube.quaternion.copy(restingOn(1, THREE.MathUtils.degToRad(35)));
   scene.add(cube);
+
+  // Get the glossy material ready in the background first, so the page
+  // doesn't freeze while it's prepared for the first frame
+  await renderer.compileAsync(scene, camera).catch(() => {});
 
   const render = () => renderer.render(scene, camera);
   const fit = () => {
