@@ -160,7 +160,7 @@
         run(menu, { opacity: 0, scale: 0.96 }, fade);
         run(saved, { opacity: 1, y: 0 }, { ...spring, delay: 0.25 });
         run(glow, { opacity: 1 }, { duration: 0.9 });
-        run(saveLit, { opacity: 0 }, { duration: 0 });
+        run(saveLit, { opacity: 0, y: 0 }, { duration: 0 }); // Back on the button after the last fade
         run(toast, { opacity: 0, y: 12 }, { duration: 0 });
         moveCursor(1565, 996);
         const at = SETTINGS.glide + 0.3;
