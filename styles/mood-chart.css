@@ -138,7 +138,7 @@
 }
 .mood-chart-note {
   position: absolute;
-  bottom: 1.25rem;
+  bottom: 23px;
   left: 0;
   display: flex;
   flex-direction: column;
@@ -155,7 +155,7 @@
   font-size: 1rem;
   line-height: 1.4;
   text-align: center;
-  color: #18181b;
+  color: #27272a;
   transition:
     opacity 0.25s ease,
     translate 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -180,7 +180,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 1.5rem;
+  padding: 1.5rem 0 1rem;
   text-align: center;
   transition: opacity 0.25s ease;
 }
@@ -190,13 +190,18 @@
   background: #18181b;
   color: #fff;
 }
+.project-page .mood-chart-note {
+  margin: 0;
+}
 .project-page .mood-chart-label .eyebrow {
   margin-bottom: 0.5rem;
-  color: #0a0a0a;
+  color: #27272a;
 }
 .project-page .mood-chart-label p {
   margin: 0;
-  color: #262626;
+  color: #27272a;
+  line-height: 1.75rem;
+  text-box: trim-both cap alphabetic;
 }
 
 /* Before the chart comes into view (only when JS is running) */
@@ -206,6 +211,10 @@
 .mood-chart.is-waiting .mood-chart-pin {
   opacity: 0;
   transform: translateY(0.75rem);
+}
+/* The line is drawn while the pins wait, so the dot waits where it ends up */
+.mood-chart.is-waiting .mood-chart-dot {
+  margin-top: -0.75rem;
 }
 .mood-chart.is-drawn .mood-chart-line {
   clip-path: inset(-2rem 0 -2rem 0);
@@ -238,7 +247,7 @@
   .mood-chart-point {
     order: 2;
     height: auto;
-    margin-top: 1rem;
+    margin-top: 22px;
   }
   .mood-chart-pin,
   .mood-chart-note {
@@ -254,7 +263,21 @@
   .mood-chart-label {
     align-items: flex-start;
     padding-top: 0;
+    padding-bottom: 0;
     text-align: left;
+  }
+  .project-page .mood-chart-label .eyebrow {
+    margin-bottom: 14px;
+  }
+  .project-page .mood-chart-label p {
+    line-height: 1.5rem;
+  }
+  .mood-chart-note {
+    gap: 14px;
+    padding: 15px 19px 16px;
+  }
+  .mood-chart-note > span:not(.pill) {
+    text-box: trim-both cap alphabetic;
   }
   .mood-chart.is-waiting .mood-chart-pin {
     opacity: 1;
@@ -266,7 +289,6 @@
     content: "";
     width: calc((100% - 0.5rem) * (100 - var(--mood)) / 100 + 0.5rem);
     height: 6px;
-    margin-top: 0.25rem;
     border-radius: 3px;
     background: #fff94d;
   }

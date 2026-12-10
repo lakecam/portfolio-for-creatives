@@ -2462,19 +2462,6 @@ a.nav-link-primary:hover {
     height: auto;
   }
 
-  .about-shelf .about-diamond {
-    top: 0;
-    left: -2%;
-    width: 42%;
-  }
-
-  .about-shelf .about-tamagotchi {
-    top: 3%;
-    left: 52%;
-    width: 31%;
-  }
-
-
   /* Pet photos along the bottom of the shelf, each a different size */
   .about-shelf .about-pet-couch {
     top: 52%;
@@ -4730,6 +4717,7 @@ That’s a wrap, class! 🧑‍🎓✨
   }
 }
 .project-page .max-w-383 { max-width: 24rem; }
+.project-page :is(.max-w-544, main p.max-w-544) { max-width: 34rem; }
 @media (min-width: 992px) {
   /* Intro: subtitle and description sit 32px apart */
   .project-page aside .section-container:has(> .project-title) {
@@ -4891,7 +4879,13 @@ That’s a wrap, class! 🧑‍🎓✨
   color: #3f3f46;
 }
 .project-page main p.monty-body-ink {
-  color: #09090b;
+  color: #27272a;
+}
+/* Problem: 48px from the heading to the text, as in Figma */
+@media (min-width: 992px) {
+  .project-page p.eyebrow + h2.h2-sans-tight:has(+ p.monty-body-ink) {
+    margin-bottom: 2.5rem;
+  }
 }
 
 /* Audience: dark vignette and a tilted halftone photo */
@@ -4915,12 +4909,32 @@ That’s a wrap, class! 🧑‍🎓✨
 }
 .monty-audience-photo {
   position: absolute;
-  top: calc(50% - 11rem);
-  left: calc(50% + 15rem);
-  width: 32.5rem;
+  top: calc(50% - 19.875rem);
+  left: calc(50% + 7.25rem);
+  width: 39.75rem;
   height: auto;
-  transform: rotate(138.44deg) scaleY(-1);
+  transform: rotate(150.3deg) scaleY(-1);
   pointer-events: none;
+}
+/* The text sits in the middle of a 556px band */
+@media (min-width: 992px) {
+  .project-page main .full-width-section.monty-audience {
+    min-height: 556px;
+    justify-content: center;
+  }
+}
+.monty-audience p.body-copy {
+  margin-bottom: 0;
+  text-box: trim-end cap alphabetic;
+}
+/* Phones: the photo turns a little less and sits right of centre */
+@media (max-width: 37.5rem) {
+  .monty-audience .monty-audience-photo {
+    align-self: flex-start;
+    width: 274px;
+    margin: 87px 0 55px 71px;
+    transform: rotate(143.1deg) scaleY(-1);
+  }
 }
 @media (max-width: 991px) {
   .monty-audience-photo {
@@ -4936,17 +4950,17 @@ That’s a wrap, class! 🧑‍🎓✨
   margin-right: auto;
 }
 .project-page .monty-scenario > p {
-  color: #262626;
+  color: #27272a;
 }
 .project-page .monty-scenario > p b {
   color: #09090b;
 }
 .project-page .monty-scenario > .body-copy {
-  margin-bottom: 4rem;
+  margin-bottom: 3.5rem;
 }
 .monty-scenario-cards {
   gap: 1rem;
-  margin-bottom: 4rem;
+  margin-bottom: 3.5rem;
 }
 .monty-scenario-cards .bordered-mini-card {
   flex: 1 1 0;
@@ -4956,6 +4970,49 @@ That’s a wrap, class! 🧑‍🎓✨
   background-clip: padding-box;
   box-shadow: 0 0 10px 2px rgba(255, 253, 99, 0.45); /* Yellow glass ring, as in the Figma file */
   color: #f9f9fa;
+}
+@media (min-width: 992px) {
+  .monty-scenario-cards .bordered-mini-card {
+    min-height: 92px;
+  }
+}
+/* Phones: one line each, 32px above and below the cards */
+@media (max-width: 37.5rem) {
+  .monty-scenario-cards .bordered-mini-card {
+    text-box: trim-both cap alphabetic;
+  }
+  .project-page .monty-scenario > .body-copy,
+  .monty-scenario-cards {
+    margin-bottom: 26px;
+  }
+  .project-page .monty-scenario h2 img {
+    width: 31px;
+    height: 31px;
+  }
+  .project-page .section-container.monty-status-quo {
+    row-gap: 24px;
+  }
+  .project-page .monty-card-rows-note .section-item > p.small-note {
+    line-height: 1.25rem;
+  }
+  .project-page main .section-container.monty-card-rows-note {
+    padding-top: 1rem;
+  }
+  /* Final screens captions: a 14px title and line, 16px apart */
+  .project-monty .monty-final-screens .figure-card-dark :is(figcaption, .story-player-caption) {
+    row-gap: 16px;
+  }
+  .project-page.project-monty .monty-final-screens .figure-card-dark .main-caption {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.05em;
+  }
+  .project-monty .monty-final-screens .figure-card-dark :is(.main-caption, .figure-card-text) {
+    text-box: trim-both cap alphabetic;
+  }
+  .project-page.project-monty .monty-final-screens .figure-card-dark .figure-card-text {
+    color: #9f9fa9;
+  }
 }
 
 /* Status quo: 383px heading, 48px gap, 869px table */
@@ -4998,14 +5055,16 @@ That’s a wrap, class! 🧑‍🎓✨
   height: 100%;
 }
 .project-page .section-container.monty-card-rows-note {
-  padding-top: 1rem;
+  padding-top: 2rem;
 }
 .project-page .monty-card-rows-note > .section-item {
   margin-top: 0;
   padding-top: 0;
 }
-.project-page .monty-card-rows-note p.small-note {
-  color: #262626;
+.project-page main .monty-card-rows-note .section-item > p.small-note {
+  color: #27272a;
+  line-height: 1.5;
+  text-box: trim-both cap alphabetic;
 }
 @media (min-width: 992px) {
   .project-page .section-container.monty-card-rows {
@@ -5015,6 +5074,11 @@ That’s a wrap, class! 🧑‍🎓✨
   .project-page .monty-card-rows > .section-item {
     margin-left: 1rem;
     margin-right: 1rem;
+  }
+  /* Two cards a row run the full 1300px, 634px each */
+  .project-page .section-container.monty-card-rows:has(> .col-2) {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
   }
   .project-page .monty-card-rows > .width-two-thirds {
     flex: 880 1 0;
@@ -5041,6 +5105,30 @@ That’s a wrap, class! 🧑‍🎓✨
 }
 .monty-card-rows.monty-stories > .section-item > .figure-card {
   height: auto;
+}
+
+/* Ideation cards, as the Figma card: 20px corners, a faint ring, the
+   title 16px under the picture and the caption 8px in from the edges */
+.project-monty .monty-card-rows .figure-card-ink {
+  border-radius: 20px;
+  background: #f4f4f5;
+  box-shadow:
+    inset 0 -2px 0 rgb(0 0 0 / 0.05),
+    inset 0 0 0 1px rgb(0 0 0 / 0.18);
+}
+.project-page.project-monty .monty-card-rows .figure-card.figure-card-ink figcaption {
+  row-gap: 1rem;
+  padding: 1rem 0.5rem 0.5rem;
+}
+.project-monty .monty-card-rows .figure-card-ink :is(.main-caption, .figure-card-text) {
+  text-box: trim-both cap alphabetic;
+}
+.project-monty .monty-card-rows .figure-card-ink .main-caption {
+  color: #18181b;
+}
+.project-monty .monty-card-rows .figure-card-ink .figure-card-text,
+.project-monty .monty-card-rows .figure-card-ink .figure-card-text b {
+  color: #52525c;
 }
 
 /* Captions sit 24px in from the sides and bottom, 16px under the picture */
@@ -5501,6 +5589,83 @@ That’s a wrap, class! 🧑‍🎓✨
   font-weight: 400;
   line-height: 1.7;
   color: var(--neutral-950);
+}
+
+/* Monty's intro, as its Figma hero: a 72px title with the summary level
+   with its first letters, the details 55px under them, and the labels
+   and values 16px apart */
+.project-monty aside .project-title h1 {
+  color: #27272a;
+}
+.project-monty aside .project-description p,
+.project-monty aside .project-description.col-5 p {
+  color: #27272a;
+}
+.project-monty aside .project-description.col-5 .eyebrow {
+  color: #3f3f47;
+}
+@media (min-width: 992px) {
+  .project-monty aside.full-width-section {
+    padding-bottom: 68px;
+  }
+  .project-monty aside .project-title h1 {
+    font-size: 4.5rem;
+    line-height: 1.05;
+  }
+  .project-monty aside .project-title + .project-description p {
+    text-box: trim-both cap alphabetic;
+  }
+  .project-page.project-monty aside .section-container + .section-container:has(> .col-5) {
+    margin-top: 55px;
+    padding-top: 41px;
+  }
+}
+.project-monty aside .project-description.col-5 .eyebrow {
+  display: block;
+  margin-bottom: 1rem;
+  text-box: trim-both cap alphabetic;
+}
+.project-monty aside .project-description.col-5 p {
+  margin-bottom: 0;
+  text-box: trim-both cap alphabetic;
+}
+/* Phones: 20px sides, 32px from the summary to the details, details
+   155px wide with a line over each */
+@media (max-width: 37.5rem) {
+  .project-page.project-monty aside.full-width-section {
+    padding-bottom: 0;
+  }
+  .project-page.project-monty aside .section-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .project-page.project-monty aside .section-container:has(> .project-title) {
+    padding-bottom: 0;
+  }
+  .project-page.project-monty aside .project-title + .project-description {
+    padding-top: 24px;
+  }
+  .project-monty aside .project-title + .project-description p {
+    text-box: trim-both cap alphabetic;
+  }
+  .project-page.project-monty aside .section-container:has(> .col-5) {
+    grid-template-columns: repeat(2, 155px);
+    justify-content: start;
+    margin-top: 0;
+    padding: 32px 20px;
+  }
+  .project-page.project-monty aside .project-description.col-5 {
+    padding-top: 20px;
+  }
+  .project-page.project-monty aside .project-description.col-5:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .project-page.project-monty aside .project-description.col-5 .eyebrow {
+    margin-bottom: 1rem;
+  }
+  .project-page.project-monty aside .project-description.col-5 p {
+    line-height: 1.5;
+  }
 }
 
 /* Laptop mockups: on taller desktop windows the hero gets shorter instead of

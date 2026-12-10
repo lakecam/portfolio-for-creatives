@@ -151,6 +151,23 @@
     color: #d4d4d8;
   }
 
+  /* Monty, as in Figma: title and note cut to their letters, 12px apart,
+     the dot level with the title, and Distill lined up with the players */
+  .project-monty .sticky-screens :is(.main-caption, .sticky-screens-note) {
+    text-box: trim-both cap alphabetic;
+  }
+  .project-page.project-monty .sticky-screens .main-caption,
+  .project-monty .sticky-screens .sticky-screens-note {
+    color: #8b8b94;
+  }
+  .project-monty .sticky-screens-text::before {
+    top: 0;
+  }
+  .project-page.project-monty .section-container.sticky-screens {
+    padding-left: 2.75rem;
+    padding-right: 2.75rem;
+  }
+
   /* A dot on the line beside each title, travelling with its words and
      filled once its caption is reached */
   .sticky-screens-text::before {

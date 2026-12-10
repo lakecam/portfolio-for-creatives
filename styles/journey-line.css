@@ -21,7 +21,7 @@
     margin: 0;
   }
   .mood-chart-label {
-    padding-top: 0.375rem;
+    padding-top: 11px;
   }
 
   /* The pale track, then the line that fills it, from this number to the next */

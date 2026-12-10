@@ -19,20 +19,20 @@
 }
 .pipeline-dots {
   display: flex;
-  gap: 8px;
+  gap: 7px;
   margin-bottom: 20px;
 }
 .pipeline-dots span {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: #ff5f57;
+  background: #ff4f4e;
 }
 .pipeline-dots span:nth-child(2) {
-  background: #febc2e;
+  background: #ffb900;
 }
 .pipeline-dots span:nth-child(3) {
-  background: #28c840;
+  background: #00cc1a;
 }
 
 .pipeline {
@@ -65,8 +65,8 @@
   content: "";
   position: absolute;
   bottom: 100%;
-  left: 35.25px;
-  width: 1.5px;
+  left: 35px;
+  width: 2px;
   height: 20px;
   background: rgba(255, 255, 255, 0.13) linear-gradient(#fffc3f, #fffc3f) no-repeat top / 100% calc(var(--fill, 0) * 100%);
 }
@@ -174,12 +174,12 @@
 .pipeline-label {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 .pipeline-title {
   font-size: 1rem;
   font-weight: 900;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #f9f9fa;
 }
@@ -187,6 +187,10 @@
   font-size: 0.875rem;
   font-weight: 500;
   color: #9f9fa9;
+  transition: color 0.32s ease;
+}
+.pipeline-step[data-state="running"] .pipeline-apps {
+  color: #f9f9fa;
 }
 
 .pipeline-note {
@@ -222,18 +226,39 @@
 /* Phones: the note goes under the step's name */
 @media (max-width: 37.5rem) {
   .pipeline-window {
-    padding: 10px;
+    padding: 4px;
     border-radius: 20px;
   }
   .pipeline-screen {
-    padding: 16px 14px 18px;
+    padding: 12px;
+  }
+  .pipeline-dots {
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .pipeline-dots span {
+    width: 12px;
+    height: 12px;
+  }
+  .pipeline {
+    gap: 16px;
   }
   .pipeline-step {
     grid-template-columns: 44px minmax(0, 1fr);
-    padding: 12px 14px 14px 12px;
+    gap: 12px 14px;
+    padding: 13px 15px 15px 13px;
   }
   .pipeline-step + .pipeline-step::before {
-    left: 33.25px;
+    left: 33px;
+    height: 16px;
+  }
+  .pipeline-label {
+    gap: 12px;
+  }
+  .pipeline-title,
+  .pipeline-apps,
+  .pipeline-note {
+    text-box: trim-both cap alphabetic;
   }
   .pipeline-note {
     grid-column: 1 / -1;

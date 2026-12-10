@@ -41,7 +41,7 @@
     mask-image: linear-gradient(to right, transparent, #000 34%, #000 66%, transparent);
     pointer-events: none;
     position: absolute;
-    top: 50%;
+    top: calc(50% + 10px); /* a touch under the middle, as in Figma */
     left: calc(2.75rem + 0.788 * (100% - 5.5rem));
     translate: -50% -50%; /* not transform, which the scroll reveal uses */
   }
