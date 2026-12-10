@@ -263,7 +263,7 @@
   .section-container.sticky-screens .monty-screen-frame:has(.app-stage) > img {
     opacity: 0;
   }
-  .monty-screen-frame .app-stage .app-stage-scene {
+  .section-container.sticky-screens .monty-screen-frame .app-stage .app-stage-scene {
     width: 1176px;
     height: 760px;
   }
@@ -286,7 +286,7 @@
     opacity: 0;
   }
   /* The control under the cursor, lit in Monty's yellow */
-  .monty-screen-frame .app-stage .app-stage-lit {
+  .section-container.sticky-screens .monty-screen-frame .app-stage .app-stage-lit {
     border-radius: 8px;
     background: rgb(255 253 99 / 0.14);
     box-shadow: inset 0 0 0 1px rgb(255 253 99 / 0.7);
