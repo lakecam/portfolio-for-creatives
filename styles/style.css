@@ -2480,8 +2480,13 @@ a.nav-link-primary:hover {
   }
   .about-shelf .about-pet-floor {
     top: 86%;
-    left: 34%;
-    width: 60%;
+    left: 2%;
+    width: 52%;
+  }
+  .about-shelf .about-pet-lake {
+    top: 60%;
+    left: 63%;
+    width: 19%;
   }
 
 
