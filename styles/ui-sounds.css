@@ -63,8 +63,10 @@
   }
 }
 
-/* Room under the footer, so at the bottom of the page the button sits
-   below the copyright line instead of on top of it */
-.about-page .site-footer {
-  padding-bottom: calc(48px + 2rem);
+/* Room under the footer on phones and tablets, where the button sits
+   below the copyright line at the end of the page */
+@media (max-width: 991px) {
+  .about-page .site-footer {
+    padding-bottom: calc(48px + 2rem);
+  }
 }
