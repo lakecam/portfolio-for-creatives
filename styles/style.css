@@ -2121,7 +2121,7 @@ a.nav-link-primary:hover {
   justify-content: flex-start;
   align-items: center;
   gap: 1.5rem;
-  margin-top: 1.0625rem;
+  margin-top: 2rem;
 }
 
 /* Phone and email sit at the left edge, LinkedIn at the right */
