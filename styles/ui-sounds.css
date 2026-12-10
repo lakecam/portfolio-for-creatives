@@ -19,6 +19,17 @@
   cursor: pointer;
 }
 
+/* Phones and tablets: sit at the end of the page, under the footer icons,
+   so the button never covers the text while scrolling */
+@media (max-width: 991px) {
+  body.about-page {
+    position: relative;
+  }
+  .sound-toggle {
+    position: absolute;
+  }
+}
+
 .sound-toggle .button-045__inner {
   display: grid;
   place-items: center;

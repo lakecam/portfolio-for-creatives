@@ -4974,6 +4974,7 @@ That’s a wrap, class! 🧑‍🎓✨
 }
 .monty-scenario-cards .bordered-mini-card {
   flex: 1 1 0;
+  text-wrap: balance;
   align-content: center;
   border: 2px solid #f2dc8e;
   border-radius: 16px;
