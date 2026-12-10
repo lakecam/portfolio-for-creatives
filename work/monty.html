@@ -18,31 +18,46 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="A room in the Monty Mac app, with notes, photos and folders laid out on a dark canvas" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href="/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Allo-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="/assets/lake-cam--monty--hero--personal-context-management-app.webp" imagesrcset="/assets/lake-cam--monty--hero--personal-context-management-app-1280.webp 1280w, /assets/lake-cam--monty--hero--personal-context-management-app-1920.webp 1920w, /assets/lake-cam--monty--hero--personal-context-management-app.webp 2560w, /assets/lake-cam--monty--hero--personal-context-management-app-3456.webp 3456w, /assets/lake-cam--monty--hero--personal-context-management-app-4320.webp 4320w" imagesizes="(min-aspect-ratio: 2/1) 100vw, (min-width: 992px) and (max-aspect-ratio: 3/2) 133vw, (max-width: 37.5rem) 130vh, 199vh" fetchpriority="high" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css" />
     <link rel="stylesheet" href="/styles/primitive.css" />
     <link rel="stylesheet" href="/styles/button-045.css" />
     <script>
       document.documentElement.classList.add("js");
+      if (sessionStorage.getItem("page-transition")) document.documentElement.classList.add("is-arriving");
+      // Arriving from the project switcher: this page slides in beside the last one
+      // (page-transition.js). Any other way in, the page just appears.
+      window.addEventListener("pagereveal", (event) => {
+        if (!event.viewTransition) return;
+        const way = sessionStorage.getItem("page-slide");
+        sessionStorage.removeItem("page-slide");
+        if (!way) return event.viewTransition.skipTransition();
+        document.documentElement.dataset.slide = way;
+        event.viewTransition.finished.finally(() => delete document.documentElement.dataset.slide);
+      });
     </script>
-    <link rel="stylesheet" href="/styles/style.css?v=20261232h" />
+    <link rel="stylesheet" href="/styles/style.css?v=20261248mt" />
     <link rel="stylesheet" href="/styles/work-menu.css" />
     <link rel="stylesheet" href="/styles/mobile-nav.css" />
     <link rel="stylesheet" href="/styles/scroll-reveal.css" />
-    <link rel="stylesheet" href="/styles/tab-glow.css" />
+    <link rel="stylesheet" href="/styles/tab-glow.css?v=20261210" />
+    <link rel="stylesheet" href="/styles/nav-toggle.css?v=20261210g" />
     <link rel="stylesheet" href="/styles/user-cursor.css" />
-    <link rel="stylesheet" href="/styles/project-switcher.css?v=20261209e" />
+    <link rel="stylesheet" href="/styles/project-switcher.css?v=20261210k" />
+    <link rel="stylesheet" href="/styles/section-rail.css?v=20261210d" />
     <link rel="stylesheet" href="/styles/glass-float.css" />
     <link rel="stylesheet" href="/styles/app-stack.css" />
-    <link rel="stylesheet" href="/styles/keycaps.css?v=20261231e" />
-    <link rel="stylesheet" href="/styles/pipeline.css?v=20261231e" />
+    <link rel="stylesheet" href="/styles/keycaps.css?v=20261209f" />
+    <link rel="stylesheet" href="/styles/pipeline.css?v=20261210a" />
     <link rel="stylesheet" href="/styles/story-player.css?v=20261209c" />
     <link rel="stylesheet" href="/styles/magic-transform.css?v=20261209" />
     <link rel="stylesheet" href="/styles/mood-chart.css?v=20261231f" />
     <link rel="stylesheet" href="/styles/journey-line.css?v=20261209b" />
-    <link rel="stylesheet" href="/styles/sticky-screens.css?v=20261209i" />
+    <link rel="stylesheet" href="/styles/sticky-screens.css?v=20261210i" />
+    <link rel="stylesheet" href="/styles/app-stage.css?v=20261210b" />
     <link rel="stylesheet" href="/styles/image-zoom.css?v=20261209" />
+    <link rel="stylesheet" href="/styles/page-transition.css?v=20261210l" />
   </head>
 
   <body class="work-page project-page project-1 project-monty">
@@ -63,56 +78,50 @@
           </button>
         </li>
         <li class="nav-branding-item">
-          <ul class="nav-branding-group" id="nav-menu">
+          <ul class="nav-branding-group" id="nav-menu" data-toggle-init>
             <li class="nav-branding-item">
-              <a href="/" class="nav-link-primary">Home</a>
+              <a href="/" class="nav-link-primary" data-toggle-btn>Home</a>
             </li>
             <li class="nav-branding-item work-menu-item">
-              <a href="/#work" class="nav-link-primary tab-glow" aria-current="page">Work</a>
+              <a href="/#work" class="nav-link-primary" data-toggle-btn data-toggle-active aria-current="page">Work</a>
               <!-- Projects under Work, see js/work-menu.js -->
               <div class="work-menu">
                 <ul class="work-menu-list" aria-label="Projects">
                   <li>
-                    <a href="/work/lumat" class="work-menu-link">
+                    <a href="/work/lumat" class="work-menu-link tab-glow-hover">
                       <img class="work-menu-picture" src="/assets/lake-cam--lumat--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Lumat</span>
                       <span class="work-menu-kind">Mac app</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/work/monty" class="work-menu-link" aria-current="page">
+                    <a href="/work/monty" class="work-menu-link tab-glow-hover" aria-current="page">
                       <img class="work-menu-picture" src="/assets/lake-cam--monty--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Monty</span>
                       <span class="work-menu-kind">Mac app</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/work/poba" class="work-menu-link">
+                    <a href="/work/poba" class="work-menu-link tab-glow-hover">
                       <img class="work-menu-picture" src="/assets/lake-cam--poba--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Poba</span>
                       <span class="work-menu-kind">iOS app</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/work/spriig" class="work-menu-link">
+                    <a href="/work/spriig" class="work-menu-link tab-glow-hover">
                       <img class="work-menu-picture" src="/assets/lake-cam--spriig--menu-thumb.webp" width="168" height="112" alt="" />
                       <span>Spriig</span>
                       <span class="work-menu-kind">Web and 3D</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/work/capstone" class="work-menu-link">
-                      <img class="work-menu-picture" src="/assets/lake-cam--capstone--menu-thumb.webp" width="168" height="112" alt="" />
-                      <span>Capstone</span>
-                      <span class="work-menu-kind">Coming soon</span>
                     </a>
                   </li>
                 </ul>
               </div>
             </li>
             <li class="nav-branding-item">
-              <a href="/about" class="nav-link-primary">About</a>
+              <a href="/about" class="nav-link-primary" data-toggle-btn>About</a>
             </li>
+            <li class="nav-toggle-bg tab-glow" aria-hidden="true"></li>
           </ul>
         </li>
       </ul>
@@ -485,8 +494,34 @@
               <figure class="figure-card figure-card-dark story-player sticky-screens">
                 <div class="monty-screen-frame">
                   <div class="story-player-stage" role="group" aria-roledescription="carousel" aria-label="Capture screens" tabindex="0">
+                    <div class="app-stage" data-scene="capture" aria-hidden="true">
+                      <div class="app-stage-scene">
+                        <img class="app-stage-desktop" src="/assets/lake-cam--monty--capture-stage--desktop.webp" width="1728" height="1117" alt="" loading="lazy" decoding="async" />
+                        <div class="keycaps keycaps-on-stage">
+                          <span class="keycap" data-key="Alt"><span class="keycap-shadow"></span><span class="keycap-body"><span class="keycap-top">⌥</span></span></span>
+                          <span class="keycap keycap-wide" data-key=" "><span class="keycap-shadow"></span><span class="keycap-body"><span class="keycap-top">Space</span></span></span>
+                        </div>
+                        <span class="app-stage-dim"></span>
+                        <div class="app-stage-menu">
+                          <img src="/assets/lake-cam--monty--capture-stage--menu-neutral.webp" width="634" height="618" alt="" loading="lazy" decoding="async" />
+                          <img class="app-stage-menu-lit" src="/assets/lake-cam--monty--capture-stage--menu.webp" width="634" height="618" alt="" loading="lazy" decoding="async" />
+                        </div>
+                        <span class="app-stage-glow"></span>
+                        <img class="app-stage-saved" src="/assets/lake-cam--monty--capture-stage--saved.webp" width="616" height="609" alt="" loading="lazy" decoding="async" />
+                        <span class="app-stage-save-lit"></span>
+                        <div class="app-stage-toast">
+                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5" /><path d="M5.5 8.25 7.25 10l3.25-3.75" /></svg>
+                          <span>Your capture has been saved</span>
+                        </div>
+                        <img class="app-stage-cursor" src="/assets/lake-cam--monty--capture-stage--cursor.webp" width="103" height="103" alt="" loading="lazy" decoding="async" />
+                      </div>
+                    </div>
                     <div class="story-player-slide is-current">
-                      <img src="/assets/lake-cam--monty--final-screens--capture-1-1-shortcut.webp" width="720" height="466" alt="Option Space keys shown over a dimmed Mac desktop with an art direction board open" loading="lazy" decoding="async" draggable="false" />
+                      <img src="/assets/lake-cam--monty--final-screens--capture-1-shortcut.webp" width="720" height="466" alt="Option Space keys shown over a dimmed Mac desktop with an art direction board open" loading="lazy" decoding="async" draggable="false" />
+                      <div class="keycaps keycaps-on-screen" aria-hidden="true">
+                        <span class="keycap" data-key="Alt"><span class="keycap-shadow"></span><span class="keycap-body"><span class="keycap-top">⌥</span></span></span>
+                        <span class="keycap keycap-wide" data-key=" "><span class="keycap-shadow"></span><span class="keycap-body"><span class="keycap-top">Space</span></span></span>
+                      </div>
                     </div>
                     <div class="story-player-slide" aria-hidden="true">
                       <img src="/assets/lake-cam--monty--final-screens--capture-2-a-radial-menu.webp" width="720" height="466" alt="Monty's circular capture menu over the board, split into Screen, File, Note and Audio, with the cursor on Screen" loading="lazy" decoding="async" draggable="false" />
@@ -508,12 +543,12 @@
                   <span class="story-player-caption" hidden>
                     <span class="main-caption">Capture menu</span>
                     <span class="figure-card-text">Screen, file, note or audio</span>
-                    <span class="sticky-screens-note">A round menu over the work picks what to save: screen, file, note or&nbsp;audio.</span>
+                    <span class="sticky-screens-note">Pick what to save from a round menu over your work: screen, file, note or&nbsp;audio.</span>
                   </span>
                   <span class="story-player-caption" hidden>
                     <span class="main-caption">Saved</span>
                     <span class="figure-card-text">Goes straight to the Inbox</span>
-                    <span class="sticky-screens-note">It gets a smart name and an optional note, then goes to the Inbox&nbsp;unsorted.</span>
+                    <span class="sticky-screens-note">The capture gets a smart name and optional note, then waits in the&nbsp;Inbox.</span>
                   </span>
                   <button type="button" class="story-player-pause" aria-label="Pause">
                     <svg class="is-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor" /><rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor" /></svg>
@@ -536,6 +571,21 @@
                     <div class="story-player-slide" aria-hidden="true">
                       <img src="/assets/lake-cam--monty--final-screens--retrieval-3-act-on-it.webp" width="720" height="466" alt="A saved café table photo opened in full, with its colour palette, room and related captures" loading="lazy" decoding="async" draggable="false" />
                     </div>
+                    <div class="app-stage" data-scene="retrieve" aria-hidden="true">
+                      <div class="app-stage-scene">
+                        <img class="app-stage-desktop" src="/assets/lake-cam--monty--retrieve-stage--desktop.webp" width="1728" height="1117" alt="" loading="lazy" decoding="async" />
+                        <span class="app-stage-glow"></span>
+                        <img class="app-stage-preview" src="/assets/lake-cam--monty--retrieve-stage--preview.webp" width="433" height="362" alt="" loading="lazy" decoding="async" />
+                        <img class="app-stage-results" src="/assets/lake-cam--monty--retrieve-stage--results.webp" width="530" height="429" alt="" loading="lazy" decoding="async" />
+                        <span class="app-stage-row-lit"></span>
+                        <img class="app-stage-bar" src="/assets/lake-cam--monty--retrieve-stage--bar.webp" width="493" height="92" alt="" loading="lazy" decoding="async" />
+                        <span class="app-stage-query"><span class="app-stage-typed"></span><span class="app-stage-caret"></span><span class="app-stage-placeholder">Search...</span></span>
+                        <img class="app-stage-detail" src="/assets/lake-cam--monty--retrieve-stage--detail.webp" width="1368" height="682" alt="" loading="lazy" decoding="async" />
+                        <img class="app-stage-actions" src="/assets/lake-cam--monty--retrieve-stage--actions.webp" width="1320" height="80" alt="" loading="lazy" decoding="async" />
+                        <span class="app-stage-action-lit"></span>
+                        <img class="app-stage-cursor" src="/assets/lake-cam--monty--capture-stage--cursor.webp" width="103" height="103" alt="" loading="lazy" decoding="async" />
+                      </div>
+                    </div>
                     <div class="story-player-progress" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
                     <button type="button" class="story-player-arrow is-prev" aria-label="Previous screen"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
                     <button type="button" class="story-player-arrow is-next" aria-label="Next screen"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
@@ -555,7 +605,7 @@
                   <span class="story-player-caption" hidden>
                     <span class="main-caption">Act on it</span>
                     <span class="figure-card-text">Open, edit or summarise</span>
-                    <span class="sticky-screens-note">Opening a capture shows its colour palette, its room and related&nbsp;captures.</span>
+                    <span class="sticky-screens-note">The full view shows its colours, room and related captures, with actions&nbsp;below.</span>
                   </span>
                   <button type="button" class="story-player-pause" aria-label="Pause">
                     <svg class="is-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor" /><rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor" /></svg>
@@ -591,7 +641,7 @@
                 </div>
                 <figcaption>
                   <span class="main-caption">Group</span>
-                  <span class="figure-card-text">Clustered by subject</span>
+                  <span class="figure-card-text">Clustered by theme</span>
                   <span class="sticky-screens-note">Monty clusters the room by theme and explains its grouping in a chat&nbsp;alongside.</span>
                 </figcaption>
               </figure>
@@ -627,11 +677,11 @@
           <div class="section-container monty-section-head reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow monty-eyebrow-large">Reflection</p>
-              <h2 class="h2-sans h2-sans-tight">Designing around <span class="text-highlight">my workflow</span></h2>
-              <ul class="reflection-list reflection-list-long">
-                <li><span class="reflection-bullet"><img src="/assets/glyph-monty.svg" width="20" height="20" alt="" /></span><div><p>Designing around my own workflow made me question how much effort I put into maintaining organizational systems, especially when that effort could be better spent on the work&nbsp;itself.</p></div></li>
-                <li><span class="reflection-bullet"><img src="/assets/glyph-monty.svg" width="20" height="20" alt="" /></span><div><p>I often revisited features I had already cut. Managing scope, I learned, means writing down the reasoning behind each decision, not just keeping a list of&nbsp;priorities.</p></div></li>
-                <li><span class="reflection-bullet"><img src="/assets/glyph-monty.svg" width="20" height="20" alt="" /></span><div><p>Working with a mentor gave me an outside view of a problem I was personally invested in. It helped me question my assumptions and make more deliberate decisions throughout the&nbsp;project.</p></div></li>
+              <h2 class="h2-sans h2-sans-tight">Designing around my workflow</h2>
+              <ul class="reflection-cards monty-reflection-cards">
+                <li class="reflection-card monty-reflection-keyboard"><p>Designing around my own workflow made me question how much effort I put into maintaining organizational systems, especially when that effort could be better spent on the work&nbsp;itself.</p></li>
+                <li class="reflection-card monty-reflection-magnifier"><p>I often revisited features I had already cut. Managing scope, I learned, means writing down the reasoning behind each decision, not just keeping a list of&nbsp;priorities.</p></li>
+                <li class="reflection-card monty-reflection-eye"><p>Working with a mentor gave me an outside view of a problem I was personally invested in. It helped me question my assumptions and make more deliberate decisions throughout the&nbsp;project.</p></li>
               </ul>
             </div>
           </div>
@@ -641,8 +691,10 @@
     </div>
 
     <!-- Project switcher -->
-    <div class="project-switcher-blur" aria-hidden="true"></div>
+    <nav class="section-rail" aria-label="Sections on this page"><ol></ol><span class="section-rail-label" aria-hidden="true"></span></nav>
+    <div class="project-switcher-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     <nav class="project-switcher" aria-label="Case studies">
+      <ul class="project-switcher-sections" id="project-sections"></ul>
       <div class="project-switcher-card" aria-hidden="true">
         <div class="project-switcher-picture">
           <img data-preview="prev" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/lake-cam--lumat--hero-screen-product-design-mac-app.webp" alt="" loading="lazy" decoding="async" />
@@ -657,11 +709,11 @@
         <a class="project-switcher-arrow" data-preview="prev" href="/work/lumat" aria-label="Previous case study: Lumat">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14.25 8H2M8.25 1.75 2 8l6.25 6.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </a>
-        <p class="project-switcher-name">Monty</p>
+        <button type="button" class="project-switcher-name" aria-expanded="false" aria-controls="project-sections" aria-label="Monty: sections on this page">Monty</button>
         <a class="project-switcher-arrow" data-preview="next" href="/work/poba" aria-label="Next case study: Poba">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.75 8H14M7.75 1.75 14 8l-6.25 6.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </a>
-        <span class="project-switcher-progress" aria-hidden="true"><i></i><i class="is-current"></i><i></i><i></i><i></i></span>
+        <span class="project-switcher-progress" aria-hidden="true"><i></i><i class="is-current"></i><i></i><i></i></span>
       </div>
     </nav>
 
@@ -676,28 +728,33 @@
       //     document.getElementById("header-placeholder").innerHTML = data;
       //   });
 
-      fetch("/includes/footer-1.html")
+      fetch("/includes/footer-1.html?v=2")
         .then((response) => response.text())
         .then((data) => {
           document.getElementById("footer-placeholder").innerHTML = data;
           document.getElementById("copyright-years").textContent = new Date().getFullYear();
         });
     </script>
-    <script defer src="/js/sticky-nav.js"></script>
+    <script defer src="/js/sticky-nav.js?v=20261210b"></script>
     <script defer src="/js/mobile-nav.js"></script>
     <script defer src="/js/work-menu.js"></script>
+    <script defer src="/js/nav-toggle.js?v=20261210g"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script defer src="/js/logo-pulse.js"></script>
     <script defer src="/js/scroll-reveal.js"></script>
     <script defer src="/js/user-cursor.js"></script>
-    <script defer src="/js/project-switcher.js?v=20261209b"></script>
+    <script defer src="/js/project-switcher.js?v=20261210d"></script>
+    <script defer src="/js/section-rail.js?v=20261210c"></script>
     <script defer src="/js/glass-float.js"></script>
-    <script defer src="/js/keycaps.js"></script>
-    <script defer src="/js/pipeline.js"></script>
+    <script defer src="/js/keycaps.js?v=20261209b"></script>
+    <script defer src="/js/pipeline.js?v=20261209"></script>
     <script defer src="/js/story-player.js?v=20261209d"></script>
     <script defer src="/js/magic-transform.js"></script>
     <script defer src="/js/mood-chart.js?v=20261231e"></script>
-    <script defer src="/js/sticky-screens.js?v=20261209d"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js"></script>
+    <script defer src="/js/sticky-screens.js?v=20261210f"></script>
+    <script defer src="/js/app-stage.js?v=20261210b"></script>
     <script defer src="/js/image-zoom.js?v=20261209"></script>
+    <script defer src="/js/page-transition.js?v=20261210g"></script>
   </body>
 </html>

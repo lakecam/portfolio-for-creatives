@@ -90,7 +90,11 @@
   aspect-ratio: 1;
   translate: -50% -50%;
   background: conic-gradient(from 0deg, transparent 0deg, transparent 170deg, rgba(255, 252, 63, 0.35) 250deg, #fffc3f 320deg, #fffde0 352deg, transparent 360deg);
-  animation: pipeline-spin 2.2s linear infinite;
+  animation: pipeline-spin 2.2s linear infinite paused;
+}
+/* Only the running step's light turns, so idle steps cost nothing */
+.pipeline.is-running .pipeline-step[data-state="running"] .pipeline-beam::before {
+  animation-play-state: running;
 }
 .pipeline-beam::after {
   content: "";

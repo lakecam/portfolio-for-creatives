@@ -1,0 +1,72 @@
+<svg width="418" height="185" viewBox="0 0 418 185" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#clip0_1637_560)">
+<g opacity="0.5">
+<mask id="mask0_1637_560" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="289" y="74" width="138" height="138">
+<path d="M401.015 74.3281L289.667 100.076L315.415 211.424L426.763 185.676L401.015 74.3281Z" fill="white"/>
+<path d="M386.226 126.623C391.262 148.402 377.688 170.142 355.909 175.178C334.13 180.214 312.391 166.641 307.354 144.861C302.318 123.082 315.892 101.343 337.671 96.3067C359.45 91.2705 381.19 104.844 386.226 126.623Z" fill="black"/>
+</mask>
+<g mask="url(#mask0_1637_560)">
+<path d="M350.137 137.832C352.923 133.371 358.797 132.013 363.259 134.798L411.813 165.115L412.615 165.67C416.43 168.627 417.459 174.053 414.847 178.236C412.236 182.419 406.908 183.877 402.576 181.746L401.726 181.27L353.171 150.953C348.71 148.168 347.352 142.294 350.137 137.832Z" fill="url(#paint0_linear_1637_560)"/>
+</g>
+<mask id="mask1_1637_560" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="306" y="95" width="82" height="82">
+<path d="M386.226 126.623C391.262 148.402 377.688 170.142 355.909 175.178C334.13 180.214 312.391 166.641 307.354 144.861C302.318 123.082 315.892 101.343 337.671 96.3067C359.45 91.2705 381.19 104.844 386.226 126.623Z" fill="black"/>
+</mask>
+<g mask="url(#mask1_1637_560)">
+<g opacity="0.95" filter="url(#filter0_f_1637_560)">
+<path d="M350.137 137.832C352.923 133.371 358.797 132.013 363.259 134.798L411.813 165.115L412.615 165.67C416.43 168.627 417.459 174.053 414.847 178.236C412.236 182.419 406.908 183.877 402.576 181.746L401.726 181.27L353.171 150.953C348.71 148.168 347.352 142.294 350.137 137.832Z" fill="url(#paint1_linear_1637_560)"/>
+</g>
+</g>
+<foreignObject x="292.59" y="87.2568" width="108.399" height="108.399"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.73px);clip-path:url(#bgblur_1_1637_560_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter1_di_1637_560)">
+<use xlink:href="#stroke0_1637_560" fill="url(#paint2_linear_1637_560)"/>
+<mask id="stroke1_1637_560" fill="white">
+<use xlink:href="#stroke0_1637_560"/>
+</mask>
+<path d="M386.226 126.623C391.262 148.402 377.688 170.142 355.909 175.178C334.13 180.214 312.391 166.641 307.354 144.861C302.318 123.082 315.892 101.343 337.671 96.3067C359.45 91.2705 381.19 104.844 386.226 126.623Z" stroke-width="3.72672" stroke="white" stroke-opacity="0.25" mask="url(#stroke1_1637_560)"/>
+</g>
+<path d="M382.746 127.428C378.154 107.57 358.333 95.1945 338.476 99.7863C318.618 104.378 306.242 124.199 310.834 144.057C315.426 163.914 335.247 176.29 355.105 171.698L355.909 175.178C334.13 180.214 312.391 166.641 307.354 144.861C302.318 123.082 315.892 101.343 337.671 96.3067C359.45 91.2705 381.19 104.844 386.226 126.623C391.262 148.402 377.688 170.142 355.909 175.178L355.105 171.698C374.962 167.107 387.338 147.285 382.746 127.428Z" fill="url(#paint3_linear_1637_560)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_1637_560" x="338.405" y="123.066" width="88.176" height="69.9387" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="5.14288" result="effect1_foregroundBlur_1637_560"/>
+</filter>
+<filter id="filter1_di_1637_560" x="292.59" y="87.2568" width="108.399" height="108.399" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5.71431"/>
+<feGaussianBlur stdDeviation="6.85717"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.55 0 0 0 0 0.52 0 0 0 0 0.1 0 0 0 0.35 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1637_560"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1637_560" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1.37143"/>
+<feGaussianBlur stdDeviation="0.857146"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.8 0"/>
+<feBlend mode="normal" in2="shape" result="effect2_innerShadow_1637_560"/>
+</filter>
+<clipPath id="bgblur_1_1637_560_clip_path" transform="translate(-292.59 -87.2568)"><path d="M386.226 126.623C391.262 148.402 377.688 170.142 355.909 175.178C334.13 180.214 312.391 166.641 307.354 144.861C302.318 123.082 315.892 101.343 337.671 96.3067C359.45 91.2705 381.19 104.844 386.226 126.623Z"/>
+</clipPath><linearGradient id="paint0_linear_1637_560" x1="375.787" y1="129.038" x2="389.197" y2="187.031" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFFC3F"/>
+<stop offset="1" stop-color="#D9CF00"/>
+</linearGradient>
+<linearGradient id="paint1_linear_1637_560" x1="375.787" y1="129.038" x2="389.197" y2="187.031" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFFC3F"/>
+<stop offset="1" stop-color="#D9CF00"/>
+</linearGradient>
+<linearGradient id="paint2_linear_1637_560" x1="337.671" y1="96.3067" x2="355.909" y2="175.178" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.22"/>
+<stop offset="1" stop-color="white" stop-opacity="0.06"/>
+</linearGradient>
+<linearGradient id="paint3_linear_1637_560" x1="337.671" y1="96.3067" x2="348.233" y2="141.983" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_1637_560">
+<rect width="417.333" height="185" rx="24" fill="white"/>
+</clipPath>
+<path id="stroke0_1637_560" d="M386.226 126.623C391.262 148.402 377.688 170.142 355.909 175.178C334.13 180.214 312.391 166.641 307.354 144.861C302.318 123.082 315.892 101.343 337.671 96.3067C359.45 91.2705 381.19 104.844 386.226 126.623Z"/>
+</defs>
+</svg>

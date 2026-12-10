@@ -1,17 +1,44 @@
 /* ------------------------------------------------------------------- */
 /* Sticky Screens                                                      */
 /* On desktop, a set of screens turns into a list of captions on the   */
-/* left and one large screen on the right that stays in view while the */
-/* captions scroll past. Each new screen slides up over the last, and  */
-/* a line down the captions fills as you read, with a dot per caption. */
-/* Works on a row of screen cards (Distill) and on a story player      */
-/* (Capture, Retrieve). Phones and tablets keep the cards and players. */
+/* left and one large screen on the right that stays in view. Each    */
+/* caption's words hold beside the top of the screen until the next   */
+/* caption takes over, and its screen slides up over the last. A line */
+/* down the captions fills as you read, with a dot per caption, and   */
+/* step headings hold at the top until the next step's heading.       */
+/* Works on a row of screen cards (Monty's Distill, Lumat's final     */
+/* screens) and on a story player (Capture, Retrieve). Phones and      */
+/* tablets keep the cards and players.                                 */
 /* Needs sticky-screens.js. Safely delete this file if unused.         */
 /* ------------------------------------------------------------------- */
 
+/* The colour of the current caption, the line and the dots. Each case
+   study can set its own; Monty's is its yellow, Lumat's its lime */
+.sticky-screens,
+.has-sticky-line {
+  --sticky-accent: #fff;
+  --sticky-glow: none;
+}
+.project-monty :is(.sticky-screens, .has-sticky-line) {
+  --sticky-accent: #fff94d;
+  --sticky-glow: 0 0 8px rgb(255 249 77 / 0.6), 0 0 24px rgb(255 249 77 / 0.4);
+}
+.project-lumat :is(.sticky-screens, .has-sticky-line) {
+  --sticky-accent: #bbf451;
+  --sticky-glow: 0 0 8px rgb(187 244 81 / 0.6), 0 0 24px rgb(187 244 81 / 0.4);
+}
+
 /* The longer note under each caption only shows in the desktop layout */
-.sticky-screens-note {
+.sticky-screens-note,
+.sticky-screens-line {
   display: none;
+}
+
+/* Lumat's cards keep their usual 16px apart on phones */
+@media (max-width: 37.5rem) {
+  .project-lumat .section-container.sticky-screens > .section-item + .section-item {
+    margin-top: 0;
+  }
 }
 
 @media (min-width: 992px) {
@@ -21,6 +48,9 @@
     grid-template-columns: 18.75rem minmax(0, 1fr);
     column-gap: 2.5rem;
     align-items: start;
+    margin-top: 2rem; /* Same gap under "Distill" as under the other steps */
+    padding-left: 3rem; /* Lines up with the story players and headings */
+    padding-right: 3rem;
   }
   .section-container.sticky-screens > .section-item,
   .section-container.sticky-screens .figure-card {
@@ -63,22 +93,41 @@
     flex-direction: column;
     gap: 0.75rem;
     align-items: flex-start;
-    min-height: 40vh;
+    min-height: 70vh; /* How much you scroll for each screen */
     padding: 1.25rem 0 1.25rem 1.5rem;
     text-align: left;
-    border-left: 2px solid #3f3f46;
   }
-  .sticky-screens :is(.main-caption, .sticky-screens-note) {
-    transition: color 300ms ease;
+
+  /* The words hold here, level with the screen, until the next
+     caption's row pushes them up and takes their place */
+  .sticky-screens-text {
+    position: sticky;
+    top: max(8.5rem, calc(50vh - 19.5rem));
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+    transition: opacity 500ms ease;
   }
-  .sticky-screens .main-caption {
+  .is-past > .sticky-screens-text {
+    opacity: 0;
+  }
+  .sticky-screens :is(.main-caption, .sticky-screens-note, .figure-card-text) {
+    transition: color 500ms ease, text-shadow 500ms ease;
+  }
+  .project-page .sticky-screens .main-caption {
+    text-wrap: balance;
     color: #8b8b94;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
   }
-  .sticky-screens .is-current .main-caption {
-    color: #fff;
+  .project-page .sticky-screens .is-current.is-reached .main-caption {
+    color: var(--sticky-accent);
+    text-shadow: var(--sticky-glow);
   }
-  /* Here the longer note replaces the short line under each title */
-  .sticky-screens .figure-card-text {
+  /* Here the longer note replaces the short line under each title.
+     Captions without a note keep their line, in the same colours */
+  .sticky-screens figcaption:has(.sticky-screens-note) .figure-card-text {
     display: none;
   }
   .sticky-screens-note {
@@ -87,70 +136,174 @@
     font-size: 0.875rem;
     line-height: 1.5;
   }
-  .sticky-screens .is-current .sticky-screens-note {
+  .project-page .sticky-screens figcaption .figure-card-text {
+    color: #8b8b94;
+    line-height: 1.5; /* Figma's Caption style, same as the notes */
+  }
+  .sticky-screens .is-current.is-reached .sticky-screens-note,
+  .project-page .sticky-screens .is-current.is-reached .figure-card-text {
     color: #d4d4d8;
   }
 
-  /* The line fills down through each caption as you scroll past it */
-  :is(.section-container.sticky-screens figcaption, .story-player.sticky-screens .story-player-caption)::before {
+  /* A dot on the line beside each title, travelling with its words and
+     filled once its caption is reached */
+  .sticky-screens-text::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: -2px;
-    width: 2px;
-    height: 100%;
-    background: #fff;
-    transform: scaleY(var(--fill, 0));
-    transform-origin: top;
-  }
-
-  /* A dot beside each title, filled once its caption is reached */
-  :is(.section-container.sticky-screens figcaption, .story-player.sticky-screens .story-player-caption)::after {
-    content: "";
-    position: absolute;
-    top: 1.25rem;
-    left: -6px;
+    top: 0.3rem;
+    left: calc(-1.5rem - 4px);
     width: 10px;
     height: 10px;
     border: 1.5px solid #52525b;
     border-radius: 50%;
     background: #18181b;
-    transition: background-color 300ms ease, border-color 300ms ease;
+    transition: background-color 500ms ease, border-color 500ms ease;
   }
-  :is(.section-container.sticky-screens figcaption, .story-player.sticky-screens .story-player-caption).is-reached::after {
-    border-color: #fff;
-    background: #fff;
+  .is-reached > .sticky-screens-text::before {
+    border-color: var(--sticky-accent);
+    background: var(--sticky-accent);
+  }
+
+  /* One line through every step in the section, under the caption
+     lines, so the gaps and headings between them are joined up */
+  .has-sticky-line {
+    position: relative;
+  }
+  .sticky-screens-line {
+    position: absolute;
+    z-index: 0;
+    display: block;
+    width: 2px;
+    background: #3f3f46;
+    pointer-events: none;
+    /* Cut off at the held screen's top edge; --cut is set by sticky-screens.js */
+    -webkit-mask-image: linear-gradient(transparent var(--cut, 0px), #000 var(--cut, 0px));
+    mask-image: linear-gradient(transparent var(--cut, 0px), #000 var(--cut, 0px));
+  }
+  .sticky-screens-line::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--sticky-accent);
+    transform: scaleY(var(--fill, 0));
+    transform-origin: top;
+  }
+  /* Step headings line up with the caption words and hold at the top
+     until the next step's heading takes over, with a dot on the line */
+  .has-sticky-line .h3-step {
+    position: relative;
+    padding-left: calc(var(--to-line, 0px) + 1.5rem);
+  }
+  .has-sticky-line .sticky-stories .h3-step {
+    position: sticky;
+    top: calc(max(8.5rem, calc(50vh - 19.5rem)) - 2.75rem);
+    z-index: 4;
+  }
+  .has-sticky-line .monty-screens-head {
+    position: sticky;
+    top: calc(max(8.5rem, calc(50vh - 19.5rem)) - 2.75rem - var(--head-offset, 0px));
+    z-index: 4;
+  }
+  /* A strip of the section's own background behind a held heading, so
+     the caption it's handing over from slides under it, not through it.
+     The strip starts past the line, which stays in view */
+  .has-sticky-line .h3-step::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -2rem;
+    right: 0;
+    bottom: -1rem;
+    left: calc(var(--to-line, 0px) + 0.75rem);
+    background: var(--neutral-900);
+  }
+  .has-sticky-line .h3-step::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(var(--to-line, 0px) - 6px);
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border: 1.5px solid #52525b;
+    border-radius: 50%;
+    background: #18181b;
+    transition: background-color 500ms ease, border-color 500ms ease;
+  }
+  .has-sticky-line .h3-step.is-reached::before {
+    border-color: var(--sticky-accent);
+    background: var(--sticky-accent);
   }
 
   /* The frame stays in view while its captions scroll past */
-  .sticky-screens .monty-screen-frame {
+  /* A little room under the last caption, so it and the last screen
+     hold for a moment before the section scrolls on */
+  .section-container.sticky-screens > .section-item:last-of-type figcaption,
+  .story-player.sticky-screens .story-player-caption:last-of-type {
+    min-height: calc(70vh + 85vh);
+  }
+
+  .sticky-screens :is(.monty-screen-frame, .lumat-screen-frame, .spriig-screen-frame) {
     position: sticky;
     top: max(6rem, calc(50vh - 19.5rem));
     grid-column: 2;
-    grid-row: 1 / span 4;
+    grid-row: 1 / span 5;
+    padding: 0; /* Just the 8px bezel, as in Figma */
     border: 0.5rem solid var(--neutral-800);
     border-radius: 16px;
   }
+  .sticky-screens :is(.monty-screen-frame, .lumat-screen-frame) :is(img, .story-player-stage) {
+    border-radius: 8px;
+  }
   .story-player.sticky-screens .monty-screen-frame {
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 4;
   }
 
-  /* Every screen sits in the same spot. The current one slides up over
-     the ones before it, which shrink back and dim like a stack of cards */
-  :is(.section-container.sticky-screens .monty-screen-frame, .story-player.sticky-screens .story-player-slide) {
+  /* Every screen sits in the same spot, inside the same still bezel. The
+     current picture slides up over the ones before it, which shrink back
+     and dim like a stack of cards, all inside the screen's own edges */
+  .section-container.sticky-screens :is(.monty-screen-frame, .lumat-screen-frame, .spriig-screen-frame) {
+    overflow: hidden;
+  }
+  /* Only the bottom frame keeps its fill, so the ones stacked above it
+     show the pictures underneath until their own slides in */
+  .section-container.sticky-screens > .section-item + .section-item :is(.monty-screen-frame, .lumat-screen-frame, .spriig-screen-frame) {
+    background: none;
+  }
+  :is(.section-container.sticky-screens :is(.monty-screen-frame, .lumat-screen-frame) img, .story-player.sticky-screens .story-player-slide) {
     opacity: 0;
     transform: translateY(3rem);
     transition:
-      opacity 400ms ease,
-      transform 500ms cubic-bezier(0.2, 0, 0, 1),
-      filter 400ms ease;
+      opacity 700ms cubic-bezier(0.2, 0, 0, 1),
+      transform 900ms cubic-bezier(0.2, 0, 0, 1),
+      filter 700ms ease;
   }
-  :is(.section-container.sticky-screens .monty-screen-frame, .story-player.sticky-screens .story-player-slide).is-past {
+  :is(.section-container.sticky-screens :is(.monty-screen-frame, .lumat-screen-frame).is-past img, .story-player.sticky-screens .story-player-slide.is-past) {
     opacity: 1;
     transform: scale(0.96);
     filter: brightness(0.6);
   }
-  :is(.section-container.sticky-screens .monty-screen-frame, .story-player.sticky-screens .story-player-slide).is-current {
+  :is(.section-container.sticky-screens :is(.monty-screen-frame, .lumat-screen-frame).is-current img, .story-player.sticky-screens .story-player-slide.is-current) {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Spriig's pages scroll inside their window, so the window itself
+     slides in and stacks instead of the picture */
+  .section-container.sticky-screens .spriig-screen-frame > :is(.page-scroll, .phone-pair) {
+    opacity: 0;
+    transform: translateY(3rem);
+    transition:
+      opacity 700ms cubic-bezier(0.2, 0, 0, 1),
+      transform 900ms cubic-bezier(0.2, 0, 0, 1),
+      filter 700ms ease;
+  }
+  .section-container.sticky-screens .spriig-screen-frame.is-past > :is(.page-scroll, .phone-pair) {
+    opacity: 1;
+    transform: scale(0.96);
+    filter: brightness(0.6);
+  }
+  .section-container.sticky-screens .spriig-screen-frame.is-current > :is(.page-scroll, .phone-pair) {
     opacity: 1;
     transform: none;
   }
@@ -161,7 +314,7 @@
   .sticky-screens *::after {
     transition: none !important;
   }
-  :is(.section-container.sticky-screens .monty-screen-frame, .story-player.sticky-screens .story-player-slide) {
+  :is(.section-container.sticky-screens :is(.monty-screen-frame, .lumat-screen-frame) img, .section-container.sticky-screens .spriig-screen-frame > *, .story-player.sticky-screens .story-player-slide) {
     transform: none !important;
   }
 }

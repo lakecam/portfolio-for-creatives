@@ -1,0 +1,279 @@
+/* ------------------------------------------------------------------- */
+/* App Stage                                                           */
+/* On desktop, a story player's screens are replaced by a small live   */
+/* stage built from the design's own layers. As each caption scrolls   */
+/* in, the cursor moves, keys press and panels open, the way the app   */
+/* would. The stage is drawn at the design's size (1728 × 1117) and    */
+/* scaled to fit. Phones keep the plain screens.                       */
+/* Needs app-stage.js and Motion. Safely delete this file if unused.   */
+/* ------------------------------------------------------------------- */
+
+.app-stage {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .story-player.sticky-screens .app-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #000;
+  }
+  /* The plain screens stay underneath for screen readers, never on show */
+  .story-player.sticky-screens:has(.app-stage) .story-player-stage .story-player-slide {
+    opacity: 0;
+    transition: none;
+  }
+
+  .app-stage-scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1728px;
+    height: 1117px;
+    transform: scale(var(--stage-scale, 0.5));
+    transform-origin: 0 0;
+  }
+  .app-stage-scene > * {
+    position: absolute;
+    pointer-events: none;
+  }
+  /* Undo the screen-frame picture rules: each layer keeps its own size */
+  .app-stage .app-stage-scene img {
+    display: block;
+    max-width: none;
+    aspect-ratio: auto;
+    object-fit: fill;
+    border-radius: 0;
+  }
+  .app-stage .app-stage-desktop {
+    inset: 0;
+    width: 1728px;
+    height: 1117px;
+  }
+  .app-stage .app-stage-menu {
+    top: 40px;
+    left: 159px;
+    width: 634px;
+    height: 618px;
+    opacity: 0;
+  }
+  .app-stage .app-stage-dim {
+    inset: 0;
+    background: #000;
+    opacity: 0;
+  }
+  /* The lit menu sits inside the plain one, so they open and move as one */
+  .app-stage .app-stage-menu img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .app-stage .app-stage-menu .app-stage-menu-lit {
+    opacity: 0;
+  }
+  /* Save, lit up under the cursor, on the button's own box */
+  .app-stage .app-stage-save-lit {
+    top: 986px;
+    left: 1543px;
+    width: 103px;
+    height: 48px;
+    border-radius: 8px;
+    background: rgb(255 253 99 / 0.18);
+    box-shadow: inset 0 0 0 2px rgb(255 253 99 / 0.7), 0 0 24px rgb(255 249 77 / 0.35);
+    opacity: 0;
+  }
+  /* The toast that answers Save, in the site toast's glass and yellow tick,
+     with the app's own type (Figtree stands in for Circular Std) */
+  .app-stage .app-stage-toast {
+    right: 48px;
+    bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 20px 15px 16px;
+    border: 1px solid rgb(113 113 123 / 0.5);
+    border-radius: 999px;
+    background: rgb(39 39 42 / 0.85);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+    color: #f4f4f5;
+    font-family: "Figtree", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  /* The page sets Allo on every element, so the words take the app's type back */
+  .app-stage :is(.app-stage-toast, .app-stage-query) * {
+    font-family: inherit;
+  }
+  .app-stage .app-stage-toast svg {
+    width: 20px;
+    height: 20px;
+    color: #fffc3f;
+  }
+  .app-stage .app-stage-glow {
+    top: 420px;
+    left: 1000px;
+    width: 780px;
+    height: 720px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 249 77 / 0.22), rgb(255 249 77 / 0));
+    opacity: 0;
+  }
+  .app-stage .app-stage-saved {
+    top: 507px;
+    left: 1089px;
+    width: 616px;
+    height: 609px;
+    opacity: 0;
+  }
+  .app-stage .app-stage-cursor {
+    top: 0;
+    left: 0;
+    width: 103px;
+    height: 103px;
+  }
+
+  /* Retrieve: the search bar, its results, the preview and the opened capture */
+  [data-scene="retrieve"] .app-stage-glow {
+    top: 135px;
+    left: 527px;
+    width: 691px;
+    height: 659px;
+    background: radial-gradient(closest-side, rgb(255 253 99 / 0.3), rgb(255 253 99 / 0));
+  }
+  .app-stage .app-stage-bar {
+    top: 261px;
+    left: 616px;
+    width: 493px;
+    height: 92px;
+    opacity: 0;
+  }
+  .app-stage .app-stage-results {
+    top: 329px;
+    left: 599px;
+    width: 530px;
+    height: 429px;
+    opacity: 0;
+  }
+  .app-stage .app-stage-preview {
+    top: 289px;
+    left: 226px;
+    width: 433px;
+    height: 362px;
+    opacity: 0;
+  }
+  .app-stage .app-stage-detail {
+    top: 112px;
+    left: 188px;
+    width: 1368px;
+    height: 682px;
+    opacity: 0;
+    transform-origin: 432px 331px; /* The photo's middle, where the preview lands */
+  }
+  .app-stage .app-stage-actions {
+    top: 781px;
+    left: 208px;
+    width: 1320px;
+    height: 80px;
+    opacity: 0;
+  }
+  /* The typed words, set where the bar's own text sits */
+  .app-stage .app-stage-query {
+    top: 292px;
+    left: 685px;
+    display: flex;
+    align-items: center;
+    width: 370px;
+    height: 24px;
+    color: rgb(239 244 244);
+    font-family: "Figtree", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0;
+    opacity: 0;
+  }
+  .app-stage .app-stage-placeholder {
+    position: absolute;
+    left: 0;
+    color: rgb(239 244 244 / 0.32);
+  }
+  .app-stage .app-stage-caret {
+    width: 1.5px;
+    height: 17px;
+    margin-left: 1px;
+    background: #fffd63;
+    animation: app-stage-blink 1s steps(1) infinite;
+  }
+  /* The caret only blinks while the stage is on screen */
+  .app-stage:not(.is-visible) .app-stage-caret {
+    animation-play-state: paused;
+  }
+  /* The highlight that moves between results, as in the app */
+  .app-stage .app-stage-row-lit {
+    top: 356px;
+    left: 637px;
+    width: 454px;
+    height: 64px;
+    border-radius: 20px;
+    background: rgb(255 253 99 / 0.16);
+    box-shadow: inset 0 0 0 0.5px rgb(255 253 99 / 0.8);
+    opacity: 0;
+  }
+  .app-stage .app-stage-action-lit {
+    top: 797px;
+    left: 632px;
+    width: 200px;
+    height: 48px;
+    border-radius: 8px;
+    background: rgb(255 253 99 / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(255 253 99 / 0.7), 0 0 18px rgb(255 249 77 / 0.3);
+    opacity: 0;
+  }
+
+  /* The keycaps, drawn at the stage's size */
+  .app-stage .keycaps.keycaps-on-stage {
+    --key: 123px;
+    --travel: 14px;
+    top: 50%;
+    left: 50%;
+    gap: 11px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    translate: -50% -50%;
+  }
+  .keycaps-on-stage .keycap-top {
+    font-size: 33px;
+  }
+  .keycaps-on-stage .keycap:first-child .keycap-top {
+    font-size: 41px;
+  }
+  .keycaps-on-stage :is(.keycap-shadow, .keycap-body) {
+    border-radius: 14px;
+  }
+  .keycaps-on-stage .keycap-top {
+    border-radius: 10px;
+  }
+}
+
+@keyframes app-stage-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-stage .app-stage-caret {
+    animation: none;
+  }
+}

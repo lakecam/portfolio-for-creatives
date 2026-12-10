@@ -31,7 +31,8 @@
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  document.querySelectorAll(".keycaps").forEach((plate) => {
+  // Keys on an app stage are pressed by the stage itself
+  document.querySelectorAll(".keycaps:not(.keycaps-on-stage)").forEach((plate) => {
     const keys = [...plate.querySelectorAll(".keycap")];
     const figure = plate.closest("figure") || plate.parentElement;
     const target = figure.querySelector(".keycaps-target");

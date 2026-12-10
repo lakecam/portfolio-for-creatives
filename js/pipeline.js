@@ -34,12 +34,8 @@
     const steps = [...list.querySelectorAll(".pipeline-step")];
     let visible = false;
     let running = false;
-    let timer = 0;
 
-    const wait = (ms) =>
-      new Promise((done) => {
-        timer = setTimeout(done, ms);
-      });
+    const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
     // Fills the wire above a step from 0 to 1
     const fill = (step) =>
@@ -83,8 +79,8 @@
 
     new IntersectionObserver((entries) => {
       visible = entries.some((entry) => entry.isIntersecting);
+      // Scrolling away lets the current wait finish, then the loop stops
       if (visible && !running) loop();
-      if (!visible) clearTimeout(timer);
     }).observe(list);
   });
 })();

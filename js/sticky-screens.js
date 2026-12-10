@@ -1,13 +1,19 @@
 /* ----------------------------------------------------------------
    Sticky Screens
    ----------------------------------------------------------------
-   Marks the caption nearest the middle of the window, and its
-   screen, as current; screens before it are marked as past. On a
-   story player it only takes over on desktop, where the player's
-   own controls and autoplay are switched off. Each
-   caption also gets --fill, how far the middle of the window has
-   got through it (0 to 1), for the line beside the captions. The CSS only does anything with that on
-   desktop, so phones and tablets keep the plain cards.
+   On desktop, each caption's words hold beside the top of the
+   screen until the next caption scrolls up and takes over, and that
+   caption's screen comes in. Earlier screens are marked as past. On
+   a story player it only takes over on desktop, where the player's
+   own controls and autoplay are switched off.
+
+   Where a section has several of these (Monty's Capture, Retrieve
+   and Distill), one line runs through all of them, filling as you
+   go, and each step heading holds at the top until the next step's
+   heading takes its place.
+
+   The CSS only does anything with this on desktop, so phones and
+   tablets keep the plain cards.
 
    Related files:
      • CSS: styles/sticky-screens.css
@@ -16,14 +22,74 @@
 (() => {
   const desktop = window.matchMedia("(min-width: 992px)");
 
+  // Where the words hold, read from the CSS so the two never disagree.
+  // It only changes with the window's size, so it's read then, not per frame
+  const holdAt = (el) => {
+    const text = el && el.querySelector(".sticky-screens-text");
+    return text ? parseFloat(getComputedStyle(text).top) || 0 : 0;
+  };
+
+  // Runs fn on scroll, once a frame, and only while el is near the screen
+  const whileNear = (el, fn) => {
+    let near = false;
+    let ticking = false;
+    const frame = () => {
+      ticking = false;
+      fn();
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (near && !ticking) {
+          ticking = true;
+          requestAnimationFrame(frame);
+        }
+      },
+      { passive: true }
+    );
+    new IntersectionObserver(
+      (entries) => {
+        near = entries[0].isIntersecting;
+        if (near) fn();
+      },
+      { rootMargin: "100% 0px" }
+    ).observe(el);
+  };
+
+  // On desktop each caption's words get a wrapper that can hold in place;
+  // phones keep the markup exactly as it's written
+  const wrap = (caption) => {
+    if (caption.querySelector(":scope > .sticky-screens-text")) return;
+    const text = document.createElement("span");
+    text.className = "sticky-screens-text";
+    text.append(...caption.childNodes);
+    caption.append(text);
+  };
+  const unwrap = (caption) => {
+    const text = caption.querySelector(":scope > .sticky-screens-text");
+    if (text) text.replaceWith(...text.childNodes);
+  };
+
   document.querySelectorAll(".sticky-screens").forEach((list) => {
     const story = list.classList.contains("story-player");
     const captions = [...list.querySelectorAll(story ? ".story-player-caption" : "figcaption")];
-    const screens = [...list.querySelectorAll(story ? ".story-player-slide" : ".monty-screen-frame")];
+    const screens = [...list.querySelectorAll(story ? ".story-player-slide" : ".monty-screen-frame, .lumat-screen-frame, .spriig-screen-frame")];
     if (!captions.length || captions.length !== screens.length) return;
 
+    const layout = () => captions.forEach(desktop.matches ? wrap : unwrap);
+    layout();
+    desktop.addEventListener("change", layout);
+
+    let shown = -1;
     const show = (index) => {
-      captions.forEach((caption, i) => caption.classList.toggle("is-current", i === index));
+      if (index !== shown) {
+        shown = index;
+        list.dispatchEvent(new CustomEvent("screenchange", { detail: { index } }));
+      }
+      captions.forEach((caption, i) => {
+        caption.classList.toggle("is-current", i === index);
+        caption.classList.toggle("is-past", i < index);
+      });
       screens.forEach((screen, i) => {
         screen.classList.toggle("is-current", i === index);
         screen.classList.toggle("is-past", i < index);
@@ -34,37 +100,105 @@
     // Later screens stack on top of earlier ones
     screens.forEach((screen, i) => (screen.style.zIndex = i + 1));
 
-    // The caption closest to the middle of the window is the current one
-    let ticking = false;
+    let hold = holdAt(list);
+    const measure = () => (hold = holdAt(list));
+    window.addEventListener("resize", measure);
+    desktop.addEventListener("change", measure);
+
+    // A caption takes over once the top of its row reaches the hold line.
+    // Every position is read first and every change made after, so the
+    // page is only laid out once a frame
     const pick = () => {
-      ticking = false;
       if (story && !desktop.matches) return;
-      const middle = window.innerHeight / 2;
-      let best = 0;
-      let bestGap = Infinity;
-      captions.forEach((caption, i) => {
-        const box = caption.getBoundingClientRect();
-        const fill = Math.min(1, Math.max(0, (middle - box.top) / box.height));
-        caption.style.setProperty("--fill", fill.toFixed(3));
-        caption.classList.toggle("is-reached", fill > 0 || i === 0);
-        const gap = Math.abs(box.top + box.height / 2 - middle);
-        if (gap < bestGap) {
-          bestGap = gap;
-          best = i;
-        }
+      const tops = captions.map((caption) => caption.getBoundingClientRect().top);
+      let current = 0;
+      tops.forEach((top, i) => {
+        if (top <= hold + 1) current = i;
       });
-      show(best);
+      // A caption lights up once its row reaches the hold line
+      captions.forEach((caption, i) => caption.classList.toggle("is-reached", tops[i] < hold));
+      show(current);
     };
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(pick);
-        }
-      },
-      { passive: true }
-    );
-    pick();
+    whileNear(list, pick);
+  });
+
+  // One line through every set of captions in a section
+  document.querySelectorAll("section:has(.sticky-screens)").forEach((section) => {
+    const captions = [...section.querySelectorAll(".section-container.sticky-screens figcaption, .story-player.sticky-screens .story-player-caption")];
+    if (!captions.length) return;
+    const line = document.createElement("span");
+    line.className = "sticky-screens-line";
+    line.setAttribute("aria-hidden", "true");
+    section.classList.add("has-sticky-line");
+    section.append(line);
+
+    let headings = [];
+    let top = 0;
+    let hold = 0;
+    let height = 0;
+
+    // Where an element sits in the section's own layout. Rows and the
+    // blocks holding each heading don't stick, so these stay put
+    const at = (el) => {
+      let x = 0;
+      let y = 0;
+      for (let node = el; node && node !== section; node = node.offsetParent) {
+        x += node.offsetLeft;
+        y += node.offsetTop;
+      }
+      return { x, y, height: el.offsetHeight };
+    };
+
+    const place = () => {
+      headings.forEach((heading) => heading.style.removeProperty("--to-line"));
+      if (!desktop.matches) return;
+      hold = holdAt(section) + 10;
+      const first = at(captions[0]);
+      const last = at(captions[captions.length - 1]);
+      const end = last.y + last.height;
+      // The step headings along the line, from just above the first caption
+      headings = [...section.querySelectorAll(".h3-step")].filter((heading) => {
+        const box = at(heading.parentElement);
+        return heading.offsetHeight > 0 && box.y > first.y - 120 && box.y < end;
+      });
+      // Each heading moves over to line up with the caption words, with its dot on the line
+      headings.forEach((heading) => {
+        heading.style.setProperty("--to-line", `${first.x - at(heading.parentElement).x}px`);
+        // A heading in its own block holds by that block, so the block
+        // needs to know how far down inside it the heading sits
+        const block = heading.closest(".section-container");
+        if (!block.querySelector(".sticky-screens")) block.style.setProperty("--head-offset", `${at(heading.parentElement).y - at(block).y}px`);
+      });
+      const start = headings.length ? at(headings[0].parentElement).y + headings[0].offsetHeight / 2 : first.y;
+      top = Math.min(first.y, start);
+      height = end - top;
+      line.style.top = `${top}px`;
+      line.style.left = `${first.x}px`;
+      line.style.height = `${height}px`;
+      fill();
+    };
+
+    // The line stops at the top edge of the held screen, so it never
+    // runs on up the page past it
+    const frame = section.querySelector(".monty-screen-frame, .lumat-screen-frame, .spriig-screen-frame, .story-player-stage");
+    let clear = 0;
+    const measureEdge = () => (clear = frame ? parseFloat(getComputedStyle(frame).top) || 0 : 0);
+    measureEdge();
+    window.addEventListener("resize", measureEdge);
+
+    // Fills down to the hold line, where the current caption's words sit
+    const fill = () => {
+      if (!height) return;
+      const sectionTop = section.getBoundingClientRect().top;
+      const headingTops = headings.map((heading) => heading.getBoundingClientRect().top);
+      const reached = hold - (sectionTop + top);
+      line.style.setProperty("--fill", Math.min(1, Math.max(0, reached / height)).toFixed(4));
+      line.style.setProperty("--cut", `${Math.max(0, clear - (sectionTop + top)).toFixed(1)}px`);
+      headings.forEach((heading, i) => heading.classList.toggle("is-reached", headingTops[i] <= hold));
+    };
+
+    whileNear(section, fill);
+    new ResizeObserver(place).observe(section);
+    desktop.addEventListener("change", place);
   });
 })();

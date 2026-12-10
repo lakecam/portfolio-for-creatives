@@ -198,6 +198,38 @@
   }
 }
 
+/* On a screenshot: the keys float over the screen with no plate, sized
+   to the screen so they keep their place at any width */
+.story-player-slide:has(.keycaps-on-screen) {
+  position: relative;
+  container-type: inline-size;
+}
+.keycaps.keycaps-on-screen {
+  --key: 7.1cqw;
+  --travel: 0.35cqw;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  gap: 0.65cqw;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.keycaps-on-screen .keycap-top {
+  font-size: 1.9cqw;
+}
+.keycaps-on-screen .keycap:first-child .keycap-top {
+  font-size: 2.4cqw;
+}
+.keycaps-on-screen :is(.keycap-shadow, .keycap-body) {
+  border-radius: 0.8cqw;
+}
+.keycaps-on-screen .keycap-top {
+  border-radius: 0.55cqw;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .keycaps-target.is-pulsing {
     animation: none;
