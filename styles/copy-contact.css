@@ -1,0 +1,89 @@
+/* ------------------------------------------------------------------- */
+/* Copy Contact                                                        */
+/* The phone number and email on About, each in its own glass pill.    */
+/* The label rolls up to "Click to copy" on hover, then "Copied" once  */
+/* clicked. Copy Email to Clipboard Button (Osmo Supply), fitted to    */
+/* this site. Needs copy-contact.js. Safely delete this file if unused. */
+/* ------------------------------------------------------------------- */
+
+/* The pill: the same glass as the round links beside it */
+.copy-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px 0 12px;
+  border: 1px solid rgb(113 113 123 / 0.5);
+  border-radius: 999px;
+  background-color: rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(45px);
+  backdrop-filter: blur(45px);
+  box-shadow: 2px 2px 16px -2px rgb(255 255 255 / 0.08);
+  color: var(--neutral-100);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Inside the pill the icon sits on its own, without a circle of its own */
+.about-social .copy-contact .social-orb .button-045__inner {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* One line tall: the three labels stack and the window rolls between them */
+.copy-contact-text {
+  display: flex;
+  flex-direction: column;
+  height: 1.2em;
+  overflow: hidden;
+  line-height: 1.2;
+}
+.copy-contact-text span {
+  white-space: nowrap;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0, 1);
+}
+
+/* Hover or keyboard focus: "Click to copy" rolls up and the pill lights */
+@media (hover: hover) and (pointer: fine) {
+  .copy-contact:hover {
+    background-color: rgb(255 255 255 / 0.16);
+  }
+  .copy-contact:hover .copy-contact-text span {
+    transform: translateY(-100%);
+  }
+}
+.copy-contact:focus-visible {
+  outline: 2px solid var(--amber-300);
+  outline-offset: 3px;
+  background-color: rgb(255 255 255 / 0.16);
+}
+.copy-contact:focus-visible .copy-contact-text span {
+  transform: translateY(-100%);
+}
+
+/* Copied */
+.copy-contact[data-copy-contact-state="copied"] .copy-contact-text span {
+  transform: translateY(-200%);
+}
+
+/* Phones: the row wraps from the left, as in Figma */
+@media (max-width: 767px) {
+  .about-social {
+    flex-wrap: wrap;
+    gap: 16px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-contact,
+  .copy-contact-text span {
+    transition: none;
+  }
+}

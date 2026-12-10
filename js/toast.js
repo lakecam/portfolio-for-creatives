@@ -105,6 +105,12 @@
     }
   };
 
+  // Other scripts can show one too, e.g. the die on About saying what it rolled:
+  // document.dispatchEvent(new CustomEvent("show-toast", { detail: { title, text, from } }))
+  document.addEventListener("show-toast", ({ detail }) => {
+    showToast(detail.title, detail.text || "", false, detail.from || null);
+  });
+
   document.querySelectorAll("[data-copy]").forEach((button) => {
     button.addEventListener("click", async () => {
       const text = button.dataset.copy;

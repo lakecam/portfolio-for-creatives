@@ -1,0 +1,34 @@
+/* ------------------------------------------------------------------- */
+/* Dice Roll                                                           */
+/* The 3D die on About. Shake it and it rattles, then rolls and lands  */
+/* on any of its six sides when let go. Needs dice-roll.js. Safely     */
+/* delete this file if unused.                                         */
+/* ------------------------------------------------------------------- */
+
+/* The die is drawn on a square canvas */
+.about-die {
+  display: block;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* Without WebGL, the photo of the die stands in */
+.about-die.is-flat {
+  background: url("/assets/lake-cam--about--die.webp") center / contain no-repeat;
+}
+
+/* Rattling in the hand while it's being shaken */
+.about-float.about-die.is-rattling {
+  animation: dice-rattle 0.11s linear infinite;
+  animation-play-state: running;
+}
+
+@keyframes dice-rattle {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
