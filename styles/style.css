@@ -1937,15 +1937,6 @@ a.nav-link-primary:hover {
   width: 49.2%;
 }
 
-/* The die sits on the opposite corner (shake it to roll, see dice-roll.js).
-   Its canvas is bigger than the die so the corners never get cut off */
-.about-image .about-die {
-  position: absolute;
-  bottom: -5.8%;
-  left: -9.25%;
-  width: 32.5%;
-}
-
 /* The other pet photos are scattered around the page in different sizes,
    on the corners of the cards and along the shelf. They drag like the
    other objects (about-float.js), but don't float */

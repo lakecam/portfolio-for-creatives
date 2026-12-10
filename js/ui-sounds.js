@@ -3,8 +3,8 @@
    ----------------------------------------------------------------
    Quiet sounds for the moments that matter: copying the phone or
    email, switching tabs, opening menus, moving between case
-   studies, picking up and dropping the photos on About, and the
-   die being thrown and landing. Nothing plays until the visitor
+   studies, and picking up and dropping the photos on About.
+   Nothing plays until the visitor
    first clicks or presses a key, and the round button in the
    corner turns sound off (and remembers it). About page only.
 
@@ -90,14 +90,5 @@ document.querySelectorAll(".about-float").forEach((item) => {
   item.addEventListener("pointerdown", (event) => {
     if (event.button === 0) play("drag-start", { volume: 0.5 });
   });
-  item.addEventListener("pointerup", () => {
-    // A thrown die makes its own sounds (below), so wait a tick to see
-    setTimeout(() => {
-      if (!item.hasAttribute("data-rolling")) play("drop", { volume: 0.5 });
-    });
-  });
+  item.addEventListener("pointerup", () => play("drop", { volume: 0.5 }));
 });
-
-// The die: thrown, then landing on its side
-document.addEventListener("dice-thrown", () => play("swipe"));
-document.addEventListener("dice-landed", () => play("drop"));
