@@ -85,7 +85,6 @@
       if (index !== shown) {
         shown = index;
         list.shown = index;
-        list.held = 0;
         list.dispatchEvent(new CustomEvent("screenchange", { detail: { index } }));
       }
       captions.forEach((caption, i) => {
@@ -120,73 +119,11 @@
       });
       // A caption lights up once its row reaches the hold line
       captions.forEach((caption, i) => caption.classList.toggle("is-reached", tops[i] < hold));
-      if (tops[0] > hold) list.held = 0; // Back above the scene, so the line starts fresh
 
-      // A live scene (App Stage) says how long its step plays. The page
-      // and the line keep scrolling, but the screen moves on one step at
-      // a time, and only once the step before has finished
-      if (story && shown > -1 && current > shown) {
-        const wait = (list.busyUntil || 0) - performance.now();
-        if (wait > 0) {
-          clearTimeout(later);
-          later = setTimeout(pick, wait + 20);
-          return;
-        }
-        current = shown + 1;
-        clearTimeout(later);
-        later = setTimeout(pick, 20); // Checks again for the step after
-      }
       show(current);
     };
     whileNear(list, pick);
 
-    // While a live scene's step plays, the page holds where the step
-    // began, so no step is skipped and the screen never scrolls away
-    // mid-step. The scrolling still counts: it runs the yellow line on
-    if (story) {
-      const left = () => {
-        if (!desktop.matches || shown < 0) return Infinity;
-        if (list.getBoundingClientRect().top > window.innerHeight) return Infinity;
-        // While a step plays, the page stays where that step began
-        if (list.busyUntil > performance.now()) return captions[shown].getBoundingClientRect().top - hold + 1;
-        // Otherwise it can go as far as the next step, which then starts
-        const next = captions[shown + 1];
-        return next ? next.getBoundingClientRect().top - hold + 2 : Infinity;
-      };
-      const room = (distance) => (distance <= 0 ? distance : Math.min(distance, Math.max(0, left())));
-      const keepUp = (distance) => {
-        list.held = (list.held || 0) + distance;
-        list.dispatchEvent(new CustomEvent("held", { bubbles: true }));
-      };
-      // A fast swipe can't always be stopped, so anything past the limit
-      // is put back straight away and counted towards the line instead
-      window.addEventListener(
-        "scroll",
-        () => {
-          const over = -left();
-          if (over > 1) {
-            window.scrollBy({ top: -over, behavior: "instant" });
-            keepUp(over);
-          }
-        },
-        { passive: true }
-      );
-      // Scrolls as far as it may; the rest still runs the yellow line on down
-      const scroll = (event, distance) => {
-        const allowed = room(distance);
-        if (allowed >= distance) return;
-        event.preventDefault();
-        if (allowed > 0) window.scrollBy({ top: allowed, behavior: "instant" });
-        keepUp(distance - allowed);
-      };
-      window.addEventListener("wheel", (event) => scroll(event, event.deltaY), { passive: false });
-      const keys = { ArrowDown: 40, PageDown: 0.9, " ": 0.9, End: 1e6 }; // Roughly how far each key scrolls
-      window.addEventListener("keydown", (event) => {
-        if (!(event.key in keys) || event.shiftKey || event.target.closest("input, textarea, select, [contenteditable]")) return;
-        const step = keys[event.key];
-        scroll(event, step > 1 ? step : step * window.innerHeight);
-      });
-    }
   });
 
   // One line through every set of captions in a section
@@ -257,7 +194,6 @@
     window.addEventListener("resize", measureEdge);
 
     const lists = [...section.querySelectorAll(".story-player.sticky-screens")];
-    let ticking = false;
     let dotAt = 0; // How far down its row each caption's dot sits
 
     // Fills down to the hold line, where the current caption's words sit
@@ -267,8 +203,7 @@
       const headingTops = headings.map((heading) => heading.getBoundingClientRect().top);
       // Within each step, the yellow's tip runs down the screen as you
       // scroll while the screen holds, until the next step's heading
-      // comes up to meet it. On a live scene it also keeps pace with the
-      // demo: it can't run ahead of the step that's playing
+      // comes up to meet it
       let tip = hold;
       const at0 = headingTops.findLastIndex((headingTop) => headingTop <= hold);
       if (at0 > -1) {
@@ -276,27 +211,17 @@
         const fromY = at(headings[at0].parentElement).y;
         const toY = next ? at(next.parentElement).y : top + height;
         const scene = lists.find((list) => at(list).y > fromY && at(list).y < toY);
-        // Scrolling done while a live scene waits at its end still counts
-        const held = scene ? scene.held || 0 : 0;
-        const passed = Math.min(1, Math.max(0, (hold - (sectionTop + fromY) + held) / Math.max(1, toY - fromY)));
+        const passed = Math.min(1, Math.max(0, (hold - (sectionTop + fromY)) / Math.max(1, toY - fromY)));
         if (scene && scene.shown > -1) {
-          // From the playing step's dot to the next one (or the next
-          // heading's), as far as both the scroll and the demo have got
+          // From the current step's dot to the next one (or the next heading's)
           const steps = [...scene.querySelectorAll(".story-player-caption")];
           const dot = (i) => (steps[i] ? at(steps[i]).y + dotAt : next ? at(next.parentElement).y + next.offsetHeight / 2 : top + height);
           const a = dot(scene.shown);
           const b = dot(scene.shown + 1);
-          const scrolled = (hold - (sectionTop + a) + held) / Math.max(1, b - a);
-          const now = performance.now();
-          const played = scene.busyUntil > now ? (now - scene.stepFrom) / Math.max(1, scene.busyUntil - scene.stepFrom) : 1;
-          if (played < 1 && !ticking) {
-            ticking = true;
-            requestAnimationFrame(() => {
-              ticking = false;
-              fill();
-            });
-          }
-          tip = sectionTop + a + Math.min(1, Math.max(0, Math.min(scrolled, played))) * (b - a);
+          const scrolled = (hold - (sectionTop + a)) / Math.max(1, b - a);
+          // The tip runs twice as fast as the page, so it always moves down
+          // the screen and meets the next dot halfway up
+          tip = sectionTop + a + Math.min(1, Math.max(0, scrolled * 2)) * (b - a);
         } else {
           const floor = next ? headingTops[at0 + 1] + next.offsetHeight / 2 : sectionTop + top + height;
           tip = Math.max(hold, Math.min(floor, hold + passed * (window.innerHeight * 0.85 - hold)));
@@ -308,7 +233,6 @@
       headings.forEach((heading, i) => heading.classList.toggle("is-reached", headingTops[i] <= hold));
     };
 
-    section.addEventListener("held", fill);
     whileNear(section, fill);
     new ResizeObserver(place).observe(section);
     desktop.addEventListener("change", place);

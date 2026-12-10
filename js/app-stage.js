@@ -56,14 +56,20 @@
     // Every step can be cut short by the next, so timers are kept
     let timers = [];
     tools.loop = 0;
-    tools.later = (seconds, fn) => timers.push(setTimeout(fn, seconds * 1000));
+    tools.later = (seconds, fn) => timers.push(setTimeout(fn, (seconds * 1000) / tools.pace));
     tools.stop = () => {
       timers.forEach(clearTimeout);
       timers = [];
       clearInterval(tools.loop);
     };
 
-    tools.run = (target, values, options) => animate(target, values, reduced ? { duration: 0 } : options);
+    // Scrolling through the steps quickly plays them quickly
+    tools.pace = 1;
+    tools.run = (target, values, options) => {
+      const run = animate(target, values, reduced ? { duration: 0 } : options);
+      run.speed = tools.pace;
+      return run;
+    };
 
     // The cursor takes a slightly curved path: y starts a beat after x
     tools.moveCursor = (x, y) => {
@@ -83,15 +89,17 @@
     // how long it plays, and Sticky Screens waits that long before the next
     tools.play = (steps, seconds) => {
       let current = -1;
+      let lastAt = 0;
       const go = (index) => {
         if (!steps[index] || index === current) return;
+        // The quicker the reader got here from the last step, the faster this one plays
+        const now = performance.now();
+        const before = current > -1 && lastAt ? (now - lastAt) / 1000 : Infinity;
+        tools.pace = Math.min(4, Math.max(1, (seconds[current] || 0) / before));
+        lastAt = now;
         current = index;
         tools.stop();
         steps[index]();
-        if (!reduced) {
-          list.stepFrom = performance.now();
-          list.busyUntil = list.stepFrom + seconds[index] * 1000;
-        }
       };
       // Start on whichever step is current already (the page may load part-way down)
       const start = [...list.querySelectorAll(".story-player-caption")].findIndex((c) => c.classList.contains("is-current"));
