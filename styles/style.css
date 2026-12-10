@@ -2462,21 +2462,26 @@ a.nav-link-primary:hover {
     height: auto;
   }
 
-  /* Pet photos along the bottom of the shelf, each a different size */
-  .about-shelf .about-pet-couch {
-    top: 52%;
-    left: -3%;
-    width: 38%;
-  }
-  .about-shelf .about-pet-floor {
-    top: 70%;
-    left: 31%;
-    width: 31%;
+  /* Pet stickers on the shelf, each a different size */
+  .about-shelf .about-pet-stretch {
+    top: 2%;
+    left: 4%;
+    width: 46%;
   }
   .about-shelf .about-pet-selfie {
-    top: 34%;
-    left: 57%;
-    width: 44%;
+    top: 24%;
+    left: 56%;
+    width: 42%;
+  }
+  .about-shelf .about-pet-couch {
+    top: 44%;
+    left: -2%;
+    width: 42%;
+  }
+  .about-shelf .about-pet-floor {
+    top: 86%;
+    left: 34%;
+    width: 60%;
   }
 
 
