@@ -40,6 +40,15 @@ function initCascadingSlider() {
 
     if (totalSlides === 0) return;
 
+    // The pictures wait until the slider is about a screen away, then all
+    // load at once, so no slide is blank when it slides into view
+    const loadAhead = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      loadAhead.disconnect();
+      viewport.querySelectorAll("img[loading='lazy']").forEach((img) => (img.loading = "eager"));
+    }, { rootMargin: "100% 0px" });
+    loadAhead.observe(wrapper);
+
     if (totalSlides < 9) {
       const originalSlides = slides.slice();
       while (slides.length < 9) {
