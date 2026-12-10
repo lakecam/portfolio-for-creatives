@@ -151,19 +151,20 @@
     color: #d4d4d8;
   }
 
-  /* Monty, as in Figma: title and note cut to their letters, 12px apart,
-     the dot level with the title, and Distill lined up with the players */
-  .project-monty .sticky-screens :is(.main-caption, .sticky-screens-note) {
+  /* Monty and Spriig, as in Figma: title and note cut to their letters,
+     12px apart, the dot level with the title, lined up with the players */
+  :is(.project-monty, .project-spriig) .sticky-screens :is(.main-caption, .sticky-screens-note, .figure-card-text) {
     text-box: trim-both cap alphabetic;
   }
-  .project-page.project-monty .sticky-screens .main-caption,
-  .project-monty .sticky-screens .sticky-screens-note {
+  .project-page:is(.project-monty, .project-spriig) .sticky-screens .main-caption,
+  .project-page:is(.project-monty, .project-spriig) .sticky-screens figcaption .figure-card-text,
+  :is(.project-monty, .project-spriig) .sticky-screens .sticky-screens-note {
     color: #8b8b94;
   }
-  .project-monty .sticky-screens-text::before {
+  :is(.project-monty, .project-spriig) .sticky-screens-text::before {
     top: 0;
   }
-  .project-page.project-monty .section-container.sticky-screens {
+  .project-page:is(.project-monty, .project-spriig) .section-container.sticky-screens {
     padding-left: 2.75rem;
     padding-right: 2.75rem;
   }

@@ -5599,13 +5599,14 @@ That’s a wrap, class! 🧑‍🎓✨
 /* Case study intro, as the Figma heroes: a 72px title, the summary and
    details cut to their letters. Monty's summary is level with the title,
    its details 55px under them, labels and values 16px apart. */
-:is(.project-monty, .project-poba) aside .project-title h1 {
+:is(.project-monty, .project-poba, .project-spriig) aside .project-title h1 {
   color: #27272a;
 }
-:is(.project-monty, .project-poba) aside .project-description p {
+:is(.project-monty, .project-poba, .project-spriig) aside .project-description p,
+:is(.project-monty, .project-poba, .project-spriig) aside .project-description.col-5 p {
   color: #27272a;
 }
-:is(.project-monty, .project-poba) aside .project-description.col-5 .eyebrow {
+:is(.project-monty, .project-poba, .project-spriig) aside .project-description.col-5 .eyebrow {
   color: #3f3f47;
 }
 @media (min-width: 992px) {
@@ -5616,7 +5617,7 @@ That’s a wrap, class! 🧑‍🎓✨
     font-size: 4.5rem;
     line-height: 1.05;
   }
-  :is(.project-monty, .project-poba) aside .project-title + .project-description p {
+  :is(.project-monty, .project-poba, .project-spriig) aside .project-title + .project-description p {
     text-box: trim-both cap alphabetic;
   }
   .project-page.project-monty aside .section-container + .section-container:has(> .col-5) {
@@ -5624,12 +5625,12 @@ That’s a wrap, class! 🧑‍🎓✨
     padding-top: 41px;
   }
 }
-:is(.project-monty, .project-poba) aside .project-description.col-5 .eyebrow {
+:is(.project-monty, .project-poba, .project-spriig) aside .project-description.col-5 .eyebrow {
   display: block;
   margin-bottom: 1rem;
   text-box: trim-both cap alphabetic;
 }
-:is(.project-monty, .project-poba) aside .project-description.col-5 p {
+:is(.project-monty, .project-poba, .project-spriig) aside .project-description.col-5 p {
   margin-bottom: 0;
   text-box: trim-both cap alphabetic;
 }
@@ -5649,7 +5650,7 @@ That’s a wrap, class! 🧑‍🎓✨
   .project-page.project-monty aside .project-title + .project-description {
     padding-top: 24px;
   }
-  :is(.project-monty, .project-poba) aside .project-title + .project-description p {
+  :is(.project-monty, .project-poba, .project-spriig) aside .project-title + .project-description p {
     text-box: trim-both cap alphabetic;
   }
   .project-page.project-monty aside .section-container:has(> .col-5) {
@@ -5856,6 +5857,375 @@ That’s a wrap, class! 🧑‍🎓✨
   }
   .project-page main .spriig-interview-head h3.spriig-research-label {
     margin-bottom: 0; /* 32px to the cards is the row's own gap */
+  }
+}
+
+/* Spriig, matched to the Figma desktop frame */
+@media (min-width: 992px) {
+  /* Intro: the summary ends level with the title, the details 56px
+     under them, labels and values 14px apart */
+  .project-page.project-spriig aside.full-width-section {
+    padding-bottom: 72px;
+  }
+  .project-spriig aside .project-title h1 {
+    font-size: 4.5rem;
+    line-height: 1.05;
+  }
+  .project-spriig aside .project-title + .project-description {
+    padding-top: 13px;
+  }
+  .project-page.project-spriig aside .section-container + .section-container:has(> .col-5) {
+    margin-top: 56px;
+    padding-top: 41px;
+  }
+  .project-spriig aside .project-description.col-5 .eyebrow {
+    margin-bottom: 14px;
+  }
+
+  /* The text under each heading runs 720px, 750px on Audience profiles
+     and Decisions, where the heading wraps at 750px too */
+  .project-page.project-spriig main p.eyebrow + h2 + p {
+    max-width: 720px;
+  }
+  .project-page.project-spriig main section:has(.persona-deck, .scrapbook-cards) p.eyebrow + h2 + p,
+  .project-page.project-spriig main section:has(.persona-deck) p.eyebrow + h2 {
+    max-width: 750px;
+  }
+
+  /* Context: a 626px render card with its caption over it, the steps
+     48px beside it */
+  .project-page .section-container:has(> .section-item > .spriig-context-card) {
+    align-items: center;
+    column-gap: 24px;
+  }
+  .project-page .section-container:has(> .section-item > .spriig-context-card) > .section-item:first-child {
+    flex: 0 0 626px;
+  }
+  .project-page .section-container:has(> .section-item > .spriig-context-card) > .section-item:last-child {
+    flex: 1 1 0;
+  }
+  .figure-card.spriig-context-card {
+    position: relative;
+    height: 560px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #f4f2ee;
+  }
+  .project-page .spriig-context-card figcaption {
+    position: absolute;
+    z-index: 1;
+    top: 33px;
+    left: 27px;
+    row-gap: 15px;
+    padding: 0;
+  }
+  .spriig-context-card figcaption :is(.main-caption, .figure-card-text) {
+    text-box: trim-both cap alphabetic;
+  }
+  .spriig-context-card img.figure-image-contain {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .project-spriig .step-list-spaced li {
+    min-height: 73px;
+    padding-block: 4px;
+  }
+  .project-spriig .step-list-spaced li > p:not(.eyebrow) {
+    max-width: none;
+    text-box: trim-both cap alphabetic;
+  }
+
+  /* Research: the findings and the photo share the row, 96px to the
+     interview cards, which are cut to their letters */
+  .project-page .spriig-research-desk > .section-item:first-child,
+  .project-page .spriig-research-desk > .section-item:last-child {
+    flex: 1 1 0;
+  }
+  .spriig-research-photo {
+    width: 116.3%;
+    margin-left: -6.64%;
+  }
+  .project-page main .spriig-research-list p:not(.eyebrow) {
+    text-box: trim-both cap alphabetic;
+  }
+  .project-page main .section-container.spriig-interview-head {
+    margin-top: 6rem;
+  }
+  .project-spriig .problem-tile-white h3 {
+    margin-bottom: 4px;
+  }
+  .project-spriig .problem-tile-white p:not(.eyebrow) {
+    margin-bottom: 0;
+    text-box: trim-both cap alphabetic;
+  }
+
+  /* Audience profiles and Challenge cards */
+  .project-spriig .persona-card .eyebrow {
+    margin-bottom: 13px;
+  }
+  .project-spriig .persona-card p:not(.eyebrow) {
+    max-width: none;
+  }
+  .project-page main .section-item.spriig-problem-card > p {
+    text-box: trim-both cap alphabetic;
+  }
+
+  /* Strategy: the sitemap card 543px tall, its picture in the middle */
+  .spriig-sitemap {
+    display: flex;
+    align-items: center;
+    min-height: 543px;
+  }
+  .project-spriig .spriig-wavy-steps li {
+    padding-block: 4px;
+  }
+  .step-list.spriig-wavy-steps li + li {
+    padding-top: 40px;
+  }
+  .project-page .spriig-wavy-steps .eyebrow {
+    margin-bottom: 20px;
+  }
+  .project-spriig .spriig-wavy-steps p:not(.eyebrow) {
+    max-width: none;
+    margin-top: 0;
+    text-box: trim-both cap alphabetic;
+  }
+
+  /* Decisions: three 407px columns, 40px apart */
+  .project-page .section-container.scrapbook-cards {
+    column-gap: 16px;
+  }
+  .project-page .scrapbook-cards > .section-item {
+    flex: 1 1 0;
+  }
+  .project-page main .scrapbook-cards .eyebrow {
+    margin-bottom: 24px;
+  }
+  .project-page main .scrapbook-cards h3 {
+    color: #27272a;
+  }
+
+  /* Brand system: the eyebrow sits above the tab row */
+  .project-page.project-spriig main .full-width-section:has(.bouncy-tabs) {
+    padding-top: 93px;
+  }
+  .project-spriig .bouncy-tabs:has(> .bouncy-tabs-heading) {
+    row-gap: 30px;
+  }
+
+  /* Web design: the phone card 64px under the screens */
+  .project-page.project-spriig main .section-container:has(> .spriig-phone-video) {
+    margin-top: 64px;
+  }
+  .project-spriig .spriig-phone-video .figure-card {
+    border-radius: 20px;
+  }
+  .project-spriig .spriig-phone-video .phone-pair {
+    padding-block: 24px;
+  }
+
+  /* 3D windows: a 27px title bar, the slider 64px under the window */
+  .project-spriig .playground-3d-titlebar {
+    height: 27px;
+    padding-block: 0;
+  }
+  .project-page.project-spriig main .section-container:has(> .section-item > .cascading-slider) {
+    margin-top: 64px;
+  }
+}
+
+/* Spriig: light-section eyebrows in zinc 700, and the phone card's
+   caption as the Figma card */
+.project-spriig main section:not(.background-black, .spriig-looking-back) p.eyebrow {
+  color: #3f3f47;
+}
+.project-spriig main section .spriig-wavy-steps p.eyebrow {
+  color: #18181b;
+}
+.project-page.project-spriig .spriig-phone-video figcaption {
+  row-gap: 8px;
+  padding: 16px 8px 8px;
+}
+.project-page.project-spriig .spriig-phone-video .main-caption {
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+}
+.project-page.project-spriig .spriig-phone-video .figure-card-text {
+  color: #8b8b94;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.project-spriig .spriig-phone-video figcaption :is(.main-caption, .figure-card-text) {
+  text-box: trim-both cap alphabetic;
+}
+
+/* Spriig, matched to the Figma phone frame */
+@media (max-width: 37.5rem) {
+  /* Intro: title 40px under the picture, details 155px wide, 32px under
+     the summary, labels and values 16px apart */
+  .project-page.project-spriig aside.full-width-section {
+    padding-top: 40px;
+    padding-bottom: 0;
+  }
+  .project-page.project-spriig aside .section-container:has(> .project-title) {
+    padding-bottom: 0;
+  }
+  .project-page.project-spriig aside .project-title + .project-description {
+    padding-top: 16px;
+  }
+  .project-page.project-spriig aside .project-description p {
+    line-height: 1.5;
+  }
+  .project-page.project-spriig aside .section-container:has(> .col-5) {
+    grid-template-columns: repeat(2, 155px);
+    justify-content: start;
+    margin-top: 0;
+    padding: 32px 16px 19px;
+  }
+  .project-page.project-spriig aside .project-description.col-5 {
+    padding-top: 20px;
+  }
+  .project-page.project-spriig aside .project-description.col-5:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  /* Context: a taller render, the caption under it as on the cards,
+     the steps 32px apart */
+  .figure-card.spriig-context-card {
+    border-radius: 20px;
+  }
+  .spriig-context-card img.figure-image-contain {
+    aspect-ratio: 342 / 363;
+  }
+  .project-page .spriig-context-card figcaption {
+    row-gap: 16px;
+    padding: 20px 16px 16px;
+  }
+  .project-page .spriig-context-card .main-caption {
+    color: #3f3f47;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+  }
+  .project-page .spriig-context-card .figure-card-text {
+    color: #52525c;
+  }
+  .spriig-context-card figcaption :is(.main-caption, .figure-card-text) {
+    text-box: trim-both cap alphabetic;
+  }
+  .project-spriig .step-list.step-list-spaced {
+    gap: 2rem;
+  }
+  .project-spriig .step-list-spaced li {
+    padding-block: 4px;
+  }
+  .project-spriig .step-list-spaced li > p:not(.eyebrow) {
+    text-box: trim-both cap alphabetic;
+  }
+
+  /* Audience profiles: 24px inside the cards */
+  .project-page.project-spriig .persona-card {
+    padding: 24px;
+  }
+
+  /* Challenge: 24px inside the cards, the map 128px under them, cut
+     off at the section's edge */
+  .project-page main .spriig-problem-card {
+    min-height: 72px;
+    padding: 24px;
+  }
+  .project-page main .section-item.spriig-problem-card > p {
+    text-box: trim-both cap alphabetic;
+  }
+  .spriig-problem-map {
+    height: 236px;
+    margin-top: 128px;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  /* Strategy: the sitemap on a 260px card, steps cut to their letters */
+  .spriig-sitemap {
+    display: flex;
+    align-items: center;
+    min-height: 260px;
+    padding: 0 24px;
+  }
+  .project-spriig .spriig-wavy-steps li {
+    padding-block: 4px;
+  }
+  .step-list.spriig-wavy-steps li + li {
+    padding-top: 40px;
+  }
+  .project-page .spriig-wavy-steps .eyebrow {
+    margin-bottom: 20px;
+  }
+  .project-spriig .spriig-wavy-steps p:not(.eyebrow) {
+    margin-top: 0;
+    text-box: trim-both cap alphabetic;
+  }
+
+  /* Decisions: 24px from each picture to its words, 56px between them */
+  .project-page main .section-container.scrapbook-cards {
+    row-gap: 56px;
+  }
+  .scrapbook {
+    margin-bottom: 24px;
+  }
+  .project-page main .scrapbook-cards h3 {
+    color: #27272a;
+  }
+  /* Context and Strategy: 32px from the picture to the steps */
+  .project-page main .section-container:is(:has(> .section-item > .spriig-context-card), .ux-strategy-row) {
+    row-gap: 32px;
+  }
+  .project-page main .scrapbook-cards .eyebrow {
+    margin-bottom: 24px;
+  }
+
+  /* Web design cards: a 14px label over a 14px line */
+  .project-page.project-spriig .figure-card-dark figcaption {
+    row-gap: 16px;
+    padding: 16px 8px 8px;
+  }
+  .project-page.project-spriig .figure-card-dark .main-caption {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.05em;
+  }
+  .project-page.project-spriig .figure-card-dark .figure-card-text {
+    color: #9f9fa9;
+    line-height: 1.25rem;
+  }
+  .project-spriig .figure-card-dark figcaption :is(.main-caption, .figure-card-text) {
+    text-box: trim-both cap alphabetic;
+  }
+
+  /* 3D windows: the title at 14px, the slider 32px under the window */
+  .project-spriig .playground-3d-title {
+    font-size: 0.875rem;
+  }
+  .project-page.project-spriig main .section-container:has(> .section-item > .cascading-slider) {
+    margin-top: 32px;
+  }
+  .project-page main .section-container.spriig-interview-head {
+    margin-top: 32px;
+  }
+
+  /* Research: the photo 32px under the findings, inset 16px, then the
+     interview cards with 24px inside */
+  .spriig-research-photo {
+    width: calc(100% - 32px);
+    margin: 0 auto;
+  }
+  .project-page.project-spriig .problem-tile-white {
+    padding: 24px;
+  }
+  .project-spriig .problem-tile-white h3 {
+    margin-bottom: 4px;
+  }
+  .project-spriig .problem-tile-white p:not(.eyebrow) {
+    margin-bottom: 0;
+    text-box: trim-both cap alphabetic;
   }
 }
 
