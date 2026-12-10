@@ -4102,6 +4102,22 @@ to keep your styles reusable and consistent.
 
 /* Large devices (desktops, 992px and up) */
 
+/* Case studies: the same dark glass as the phone bar from tablets up, so
+   the white tabs stay readable over the bright yellow and green heroes
+   (Home keeps its deep blue over the shader) */
+@media (min-width: 37.5625rem) {
+  .project-page .nav-branding-group {
+    background: rgb(9 9 11 / 0.65);
+  }
+  /* Lumat's light hero takes a frosted white bar with dark tabs */
+  .project-lumat .nav-branding-group {
+    background: rgb(255 255 255 / 0.4);
+  }
+  .project-lumat .hero-header:not(.is-scrolled) a.nav-link-primary {
+    color: #18181b;
+  }
+}
+
 /* Switch from mobile to desktop navigation */
 
 @media (min-width: 992px) {
@@ -4184,18 +4200,6 @@ to keep your styles reusable and consistent.
 
   .project-page .hero {
     min-height: 33vw;
-  }
-  /* Same dark glass as the phone bar, so the white tabs stay readable
-     over the bright yellow and green heroes */
-  .project-page .nav-branding-group {
-    background: rgb(9 9 11 / 0.65);
-  }
-  /* Lumat's light hero takes a frosted white bar with dark tabs */
-  .project-lumat .nav-branding-group {
-    background: rgb(255 255 255 / 0.4);
-  }
-  .project-lumat .hero-header:not(.is-scrolled) a.nav-link-primary {
-    color: #18181b;
   }
   
   .project-hero-image {
