@@ -1961,9 +1961,9 @@ a.nav-link-primary:hover {
   position: relative;
 }
 .about-pet-experience {
-  top: -7.25rem;
-  right: -2rem;
-  width: 10.5rem;
+  top: -5.5rem;
+  right: -2.5rem;
+  width: 13rem;
 }
 .about-pet-education {
   top: -6.25rem;
@@ -2469,14 +2469,14 @@ a.nav-link-primary:hover {
     width: 46%;
   }
   .about-shelf .about-pet-selfie {
-    top: 24%;
-    left: 56%;
-    width: 42%;
+    top: 4%;
+    left: 60%;
+    width: 32%;
   }
   .about-shelf .about-pet-couch {
-    top: 44%;
+    top: 42%;
     left: -2%;
-    width: 42%;
+    width: 52%;
   }
   .about-shelf .about-pet-floor {
     top: 86%;
