@@ -8,6 +8,12 @@
 /* Needs sticky-screens.js. Safely delete this file if unused.         */
 /* ------------------------------------------------------------------- */
 
+/* Show the whole screen, edges included, rather than a 3:2 crop */
+.sticky-screens .monty-screen-frame img {
+  aspect-ratio: auto;
+  height: auto;
+}
+
 /* The longer note under each caption only shows in the desktop layout */
 .sticky-screens-note {
   display: none;
