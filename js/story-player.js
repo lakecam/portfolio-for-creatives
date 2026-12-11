@@ -48,11 +48,24 @@
     const scrolled = player.classList.contains("sticky-screens") ? window.matchMedia("(min-width: 992px)") : null;
     let paused = reduced || Boolean(scrolled && scrolled.matches);
     let held = false;
+    // A player can ask for longer screens, e.g. data-story-duration="6000"
+    const duration = Number(player.dataset.storyDuration) || SETTINGS.duration;
     slides.forEach((slide, i) => (slide.inert = i !== current));
+
+    // A screen can carry a short clip (shown instead of its picture on
+    // smaller screens); only the current one plays, from the start
+    const clips = slides.map((slide) => slide.querySelector("video"));
+    const runClip = () => {
+      clips.forEach((clip, i) => {
+        if (!clip) return;
+        if (i === current && visible && !paused && getComputedStyle(clip).display !== "none") clip.play().catch(() => {});
+        else clip.pause();
+      });
+    };
 
     const fill = () => {
       bars.forEach((bar, i) => {
-        const amount = i < current ? 1 : i === current ? elapsed / SETTINGS.duration : 0;
+        const amount = i < current ? 1 : i === current ? elapsed / duration : 0;
         bar.style.transform = `scaleX(${Math.min(1, amount).toFixed(4)})`;
       });
     };
@@ -77,6 +90,8 @@
       }
       current = next;
       elapsed = 0;
+      if (clips[current]) clips[current].currentTime = 0;
+      runClip();
       fill();
     };
 
@@ -85,7 +100,7 @@
       if (!last) last = time;
       if (!paused && !held) elapsed += Math.min(250, time - last);
       last = time;
-      if (elapsed >= SETTINGS.duration) show(current + 1);
+      if (elapsed >= duration) show(current + 1);
       fill();
       if (visible && !paused) frame = requestAnimationFrame(tick);
     };
@@ -104,6 +119,7 @@
         cancelAnimationFrame(frame);
         frame = 0;
       } else play();
+      runClip();
     };
 
     // Tap, hold and swipe on the screen
@@ -152,6 +168,7 @@
     new IntersectionObserver((entries) => {
       visible = entries.some((entry) => entry.isIntersecting);
       if (visible) play();
+      runClip();
     }).observe(stage);
   });
 })();

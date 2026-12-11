@@ -39,6 +39,23 @@
   -webkit-user-drag: none;
 }
 
+/* A screen's clip plays in place of its picture below desktop, where the
+   whole screen is too small to read; desktop keeps the picture */
+.story-player-slide video {
+  display: none;
+}
+@media (max-width: 991px) {
+  .story-player-slide:has(video) img {
+    display: none;
+  }
+  .story-player-slide video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
 /* Dark fade behind the bars so they show on light screens */
 .story-player-stage::before {
   content: "";
