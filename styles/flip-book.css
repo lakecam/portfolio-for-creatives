@@ -231,6 +231,14 @@
   .flip-book {
     gap: 24px;
   }
+  /* The zine is a screen tall, so its caption sits under it, beside the
+     buttons that change it */
+  .flip-book-captions {
+    order: 1;
+  }
+  .flip-book-controls {
+    order: 2;
+  }
   .flip-book-book {
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr;
