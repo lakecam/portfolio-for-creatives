@@ -76,6 +76,15 @@
   transform: scaleX(0);
 }
 
+/* Bars placed under the screen instead, above the caption */
+.story-player > .story-player-progress {
+  position: static;
+  margin-top: 1rem;
+}
+.story-player > .story-player-progress span {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 /* Arrows show on hover */
 .story-player-arrow {
   position: absolute;

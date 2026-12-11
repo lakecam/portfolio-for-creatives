@@ -13,6 +13,9 @@
 .project-monty .sticky-screens[data-steps-time] {
   --steps-accent: #fff94d;
 }
+.project-lumat .sticky-screens[data-steps-time] {
+  --steps-accent: #bbf451; /* Lime 300 */
+}
 
 /* The longer notes belong to the old layout */
 .sticky-screens-note,
@@ -58,7 +61,7 @@
   .story-player[data-steps-time] figcaption {
     display: contents;
   }
-  .project-page .sticky-screens[data-steps-time] .monty-screen-frame {
+  .project-page .sticky-screens[data-steps-time] :is(.monty-screen-frame, .lumat-screen-frame) {
     grid-area: 1 / 1 / 2 / -1;
     padding: 0;
     border: 0.5rem solid var(--neutral-800);
@@ -67,7 +70,7 @@
     border-radius: 16px;
     background: var(--neutral-900);
   }
-  .sticky-screens[data-steps-time] .monty-screen-frame img,
+  .sticky-screens[data-steps-time] :is(.monty-screen-frame, .lumat-screen-frame) img,
   .sticky-screens[data-steps-time] .story-player-stage {
     border-radius: 8px;
   }
@@ -78,11 +81,11 @@
   }
 
   /* Distill's screens share the spot; only the current one shows */
-  .section-container.sticky-screens[data-steps-time] .monty-screen-frame {
+  .section-container.sticky-screens[data-steps-time] :is(.monty-screen-frame, .lumat-screen-frame) {
     opacity: 0;
     transition: opacity 400ms ease;
   }
-  .section-container.sticky-screens[data-steps-time] .monty-screen-frame.is-current {
+  .section-container.sticky-screens[data-steps-time] :is(.monty-screen-frame, .lumat-screen-frame).is-current {
     opacity: 1;
   }
   .story-player.sticky-screens[data-steps-time] .story-player-slide {
@@ -158,7 +161,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sticky-screens[data-steps-time] *,
-  .sticky-screens[data-steps-time] .monty-screen-frame {
+  .sticky-screens[data-steps-time] :is(.monty-screen-frame, .lumat-screen-frame) {
     transition: none !important;
   }
 }

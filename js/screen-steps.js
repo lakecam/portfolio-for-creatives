@@ -28,7 +28,7 @@
   document.querySelectorAll(".sticky-screens[data-steps-time]").forEach((list) => {
     const story = list.classList.contains("story-player");
     const steps = [...list.querySelectorAll(story ? ".story-player-caption" : "figcaption")];
-    const screens = [...list.querySelectorAll(story ? ".story-player-slide" : ".monty-screen-frame")];
+    const screens = [...list.querySelectorAll(story ? ".story-player-slide" : ".monty-screen-frame, .lumat-screen-frame")];
     if (!steps.length || steps.length !== screens.length) return;
     const seconds = list.dataset.stepsTime.split(",").map(Number);
     list.style.setProperty("--steps", steps.length);
@@ -142,6 +142,6 @@
         }
       },
       { threshold: 0.5 }
-    ).observe(story ? list.querySelector(".monty-screen-frame") : list);
+    ).observe(story ? list.querySelector(".monty-screen-frame, .lumat-screen-frame") : list);
   });
 })();

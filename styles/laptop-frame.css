@@ -61,7 +61,7 @@
   }
 
   /* The lid: a thin edge, then black glass round the screen */
-  .project-page .sticky-screens[data-steps-time]:has(.laptop-base) .monty-screen-frame {
+  .project-page .sticky-screens[data-steps-time]:has(.laptop-base) :is(.monty-screen-frame, .lumat-screen-frame) {
     position: relative;
     justify-self: center;
     width: 83cqw;
@@ -72,7 +72,7 @@
     background: var(--laptop-glass);
   }
   /* The camera */
-  .project-page .sticky-screens[data-steps-time]:has(.laptop-base) .monty-screen-frame::before {
+  .project-page .sticky-screens[data-steps-time]:has(.laptop-base) :is(.monty-screen-frame, .lumat-screen-frame)::before {
     content: "";
     position: absolute;
     top: 0.75cqw;
@@ -83,11 +83,11 @@
     border-radius: 50%;
     background: rgb(63 63 70 / 0.6);
   }
-  .sticky-screens[data-steps-time]:has(.laptop-base) .monty-screen-frame :is(img, .story-player-stage, .app-stage) {
+  .sticky-screens[data-steps-time]:has(.laptop-base) :is(.monty-screen-frame, .lumat-screen-frame) :is(img, .story-player-stage, .app-stage) {
     border-radius: 0.6cqw;
   }
   /* Distill's live scenes fill the screen, not the glass round it */
-  .section-container.sticky-screens[data-steps-time]:has(.laptop-base) .monty-screen-frame > .app-stage {
+  .section-container.sticky-screens[data-steps-time]:has(.laptop-base) :is(.monty-screen-frame, .lumat-screen-frame) > .app-stage {
     inset: 2.1cqw 1.7cqw 2.6cqw;
   }
   /* Capture's scene drops the Mac menu bar along its top (34 of its
@@ -151,26 +151,26 @@
 
   /* Distill's screens all sit in the one lid. Only the first keeps the
      black glass, so the one coming in fades over the one going out */
-  .section-container.sticky-screens[data-steps-time]:has(.laptop-base) .monty-screen-frame {
+  .section-container.sticky-screens[data-steps-time]:has(.laptop-base) :is(.monty-screen-frame, .lumat-screen-frame) {
     opacity: 1;
   }
-  .section-container.sticky-screens[data-steps-time]:has(.laptop-base) > .section-item + .section-item .monty-screen-frame {
+  .section-container.sticky-screens[data-steps-time]:has(.laptop-base) > .section-item + .section-item :is(.monty-screen-frame, .lumat-screen-frame) {
     background: none;
   }
-  .section-container.sticky-screens[data-steps-time]:has(.laptop-base) .monty-screen-frame > * {
+  .section-container.sticky-screens[data-steps-time]:has(.laptop-base) :is(.monty-screen-frame, .lumat-screen-frame) > * {
     opacity: 0;
     transition: opacity 400ms ease;
   }
-  .section-container.sticky-screens[data-steps-time]:has(.laptop-base) .monty-screen-frame.is-current {
+  .section-container.sticky-screens[data-steps-time]:has(.laptop-base) :is(.monty-screen-frame, .lumat-screen-frame).is-current {
     z-index: 1;
   }
-  .section-container.sticky-screens[data-steps-time]:has(.laptop-base) .monty-screen-frame.is-current > * {
+  .section-container.sticky-screens[data-steps-time]:has(.laptop-base) :is(.monty-screen-frame, .lumat-screen-frame).is-current > * {
     opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .section-container.sticky-screens[data-steps-time] .monty-screen-frame > * {
+  .section-container.sticky-screens[data-steps-time] :is(.monty-screen-frame, .lumat-screen-frame) > * {
     transition: none !important;
   }
 }

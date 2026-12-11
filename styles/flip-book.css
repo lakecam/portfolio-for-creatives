@@ -1,0 +1,282 @@
+/* ------------------------------------------------------------------- */
+/* Flip Book                                                           */
+/* An open zine: the rejected idea on the left page, the chosen one    */
+/* on the right. Turning a page shows the next decision. On phones the */
+/* zine is bound at the top and the pages flip upwards.                */
+/* ------------------------------------------------------------------- */
+
+.flip-book {
+  --flip-page: min(600px, (100% - 0px) / 2);
+  --flip-speed: 700ms;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* The caption above the book changes with the spread */
+.flip-book-captions {
+  display: grid;
+}
+.flip-book-caption {
+  grid-area: 1 / 1;
+  max-width: 750px;
+  opacity: 0;
+  visibility: hidden;
+}
+.flip-book-caption.is-current {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 300ms ease-out 150ms;
+}
+.flip-book-caption h3 {
+  margin: 0 0 18px;
+  text-transform: capitalize;
+}
+.flip-book-caption p {
+  margin: 0;
+}
+
+/* The open book: two square pages side by side */
+.flip-book-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  border-radius: 6px;
+  perspective: 2400px;
+  background-color: #fff;
+}
+.flip-book-page,
+.flip-book-leaf {
+  position: relative;
+  aspect-ratio: 1;
+}
+.flip-book-page img,
+.flip-book-leaf img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.flip-book-page {
+  grid-column: 1;
+  grid-row: 1;
+  border-radius: 6px 0 0 6px;
+  overflow: hidden;
+}
+
+/* Each leaf sits on the right page and turns over the spine */
+.flip-book-leaf {
+  grid-column: 2;
+  grid-row: 1;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  visibility: hidden;
+  transition: transform var(--flip-speed) cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear var(--flip-speed);
+  cursor: pointer;
+}
+/* Only the open spread's two leaves show. 3D ignores z-index, so the
+   rest would poke through; they hide once a turn has landed */
+.flip-book-leaf.is-near {
+  visibility: visible;
+  transition: transform var(--flip-speed) cubic-bezier(0.65, 0, 0.35, 1), visibility 0s;
+}
+.flip-book-leaf.is-turned {
+  transform: rotateY(-180deg);
+  cursor: default;
+}
+.flip-book-leaf > .flip-book-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: 0 6px 6px 0;
+}
+.flip-book-leaf > .flip-book-back {
+  transform: rotateY(180deg);
+  border-radius: 6px 0 0 6px;
+}
+/* Swap faces halfway through the turn, so the back always shows */
+.flip-book-leaf > .flip-book-face {
+  transition: visibility 0s linear calc(var(--flip-speed) / 2);
+}
+.flip-book-leaf > .flip-book-back,
+.flip-book-leaf.is-turned > .flip-book-face:first-child {
+  visibility: hidden;
+}
+.flip-book-leaf.is-turned > .flip-book-back {
+  visibility: inherit;
+}
+
+/* The fold and staples down the middle */
+.flip-book-book::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(50% - 24px);
+  width: 48px;
+  background: linear-gradient(90deg, rgb(110 17 176 / 0), rgb(110 17 176 / 0.14), rgb(110 17 176 / 0));
+  pointer-events: none;
+  z-index: 20;
+}
+.flip-book-staple {
+  position: absolute;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 26px;
+  border-radius: 2px;
+  background-color: #a1a1aa;
+  z-index: 21;
+}
+.flip-book-staple:first-of-type {
+  top: calc(25% - 13px);
+}
+.flip-book-staple:last-of-type {
+  top: calc(75% - 13px);
+}
+
+/* A folded corner hints that the page turns */
+.flip-book-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, transparent 50%, #fff 50%);
+  border-top-left-radius: 2px;
+  pointer-events: none;
+  z-index: 22;
+  transition: opacity 200ms;
+}
+.flip-book[data-last] .flip-book-corner {
+  opacity: 0;
+}
+
+/* Previous / next with the page count between */
+.flip-book-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.flip-book-button {
+  width: 176px;
+  padding: 10px 18px;
+  border: 1px solid rgb(24 24 27 / 0.15);
+  border-radius: 999px;
+  background: transparent;
+  color: #18181b;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.flip-book-button.is-next {
+  border-color: #18181b;
+  background-color: #18181b;
+  color: #fff;
+}
+.flip-book-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.flip-book-button:focus-visible {
+  outline: 2px solid #7ccf00;
+  outline-offset: 2px;
+}
+.flip-book-pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #52525c;
+  font-size: 13px;
+  font-weight: 500;
+}
+.flip-book-pager i {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #d4d4d8;
+  transition: width 300ms ease-out, background-color 300ms;
+}
+.flip-book-pager i.is-current {
+  width: 24px;
+  background-color: var(--flip-ink, #6e11b0);
+}
+
+/* Phones: bound at the top, pages stacked and flipping upwards */
+@media (max-width: 767px) {
+  .flip-book {
+    gap: 24px;
+  }
+  .flip-book-book {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    aspect-ratio: 1 / 2;
+    perspective: 1600px;
+  }
+  .flip-book-page {
+    grid-column: 1;
+    grid-row: 1;
+    border-radius: 6px 6px 0 0;
+  }
+  .flip-book-leaf {
+    grid-column: 1;
+    grid-row: 2;
+    transform-origin: center top;
+  }
+  .flip-book-leaf.is-turned {
+    transform: rotateX(180deg);
+  }
+  .flip-book-leaf > .flip-book-face {
+    border-radius: 0 0 6px 6px;
+  }
+  .flip-book-leaf > .flip-book-back {
+    transform: rotateX(180deg);
+    border-radius: 6px 6px 0 0;
+  }
+  .flip-book-book::after {
+    inset: calc(50% - 16px) 0 auto;
+    width: auto;
+    height: 32px;
+    background: linear-gradient(180deg, rgb(110 17 176 / 0), rgb(110 17 176 / 0.14), rgb(110 17 176 / 0));
+  }
+  .flip-book-staple {
+    top: calc(50% - 1.5px) !important;
+    width: 20px;
+    height: 3px;
+  }
+  .flip-book-staple:first-of-type {
+    left: calc(25% - 10px);
+  }
+  .flip-book-staple:last-of-type {
+    left: calc(75% - 10px);
+  }
+  .flip-book-corner {
+    width: 32px;
+    height: 32px;
+  }
+  .flip-book-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .flip-book-pager {
+    order: -1;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+  .flip-book-button {
+    flex: 1;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-book-leaf,
+  .flip-book-leaf.is-near,
+  .flip-book-leaf > .flip-book-face {
+    transition: none;
+  }
+}
