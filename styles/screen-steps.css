@@ -20,7 +20,20 @@
   display: none;
 }
 
+/* A small glass icon in front of each part's title */
+.h3-step-icon {
+  display: inline-block;
+  width: 1.5em;
+  height: auto;
+  margin: -0.25em 0.4em 0 0;
+  vertical-align: middle;
+}
+
 @media (min-width: 992px) {
+  .project-page main .h3-step .h3-step-icon {
+    margin: 0 -0.85rem 0 0; /* Closer to its word than the line is */
+  }
+
   /* Capture and Retrieve sit one under the other */
   .project-page .section-container.monty-stories {
     flex-direction: column;
@@ -137,7 +150,7 @@
     color: #d4d4d8;
   }
   @media (hover: hover) {
-    .project-page .sticky-screens[data-steps-time] :is(.story-player-caption, figcaption):not(.is-current):hover .main-caption {
+    .project-page .sticky-screens[data-steps-time] :is(.story-player-caption, figcaption:not(.story-player figcaption)):not(.is-current):hover .main-caption {
       color: #d4d4d8;
     }
   }

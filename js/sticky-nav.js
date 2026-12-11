@@ -6,6 +6,7 @@
    get a dark glass backing and stay readable over light sections.
    Over dark sections it adds .is-on-dark too, and the backing turns
    lighter and more see-through, since the text is readable anyway.
+   It fades out while a laptop screen (laptop-frame.css) passes under.
 
    Related files:
      • CSS: styles/style.css (Work Page Header)
@@ -39,6 +40,17 @@ if (header) {
     const scrolled = window.scrollY > 16;
     header.classList.toggle("is-scrolled", scrolled);
     header.classList.toggle("is-on-dark", scrolled && isDarkUnder());
+
+    // Out of the way while one of the laptop screens passes under it
+    const barBox = bar.getBoundingClientRect();
+    header.classList.toggle(
+      "is-tucked",
+      [...document.querySelectorAll(".laptop-base")].some((base) => {
+        if (!base.offsetParent) return false;
+        const box = base.closest("[data-steps-time]").getBoundingClientRect();
+        return box.top < barBox.bottom && box.bottom > barBox.top;
+      })
+    );
   };
 
   update();
