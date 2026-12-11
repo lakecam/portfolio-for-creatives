@@ -18,6 +18,7 @@
 
 (() => {
   document.querySelectorAll("[data-flip-book]").forEach((book) => {
+    const page = book.querySelector(".flip-book-page");
     const leaves = [...book.querySelectorAll(".flip-book-leaf")];
     const captions = [...book.querySelectorAll(".flip-book-caption")];
     const dots = [...book.querySelectorAll(".flip-book-pager i")];
@@ -35,8 +36,9 @@
         leaf.classList.toggle("is-near", i === spread || i === spread - 1);
         // Unturned leaves stack first on top, turned ones last on top
         leaf.style.zIndex = turned ? 10 + i : 10 + leaves.length - i;
-        leaf.setAttribute("aria-hidden", i === spread ? "false" : "true");
       });
+      // Hidden faces drop out on their own; the first page sits under every turned leaf
+      page.toggleAttribute("aria-hidden", spread > 0);
       captions.forEach((caption, i) => caption.classList.toggle("is-current", i === spread));
       dots.forEach((dot, i) => dot.classList.toggle("is-current", i === spread));
       if (count) count.textContent = `${spread + 1} / ${last + 1}`;

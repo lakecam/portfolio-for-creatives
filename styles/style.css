@@ -3110,11 +3110,6 @@ a.nav-link-primary:hover {
   }
 }
 
-/* Lumat decisions: each sheet sits a heading's distance from the last */
-.project-page main .section-container:has(.lumat-decision-sheet) + .section-container:has(.lumat-decision-sheet) {
-  margin-top: var(--space-head);
-}
-
 /* Lumat's reflection: three white cards, each with a soft shape
    tucked behind the text, as in the Figma file */
 .full-width-section.lumat-reflection {
@@ -5235,69 +5230,6 @@ That’s a wrap, class! 🧑‍🎓✨
   .project-page .full-width-section .section-container.column-gap-48 {
     column-gap: 1.5rem;
     align-items: flex-start;
-  }
-}
-
-/* Lumat decisions: both sketches on one purple grid sheet, as in Poba decision 02; stacked on phones */
-.lumat-decision-sheet {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-.lumat-decision-sheet-text {
-  display: flex;
-  flex-direction: column;
-  gap: 18px; /* Letter to letter, as in the design */
-}
-.project-page main .lumat-decision-sheet-text h3 {
-  margin: 0;
-  color: #18181b;
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  text-transform: none;
-}
-.project-page main .lumat-decision-sheet-text p {
-  margin: 0;
-  color: #52525c;
-  font-size: 1rem;
-  line-height: 1.7;
-  max-width: 47rem;
-}
-@supports (text-box: trim-both cap alphabetic) {
-  .project-page main .lumat-decision-sheet-text p {
-    text-box: trim-both cap alphabetic;
-  }
-}
-.project-page main .lumat-decision-sheet-text p b {
-  color: #18181b;
-  font-weight: 600;
-}
-@media (max-width: 37.5rem) {
-  .lumat-decision-sheet-text {
-    gap: 15px;
-  }
-  .project-page main .lumat-decision-sheet-text h3 {
-    font-size: 1.25rem;
-    line-height: 1.2;
-  }
-  .project-page main .lumat-decision-sheet-text p {
-    line-height: 1.5;
-  }
-}
-.lumat-decision-art img,
-.lumat-decision-art-second {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.lumat-decision-art-second {
-  display: none;
-}
-@media (max-width: 767px) {
-  .lumat-decision-art-second {
-    display: block;
   }
 }
 
