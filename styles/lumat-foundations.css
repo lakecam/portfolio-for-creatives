@@ -303,10 +303,12 @@
 
 /* ---------- Components ---------- */
 
-/* The sheet is taller than the card, so it scrolls inside it and runs
-   off the bottom edge, with a scrollbar you can see */
+/* The sheet is taller than the card, so it fills the height the other
+   tabs set, scrolls inside it and runs off the bottom edge, with a
+   scrollbar you can see */
 .project-lumat .bouncy-tabs .lumat-components {
-  height: 657px;
+  align-self: stretch;
+  height: auto;
   margin-bottom: calc(-1 * var(--card-pad));
   padding-right: 20px;
   overflow-y: auto;
@@ -328,9 +330,12 @@
   outline: 2px solid #7ccf00;
   outline-offset: 4px;
 }
+/* Never narrower than 1080px, so it stays at least as tall as the card
+   and scrolls sideways on smaller windows instead of leaving a gap */
 .project-lumat .bouncy-tabs .lumat-components img {
   display: block;
   width: 100%;
+  min-width: 1080px;
   height: auto;
 }
 
@@ -367,10 +372,33 @@
   .project-lumat .bouncy-tabs .lumat-primary-strip code {
     font-size: 12px;
   }
+  /* Narrower cards: the type sample sits on one line above the scale, and
+     the rows and corner tiles tighten, so no tab grows much past Colour */
   .project-lumat .bouncy-tabs .lumat-type {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 24px;
   }
+  .project-lumat .bouncy-tabs .lumat-type-family {
+    flex-direction: row;
+    align-items: baseline;
+  }
+  .project-lumat .bouncy-tabs .lumat-type-sample {
+    font-size: 56px;
+    line-height: 56px;
+  }
+  .project-lumat .bouncy-tabs .lumat-type-rows li {
+    min-height: 72px;
+  }
+  .project-lumat .bouncy-tabs .lumat-numbers-card {
+    padding: 24px;
+  }
+  .project-lumat .bouncy-tabs .lumat-corners i {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@container lumat-card (max-width: 700px) {
   .project-lumat .bouncy-tabs .lumat-numbers {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -461,8 +489,8 @@
     outline: 2px solid #7ccf00;
     outline-offset: 2px;
   }
-  /* Too small to read at phone width, so the sheet keeps a readable
-     size and pans both ways */
+  /* Too small to read at phone width, so the sheet fills the card's
+     height and pans sideways */
   .project-lumat .bouncy-tabs .lumat-components {
     height: auto;
     margin-bottom: 0;
@@ -474,7 +502,9 @@
     height: 6px;
   }
   .project-lumat .bouncy-tabs .lumat-components img {
-    width: 1200px;
+    width: auto;
+    min-width: 0;
     max-width: none;
+    height: 100%;
   }
 }

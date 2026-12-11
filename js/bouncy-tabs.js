@@ -87,10 +87,12 @@ function initBouncyContentTabs() {
       render();
     }
 
-    // The card keeps one height, the tallest panel's, so it never jumps between tabs
+    // The card keeps one height, the tallest panel's, so it never jumps between tabs.
+    // A panel marked data-bouncy-tabs-fill takes whatever height the others set
     function setPanelsHeight() {
       if (!hasCard) return;
-      const tallest = Math.max(...panels.map((p) => [...p.children].reduce((sum, child) => sum + child.offsetHeight, 0)));
+      const sized = panels.filter((p) => !p.querySelector("[data-bouncy-tabs-fill]"));
+      const tallest = Math.max(...sized.map((p) => [...p.children].reduce((sum, child) => sum + child.offsetHeight, 0)));
       gsap.set(panelsWrap, { height: tallest });
     }
 
