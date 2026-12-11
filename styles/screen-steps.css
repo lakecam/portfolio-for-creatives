@@ -1,0 +1,151 @@
+/* ------------------------------------------------------------------- */
+/* Screen Steps                                                        */
+/* On desktop, one large screen with its steps in a row underneath,   */
+/* each a name and a short line with a bar above it that fills while  */
+/* its scene plays. The current step lights up in the project's       */
+/* colour. Phones and tablets keep the story players and cards.        */
+/* Needs screen-steps.js. Safely delete this file if unused.           */
+/* ------------------------------------------------------------------- */
+
+.sticky-screens[data-steps-time] {
+  --steps-accent: #fff;
+}
+.project-monty .sticky-screens[data-steps-time] {
+  --steps-accent: #fff94d;
+}
+
+/* The longer notes belong to the old layout */
+.sticky-screens-note,
+.screen-steps-bar {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  /* Capture and Retrieve sit one under the other */
+  .project-page .section-container.monty-stories {
+    flex-direction: column;
+    align-items: stretch;
+    row-gap: 4rem;
+  }
+  .project-page .monty-stories > .section-item {
+    width: auto;
+  }
+
+  /* One screen across the top, the steps in a row under it */
+  .project-page .sticky-screens[data-steps-time] {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+    column-gap: 2.5rem;
+    row-gap: 2rem;
+    padding: 0;
+    background: none;
+  }
+  .sticky-screens[data-steps-time] :is(.section-item, .figure-card),
+  .story-player[data-steps-time] figcaption {
+    display: contents;
+  }
+  .project-page .sticky-screens[data-steps-time] .monty-screen-frame {
+    grid-area: 1 / 1 / 2 / -1;
+    padding: 0;
+    border: 0.5rem solid var(--neutral-800);
+    position: relative;
+    overflow: hidden; /* The live scenes stay inside the screen */
+    border-radius: 16px;
+    background: var(--neutral-900);
+  }
+  .sticky-screens[data-steps-time] .monty-screen-frame img,
+  .sticky-screens[data-steps-time] .story-player-stage {
+    border-radius: 8px;
+  }
+
+  /* Distill lines up with the story players above it */
+  .project-page .section-container.sticky-screens[data-steps-time] {
+    padding-inline: 2.75rem;
+  }
+
+  /* Distill's screens share the spot; only the current one shows */
+  .section-container.sticky-screens[data-steps-time] .monty-screen-frame {
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+  .section-container.sticky-screens[data-steps-time] .monty-screen-frame.is-current {
+    opacity: 1;
+  }
+  .story-player.sticky-screens[data-steps-time] .story-player-slide {
+    transition: opacity 400ms ease;
+  }
+
+  /* The story player's own bars, arrows and pause stay on phones */
+  .story-player[data-steps-time] :is(.story-player-progress, .story-player-arrow),
+  .story-player[data-steps-time] figcaption > .story-player-pause,
+  .story-player[data-steps-time] .story-player-stage::before {
+    display: none;
+  }
+  .story-player[data-steps-time] .story-player-stage {
+    cursor: default;
+  }
+
+  /* Each step: a bar, then its name and short line */
+  .project-page .sticky-screens[data-steps-time] :is(.story-player-caption, .story-player-caption[hidden], figcaption:not(.story-player figcaption)) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+    grid-row: 2;
+    grid-column: auto; /* The story player's own rule puts every caption in the first column */
+    padding: 0;
+    border-radius: 4px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .sticky-screens[data-steps-time] :is(.story-player-caption, figcaption):focus-visible {
+    outline: 2px solid var(--steps-accent);
+    outline-offset: 6px;
+  }
+  .sticky-screens[data-steps-time] .screen-steps-bar {
+    display: block;
+    align-self: stretch;
+    height: 2px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    border-radius: 1px;
+    background: #3f3f46;
+  }
+  .sticky-screens[data-steps-time] .screen-steps-bar i {
+    display: block;
+    height: 100%;
+    background: var(--steps-accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  .project-page .sticky-screens[data-steps-time] .main-caption {
+    color: #90909a;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    transition: color 300ms ease;
+  }
+  .project-page .sticky-screens[data-steps-time] .figure-card-text {
+    color: #90909a;
+    line-height: 1.5;
+    transition: color 300ms ease;
+  }
+  .project-page .sticky-screens[data-steps-time] .is-current .main-caption {
+    color: var(--steps-accent);
+  }
+  .project-page .sticky-screens[data-steps-time] .is-current .figure-card-text {
+    color: #d4d4d8;
+  }
+  @media (hover: hover) {
+    .project-page .sticky-screens[data-steps-time] :is(.story-player-caption, figcaption):not(.is-current):hover .main-caption {
+      color: #d4d4d8;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-screens[data-steps-time] *,
+  .sticky-screens[data-steps-time] .monty-screen-frame {
+    transition: none !important;
+  }
+}

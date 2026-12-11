@@ -47,7 +47,7 @@
     <link rel="stylesheet" href="/styles/user-cursor.css" />
     <link rel="stylesheet" href="/styles/project-switcher.css?v=20261210k" />
     <link rel="stylesheet" href="/styles/section-rail.css?v=20261210e" />
-    <link rel="stylesheet" href="/styles/sticky-screens.css?v=20261210k" />
+    <link rel="stylesheet" href="/styles/screen-steps.css?v=20261211a" />
     <link rel="stylesheet" href="/styles/image-zoom.css?v=20261209" />
     <link rel="stylesheet" href="/styles/page-transition.css?v=20261210l" />
   </head>
@@ -483,7 +483,7 @@
           <div class="section-container monty-card-rows monty-stories sticky-stories reveal-stagger">
             <div class="section-item col-2">
               <h3 class="h3-large h3-step">Capture</h3>
-              <figure class="figure-card figure-card-dark story-player sticky-screens">
+              <figure class="figure-card figure-card-dark story-player sticky-screens" data-steps-time="1,5,7">
                 <div class="monty-screen-frame">
                   <div class="story-player-stage" role="group" aria-roledescription="carousel" aria-label="Capture screens" tabindex="0">
                     <div class="app-stage" data-scene="capture" aria-hidden="true">
@@ -529,17 +529,17 @@
                 <figcaption aria-live="polite">
                   <span class="story-player-caption">
                     <span class="main-caption">Option Space</span>
-                    <span class="figure-card-text">Starts a capture from any app</span>
+                    <span class="figure-card-text">Start a capture from any app</span>
                     <span class="sticky-screens-note">Pressing Option Space over any app dims the screen and starts a&nbsp;capture.</span>
                   </span>
                   <span class="story-player-caption" hidden>
                     <span class="main-caption">Capture menu</span>
-                    <span class="figure-card-text">Screen, file, note or audio</span>
+                    <span class="figure-card-text">Pick screen, file, note or&nbsp;audio</span>
                     <span class="sticky-screens-note">Pick what to save from a round menu over your work: screen, file, note or&nbsp;audio.</span>
                   </span>
                   <span class="story-player-caption" hidden>
                     <span class="main-caption">Saved</span>
-                    <span class="figure-card-text">Goes straight to the Inbox</span>
+                    <span class="figure-card-text">Gets a smart name, then waits in the&nbsp;Inbox</span>
                     <span class="sticky-screens-note">The capture gets a smart name and optional note, then waits in the&nbsp;Inbox.</span>
                   </span>
                   <button type="button" class="story-player-pause" aria-label="Pause">
@@ -551,7 +551,7 @@
             </div>
             <div class="section-item col-2">
               <h3 class="h3-large h3-step">Retrieve</h3>
-              <figure class="figure-card figure-card-dark story-player sticky-screens">
+              <figure class="figure-card figure-card-dark story-player sticky-screens" data-steps-time="7,5,7">
                 <div class="monty-screen-frame">
                   <div class="story-player-stage" role="group" aria-roledescription="carousel" aria-label="Retrieve screens" tabindex="0">
                     <div class="story-player-slide is-current">
@@ -586,17 +586,17 @@
                 <figcaption aria-live="polite">
                   <span class="story-player-caption">
                     <span class="main-caption">Semantic search</span>
-                    <span class="figure-card-text">Type what it was about</span>
+                    <span class="figure-card-text">Type what it was about to find&nbsp;it</span>
                     <span class="sticky-screens-note">Search reads what a file contains, so typing what it was about finds&nbsp;it.</span>
                   </span>
                   <span class="story-player-caption" hidden>
                     <span class="main-caption">Instant preview</span>
-                    <span class="figure-card-text">Preview without opening</span>
+                    <span class="figure-card-text">Preview a result without opening&nbsp;it</span>
                     <span class="sticky-screens-note">The selected result opens in a large preview beside the results&nbsp;list.</span>
                   </span>
                   <span class="story-player-caption" hidden>
                     <span class="main-caption">Act on it</span>
-                    <span class="figure-card-text">Open, edit or summarise</span>
+                    <span class="figure-card-text">Open, edit or summarise from the full&nbsp;view</span>
                     <span class="sticky-screens-note">The full view shows its colours, room and related captures, with actions&nbsp;below.</span>
                   </span>
                   <button type="button" class="story-player-pause" aria-label="Pause">
@@ -613,7 +613,7 @@
               <h3 class="h3-large h3-step">Distill</h3>
             </div>
           </div>
-          <div class="section-container monty-card-rows sticky-screens reveal-stagger">
+          <div class="section-container monty-card-rows sticky-screens reveal-stagger" data-steps-time="7.5,8,9,7">
             <div class="section-item col-2">
               <figure class="figure-card figure-card-dark">
                 <div class="monty-screen-frame">
@@ -632,7 +632,7 @@
                 </div>
                 <figcaption>
                   <span class="main-caption">Rooms</span>
-                  <span class="figure-card-text">All rooms at a glance</span>
+                  <span class="figure-card-text">Captures can be sorted in folder-like&nbsp;rooms</span>
                   <span class="sticky-screens-note">Captures on one subject live in a room. Anything unsorted waits in the&nbsp;Inbox.</span>
                 </figcaption>
               </figure>
@@ -656,7 +656,7 @@
                 </div>
                 <figcaption>
                   <span class="main-caption">Group</span>
-                  <span class="figure-card-text">Clustered by theme</span>
+                  <span class="figure-card-text">See the room clustered by&nbsp;theme</span>
                   <span class="sticky-screens-note">Monty clusters the room by theme and explains its grouping in a chat&nbsp;alongside.</span>
                 </figcaption>
               </figure>
@@ -689,7 +689,7 @@
                 </div>
                 <figcaption>
                   <span class="main-caption">Canvas</span>
-                  <span class="figure-card-text">Arranged freely, by&nbsp;hand</span>
+                  <span class="figure-card-text">Arrange captures freely, by&nbsp;hand</span>
                   <span class="sticky-screens-note">The one view you arrange yourself, with captures placed anywhere and&nbsp;linked.</span>
                 </figcaption>
               </figure>
@@ -712,7 +712,7 @@
                 </div>
                 <figcaption>
                   <span class="main-caption">Feed</span>
-                  <span class="figure-card-text">The room as a timeline</span>
+                  <span class="figure-card-text">Read the room newest&nbsp;first</span>
                   <span class="sticky-screens-note">A short room description, then its captures newest first, tagged by&nbsp;theme.</span>
                 </figcaption>
               </figure>
@@ -810,8 +810,8 @@
     <script defer src="/js/magic-transform.js"></script>
     <script defer src="/js/mood-chart.js?v=20261231e"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js"></script>
-    <script defer src="/js/sticky-screens.js?v=20261210x"></script>
-    <script defer src="/js/app-stage.js?v=20261210i"></script>
+    <script defer src="/js/screen-steps.js?v=20261211a"></script>
+    <script defer src="/js/app-stage.js?v=20261211a"></script>
     <script defer src="/js/image-zoom.js?v=20261210za"></script>
     <script defer src="/js/page-transition.js?v=20261210h"></script>
   </body>

@@ -98,7 +98,8 @@
         // The quicker the reader got here from the last step, the faster this one plays
         const now = performance.now();
         const before = current > -1 && lastAt ? (now - lastAt) / 1000 : Infinity;
-        tools.pace = Math.min(4, Math.max(1, (seconds[current] || 0) / before));
+        // Screen Steps sets its own timing, so its scenes keep their own speed
+        tools.pace = list.hasAttribute("data-steps-time") ? 1 : Math.min(4, Math.max(1, (seconds[current] || 0) / before));
         lastAt = now;
         current = index;
         tools.stop();
