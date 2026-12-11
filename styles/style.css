@@ -5398,6 +5398,18 @@ That’s a wrap, class! 🧑‍🎓✨
   width: 100%;
   height: auto;
 }
+
+/* Phones: the whole app is too small to read at this width, so each
+   screen zooms into the part its caption is about (--focus on the slide) */
+@media (max-width: 767px) {
+  .lumat-screen-frame .story-player-slide {
+    overflow: hidden;
+  }
+  .lumat-screen-frame .story-player-slide img {
+    transform: scale(1.8);
+    transform-origin: var(--focus, 50% 50%);
+  }
+}
 @media (max-width: 37.5rem) {
   .lumat-screen-frame {
     padding: 1rem;
