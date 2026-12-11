@@ -60,7 +60,8 @@
   box-shadow: 0 0 0 1.5px #fffc3f;
 }
 
-/* Wire to the step above, filled once that step is done */
+/* Wire to the step above, a groove cut into the window that fills with
+   yellow once that step is done */
 .pipeline-step + .pipeline-step::before {
   content: "";
   position: absolute;
@@ -68,7 +69,8 @@
   left: 35px;
   width: 2px;
   height: 20px;
-  background: rgba(255, 255, 255, 0.13) linear-gradient(#fffc3f, #fffc3f) no-repeat top / 100% calc(var(--fill, 0) * 100%);
+  border-right: 0.5px solid rgb(255 255 255 / 0.12);
+  background: rgb(0 0 0 / 0.55) linear-gradient(#fffc3f, #fffc3f) no-repeat top / 100% calc(var(--fill, 0) * 100%);
 }
 
 /* Light that runs round the edge of the running step */
@@ -90,7 +92,7 @@
   aspect-ratio: 1;
   translate: -50% -50%;
   background: conic-gradient(from 0deg, transparent 0deg, transparent 170deg, rgba(255, 252, 63, 0.35) 250deg, #fffc3f 320deg, #fffde0 352deg, transparent 360deg);
-  animation: pipeline-spin 2.2s linear infinite paused;
+  animation: pipeline-spin 1.9s linear infinite paused;
 }
 /* Only the running step's light turns, so idle steps cost nothing */
 .pipeline.is-running .pipeline-step[data-state="running"] .pipeline-beam::before {

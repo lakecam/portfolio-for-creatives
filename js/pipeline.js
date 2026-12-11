@@ -22,8 +22,8 @@
 
 (() => {
   const SETTINGS = {
-    run: 1100, // How long each step runs, in ms
-    wire: 420, // Time for the wire to fill
+    run: 950, // How long each step runs, in ms
+    wire: 360, // Time for the wire to fill
     rest: 2200, // Pause once every step is done
     fade: 600, // Fade back before the next run
   };
