@@ -45,6 +45,7 @@
       if (inks[spread]) book.style.setProperty("--flip-ink", inks[spread]);
       prev.disabled = spread === 0;
       next.textContent = spread === last ? "Back to start ↺" : "Next page →";
+      next.setAttribute("aria-label", spread === last ? "Back to start" : "Next page");
       book.toggleAttribute("data-last", spread === last);
     }
 
