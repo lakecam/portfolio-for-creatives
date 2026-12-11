@@ -94,7 +94,13 @@ if (switcher) {
   const links = sections.map((section) => {
     const eyebrow = section.querySelector(".eyebrow").textContent.trim();
     const label = titleCase(eyebrow);
-    if (!section.id) section.id = eyebrow.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (!section.id) {
+      // A second section under the same eyebrow gets a number, so ids stay unique
+      const base = eyebrow.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      let id = base;
+      for (let n = 2; document.getElementById(id); n++) id = `${base}-${n}`;
+      section.id = id;
+    }
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.href = "#" + section.id;

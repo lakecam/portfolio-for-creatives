@@ -49,7 +49,14 @@ if (rail) {
   const links = sections.map((section) => {
     const eyebrow = section.querySelector(".eyebrow").textContent.trim();
     const name = titleCase(eyebrow);
-    if (!section.id) section.id = eyebrow.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (!section.id) {
+      // Two sections can share an eyebrow apart (Lumat's design system),
+      // so the later one gets a number to keep its own id
+      const base = eyebrow.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      let id = base;
+      for (let n = 2; document.getElementById(id); n++) id = `${base}-${n}`;
+      section.id = id;
+    }
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.href = "#" + section.id;
