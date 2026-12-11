@@ -61,16 +61,18 @@
 }
 
 /* Wire to the step above, a groove cut into the window that fills with
-   yellow once that step is done */
+   yellow once that step is done. It stops 2px short of each card so it
+   never runs into their edges */
 .pipeline-step + .pipeline-step::before {
   content: "";
   position: absolute;
-  bottom: 100%;
+  bottom: calc(100% + 2px);
   left: 35px;
   width: 2px;
-  height: 20px;
-  border-right: 0.5px solid rgb(255 255 255 / 0.12);
-  background: rgb(0 0 0 / 0.55) linear-gradient(#fffc3f, #fffc3f) no-repeat top / 100% calc(var(--fill, 0) * 100%);
+  height: 16px;
+  border-radius: 1px;
+  border-right: 0.5px solid rgb(255 255 255 / 0.16);
+  background: rgb(0 0 0 / 0.28) linear-gradient(#fffc3f, #fffc3f) no-repeat top / 100% calc(var(--fill, 0) * 100%);
 }
 
 /* Light that runs round the edge of the running step */
@@ -252,7 +254,7 @@
   }
   .pipeline-step + .pipeline-step::before {
     left: 33px;
-    height: 16px;
+    height: 12px;
   }
   .pipeline-label {
     gap: 12px;
