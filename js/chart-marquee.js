@@ -9,7 +9,8 @@
  *    with the attribute "data-chart-marquee".
  * 2. Change the speed below and the image height in chart-marquee.css.
  *
- * Rows only move while on screen and pause under the pointer.
+ * Rows only move while on screen and pause under the pointer, or
+ * after a tap or Enter until the next one.
  * Visitors who prefer reduced motion see the rows standing still.
  */
 
@@ -51,4 +52,17 @@ document.querySelectorAll("[data-chart-marquee]").forEach((marquee) => {
     });
   });
   observer.observe(marquee);
+
+  // Hover isn't there on touch or keyboard, so a tap or Enter holds the
+  // rows still and another lets them go
+  marquee.tabIndex = 0;
+  marquee.setAttribute("aria-label", "Chart templates, moving. Press Enter to pause");
+  const toggle = () => marquee.classList.toggle("is-held");
+  marquee.addEventListener("click", toggle);
+  marquee.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggle();
+    }
+  });
 });

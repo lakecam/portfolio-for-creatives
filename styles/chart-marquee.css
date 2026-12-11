@@ -54,6 +54,15 @@
   animation-play-state: paused;
 }
 
+/* Held still by a tap or Enter (chart-marquee.js) */
+.chart-marquee.is-ready.is-running.is-held .chart-marquee-track {
+  animation-play-state: paused;
+}
+.chart-marquee:focus-visible {
+  outline: 2px solid #7ccf00;
+  outline-offset: -2px;
+}
+
 @keyframes chart-marquee-left {
   from {
     transform: translateX(0);
