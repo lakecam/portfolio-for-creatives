@@ -5332,18 +5332,20 @@ That’s a wrap, class! 🧑‍🎓✨
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
 }
-/* Survey cards beside a stack of three, at the widths in the design
-   (376, 376 and 508), so both end at the same height */
+/* Survey cards beside a stack of three, in the proportions of their
+   pictures (449, 449 and 364 wide), so the survey cards set the row's
+   height and the stack spreads out to end level with them */
 @media (min-width: 768px) {
   .lumat-card-row:has(.lumat-card-stack) {
-    grid-template-columns: 376fr 376fr 508fr;
+    grid-template-columns: 449fr 449fr 364fr;
+    column-gap: 1.5rem;
   }
 }
 .lumat-card-stack {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 0.75rem;
 }
 .lumat-card-row img {
   display: block;
