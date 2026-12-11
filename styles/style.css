@@ -5362,6 +5362,31 @@ That’s a wrap, class! 🧑‍🎓✨
   }
 }
 
+/* Lumat findings: the lead finding across the full width, the other
+   two side by side under it, stacked on phones */
+.lumat-findings-bento {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.lumat-findings-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.lumat-findings-bento img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 767px) {
+  .lumat-findings-bento,
+  .lumat-findings-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
 /* Lumat final screens: each screen sits on a near-black frame */
 .lumat-screen-frame {
   padding: 2.5rem;

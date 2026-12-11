@@ -38,7 +38,7 @@
         event.viewTransition.finished.finally(() => delete document.documentElement.dataset.slide);
       });
     </script>
-    <link rel="stylesheet" href="/styles/style.css?v=20261248nr" />
+    <link rel="stylesheet" href="/styles/style.css?v=20261248ns" />
     <link rel="stylesheet" href="/styles/work-menu.css" />
     <link rel="stylesheet" href="/styles/mobile-nav.css?v=2" />
     <link rel="stylesheet" href="/styles/scroll-reveal.css" />
@@ -299,19 +299,21 @@
           <div class="section-container lumat-findings reveal-stagger">
             <div class="section-item col-1">
               <h3 class="h3-large h3-semibold">Additional findings</h3>
-              <div class="lumat-card-row">
+              <div class="lumat-findings-bento">
                 <picture>
-                  <source media="(max-width: 767px)" srcset="/assets/lake-cam--lumat--competitive--charted-bad-data-phone.svg" width="358" height="446" />
-                  <img src="/assets/lake-cam--lumat--competitive--charted-bad-data.svg" width="424" height="492" alt="A gauge shows that all 5 tools charted bad data without a warning." loading="lazy" decoding="async" />
+                  <source media="(max-width: 767px)" srcset="/assets/lake-cam--lumat--competitive--charted-bad-data-phone.svg?v=2" width="358" height="452" />
+                  <img src="/assets/lake-cam--lumat--competitive--charted-bad-data.svg?v=2" width="1300" height="268" alt="A gauge shows that all 5 tools charted bad data without a warning." loading="lazy" decoding="async" />
                 </picture>
-                <picture>
-                  <source media="(max-width: 767px)" srcset="/assets/lake-cam--lumat--competitive--data-error-alerts-phone.svg" width="358" height="424" />
-                  <img src="/assets/lake-cam--lumat--competitive--data-error-alerts.svg" width="424" height="492" alt="An empty gauge shows that 0 of 3 tools gave a data error alert." loading="lazy" decoding="async" />
-                </picture>
-                <picture>
-                  <source media="(max-width: 767px)" srcset="/assets/lake-cam--lumat--competitive--lost-chart-phone.svg" width="358" height="422" />
-                  <img src="/assets/lake-cam--lumat--competitive--lost-chart.svg" width="424" height="492" alt="A gauge shows that 2 of 5 tools, Datawrapper and Flourish, lost a chart mid-task." loading="lazy" decoding="async" />
-                </picture>
+                <div class="lumat-findings-pair">
+                  <picture>
+                    <source media="(max-width: 767px)" srcset="/assets/lake-cam--lumat--competitive--data-error-alerts-phone.svg?v=2" width="358" height="424" />
+                    <img src="/assets/lake-cam--lumat--competitive--data-error-alerts.svg?v=2" width="644" height="439" alt="An empty gauge shows that 0 of 3 tools gave a data error alert." loading="lazy" decoding="async" />
+                  </picture>
+                  <picture>
+                    <source media="(max-width: 767px)" srcset="/assets/lake-cam--lumat--competitive--lost-chart-phone.svg?v=2" width="358" height="422" />
+                    <img src="/assets/lake-cam--lumat--competitive--lost-chart.svg?v=2" width="640" height="439" alt="A gauge shows that 2 of 5 tools, Datawrapper and Flourish, lost a chart mid-task." loading="lazy" decoding="async" />
+                  </picture>
+                </div>
               </div>
             </div>
           </div>
