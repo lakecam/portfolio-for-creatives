@@ -788,15 +788,21 @@ a.nav-link-primary:hover {
 /* Phones: the crop starts at the screen's left edge, so the logo and
    sidebar show and it reads as an app or website, not a photo */
 @media (max-width: 37.5rem) {
+  /* A shorter hero, so the title and project details fit on the first screen */
+  .work-page.project-page .hero {
+    min-height: 42svh;
+  }
   .project-hero-image {
     object-position: 21% center;
   }
   .project-lumat .project-hero-image {
     object-position: 22.5% center;
   }
-  /* Spriig's phones get a crop of just that slice, which needs its own spot */
+  /* Spriig's phones get a crop of just that slice, which needs its own spot.
+     It's nearly square, so the shorter hero cuts it from the bottom and
+     keeps its window clear of the header */
   .project-spriig .project-hero-image {
-    object-position: 25% center;
+    object-position: 25% top;
   }
   /* A narrow desktop window shows the same crop as a phone, so the
      moving background steps aside for the still picture */
