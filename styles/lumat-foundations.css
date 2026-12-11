@@ -116,10 +116,10 @@
   font-family: inherit;
   font-size: 14px;
   font-weight: 400;
-  opacity: 0.85;
 }
+/* Each label takes whichever of zinc 950 or white reads better on its swatch */
 .project-lumat .bouncy-tabs .lumat-palette .is-dark {
-  color: #192e03;
+  color: #09090b;
 }
 .project-lumat .bouncy-tabs .lumat-palette .is-light {
   color: #ffffff;
@@ -146,9 +146,7 @@
   font-size: 10px;
   font-weight: 500;
 }
-.project-lumat .bouncy-tabs .lumat-ramp li span {
-  opacity: 0.8;
-}
+
 
 /* ---------- Typography ---------- */
 
