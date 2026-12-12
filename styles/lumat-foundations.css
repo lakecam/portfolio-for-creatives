@@ -451,13 +451,13 @@
 }
 
 @container lumat-card (max-width: 700px) {
+  /* Mark and icon side by side, then the four colourways two by two */
   .project-lumat .bouncy-tabs .lumat-logos li,
-  .project-lumat .bouncy-tabs .lumat-logos .is-icon {
+  .project-lumat .bouncy-tabs .lumat-logos :is(.is-hero, .is-icon) {
     grid-column: span 6;
   }
-  .project-lumat .bouncy-tabs .lumat-logos .is-hero {
-    grid-column: 1 / -1;
-    min-height: 200px;
+  .project-lumat .bouncy-tabs .lumat-logos .is-hero .lumat-mark {
+    width: 52%;
   }
   .project-lumat .bouncy-tabs .lumat-numbers {
     grid-template-columns: minmax(0, 1fr);
