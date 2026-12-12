@@ -441,17 +441,10 @@
 }
 
 @container monty-card (max-width: 1000px) {
+  /* Same two rows as desktop, sized by the icon instead of a set height */
   .project-monty .bouncy-tabs .monty-logos {
     min-height: 0;
     grid-template-rows: auto;
-  }
-  .project-monty .bouncy-tabs .monty-logos li,
-  .project-monty .bouncy-tabs .monty-logos .is-icon {
-    grid-column: span 6;
-  }
-  .project-monty .bouncy-tabs .monty-logos .is-lockup {
-    grid-column: 1 / -1;
-    min-height: 240px;
   }
   .project-monty .bouncy-tabs .monty-components ul {
     columns: 2;
@@ -489,6 +482,19 @@
 }
 
 @container monty-card (max-width: 700px) {
+  .project-monty .bouncy-tabs .monty-logos li,
+  .project-monty .bouncy-tabs .monty-logos .is-icon {
+    grid-column: span 6;
+  }
+  .project-monty .bouncy-tabs .monty-logos .is-lockup {
+    grid-column: 1 / -1;
+    min-height: 240px;
+  }
+  /* Yellow above the other ramps once they'd get squeezed side by side */
+  .project-monty .bouncy-tabs .monty-palette {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
   .project-monty .bouncy-tabs .monty-components ul {
     columns: 1;
   }
@@ -498,10 +504,6 @@
 }
 
 @container monty-card (max-width: 560px) {
-  .project-monty .bouncy-tabs .monty-palette {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
   .project-monty .bouncy-tabs .monty-primary-strip li {
     min-height: 36px;
     padding: 0 12px;

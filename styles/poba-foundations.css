@@ -450,10 +450,14 @@
     width: 64px;
     height: 64px;
   }
+  /* Same rows as desktop, sized by the logos instead of a set height */
   .project-poba .bouncy-tabs .poba-logos {
     min-height: 0;
     grid-template-rows: auto;
   }
+}
+
+@container poba-card (max-width: 700px) {
   .project-poba .bouncy-tabs .poba-logos li {
     grid-column: span 6;
   }
@@ -465,9 +469,6 @@
     grid-column: span 6;
     grid-row: span 2;
   }
-}
-
-@container poba-card (max-width: 700px) {
   .project-poba .bouncy-tabs .poba-components ul {
     columns: 1;
   }
