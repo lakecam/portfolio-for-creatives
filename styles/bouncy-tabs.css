@@ -206,10 +206,10 @@
   background-color: #fafafa; /* Zinc 50 */
 }
 .project-lumat .bouncy-tabs-indicator {
-  background-color: #f6cfff;
+  background-color: #d8f999; /* Lime 200 */
 }
 .project-lumat .bouncy-tabs-ghost {
-  background-color: rgb(246 207 255 / 0.4);
+  background-color: rgb(216 249 153 / 0.4);
 }
 .project-lumat .bouncy-tabs-button,
 .project-spriig .bouncy-tabs-button,
