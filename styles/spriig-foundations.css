@@ -115,15 +115,39 @@
 
 /* ---------- Typography ---------- */
 
-/* Cal Sans is one variable font: GEOM 50 at the display size is Cal
-   Sans itself, and with no settings it draws as Cal Sans UI */
+/* Cal Sans and Courier Prime (both SIL OFL, licences in /fonts), cut
+   down to the two Cal Sans styles shown here and basic Latin */
+@font-face {
+  font-family: "Cal Sans";
+  src: url("../fonts/CalSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cal Sans UI";
+  src: url("../fonts/CalSansUIVariable.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../fonts/CourierPrime-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../fonts/CourierPrime-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 .project-spriig .bouncy-tabs .is-cal {
   font-family: "Cal Sans", ui-sans-serif, system-ui, sans-serif;
-  font-variation-settings: "GEOM" 50, "opsz" 45;
   font-weight: 600;
 }
 .project-spriig .bouncy-tabs .is-cal-ui {
-  font-family: "Cal Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Cal Sans UI", ui-sans-serif, system-ui, sans-serif;
   font-weight: 600;
 }
 .project-spriig .bouncy-tabs .is-courier {
