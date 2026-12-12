@@ -115,45 +115,6 @@
 
 /* ---------- Typography ---------- */
 
-/* Cal Sans and Courier Prime (both SIL OFL, licences in /fonts), cut
-   down to the two Cal Sans styles shown here and basic Latin */
-@font-face {
-  font-family: "Cal Sans";
-  src: url("../fonts/CalSans-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cal Sans UI";
-  src: url("../fonts/CalSansUIVariable.woff2") format("woff2");
-  font-weight: 400 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Courier Prime";
-  src: url("../fonts/CourierPrime-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Courier Prime";
-  src: url("../fonts/CourierPrime-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
-.project-spriig .bouncy-tabs .is-cal {
-  font-family: "Cal Sans", ui-sans-serif, system-ui, sans-serif;
-  font-weight: 600;
-}
-.project-spriig .bouncy-tabs .is-cal-ui {
-  font-family: "Cal Sans UI", ui-sans-serif, system-ui, sans-serif;
-  font-weight: 600;
-}
-.project-spriig .bouncy-tabs .is-courier {
-  font-family: "Courier Prime", ui-monospace, monospace;
-}
-
 .project-spriig .bouncy-tabs-item:has(> .spriig-type) {
   display: flex;
   flex-direction: column;
@@ -162,36 +123,28 @@
   display: grid;
   grid-template-columns: 175px minmax(0, 1fr);
   gap: 48px;
-  color: #1f2122;
+}
+/* The specimens are the fonts outlined as SVG, so no font files load */
+.project-spriig .bouncy-tabs .spriig-type img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 .project-spriig .bouncy-tabs .spriig-type-families {
   display: flex;
   flex-direction: column;
   align-self: start;
-  gap: 16px;
+  gap: 32px;
 }
 .project-spriig .bouncy-tabs .spriig-type-families li {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: flex-start;
+  gap: 16px;
 }
-.project-spriig .bouncy-tabs .spriig-type-name {
-  font-size: 30px;
-  line-height: 38px;
-  white-space: nowrap;
-}
-.project-spriig .bouncy-tabs .spriig-type-name.is-courier {
-  font-size: 26px;
-  font-weight: 700;
-}
-.project-spriig .bouncy-tabs .spriig-type-sample {
-  font-size: 88px;
-  line-height: 96px;
-  white-space: nowrap;
-}
-.project-spriig .bouncy-tabs .spriig-type-sample.is-courier {
-  font-size: 80px;
-  font-weight: 400;
+/* Names keep their size and run into the gap, as the text did */
+.project-spriig .bouncy-tabs .spriig-type-families img {
+  max-width: none;
 }
 .project-spriig .bouncy-tabs .spriig-type-rows {
   display: flex;
@@ -216,15 +169,6 @@
   font-size: 14px;
   line-height: 20px;
 }
-.project-spriig .bouncy-tabs .spriig-type-rows p {
-  color: #1f2122;
-}
-.project-spriig .bouncy-tabs .spriig-type-rows .is-64 { font-size: 64px; line-height: 1.1; }
-.project-spriig .bouncy-tabs .spriig-type-rows .is-48 { font-size: 48px; line-height: 1.1; }
-.project-spriig .bouncy-tabs .spriig-type-rows .is-32 { font-size: 32px; line-height: 1.2; }
-.project-spriig .bouncy-tabs .spriig-type-rows .is-24 { font-size: 24px; line-height: 1.2; text-transform: uppercase; }
-.project-spriig .bouncy-tabs .spriig-type-rows .is-body { font-weight: 400; font-size: 16px; line-height: 1.5; }
-.project-spriig .bouncy-tabs .spriig-type-rows .is-button { font-size: 16px; line-height: 1.2; }
 
 /* ---------- Numbers ---------- */
 
@@ -478,24 +422,23 @@
     flex-wrap: wrap;
     column-gap: 40px;
   }
-  .project-spriig .bouncy-tabs .spriig-type-name {
-    font-size: 22px;
-    line-height: 28px;
+  .project-spriig .bouncy-tabs .spriig-type-families li {
+    gap: 12px;
   }
-  .project-spriig .bouncy-tabs .spriig-type-name.is-courier {
-    font-size: 20px;
+  .project-spriig .bouncy-tabs .spriig-type-families li img:first-child {
+    width: auto;
+    height: 16px;
   }
-  .project-spriig .bouncy-tabs .spriig-type-sample,
-  .project-spriig .bouncy-tabs .spriig-type-sample.is-courier {
-    font-size: 56px;
-    line-height: 60px;
+  .project-spriig .bouncy-tabs .spriig-type-families li img:last-child {
+    width: auto;
+    height: 42px;
   }
   .project-spriig .bouncy-tabs .spriig-type-rows li {
     min-height: 64px;
   }
-  .project-spriig .bouncy-tabs .spriig-type-rows .is-64 { font-size: 48px; }
-  .project-spriig .bouncy-tabs .spriig-type-rows .is-48 { font-size: 40px; }
-  .project-spriig .bouncy-tabs .spriig-numbers-card {
+  .project-spriig .bouncy-tabs .spriig-type-rows li:nth-child(1) img { width: 462px; }
+  .project-spriig .bouncy-tabs .spriig-type-rows li:nth-child(2) img { width: 270px; }
+      .project-spriig .bouncy-tabs .spriig-numbers-card {
     padding: 24px;
   }
   .project-spriig .bouncy-tabs .spriig-corners i {
@@ -548,10 +491,8 @@
   .project-spriig .bouncy-tabs .spriig-type-families {
     column-gap: 24px;
   }
-  .project-spriig .bouncy-tabs .spriig-type-sample,
-  .project-spriig .bouncy-tabs .spriig-type-sample.is-courier {
-    font-size: 40px;
-    line-height: 44px;
+  .project-spriig .bouncy-tabs .spriig-type-families li img:last-child {
+    height: 30px;
   }
   .project-spriig .bouncy-tabs .spriig-type-rows {
     padding: 0 16px;
@@ -563,14 +504,15 @@
     min-height: 0;
     padding: 12px 0;
   }
-  .project-spriig .bouncy-tabs .spriig-type-rows p {
+  .project-spriig .bouncy-tabs .spriig-type-rows img {
     grid-column: 1 / -1;
   }
-  .project-spriig .bouncy-tabs .spriig-type-rows .is-64 { font-size: 36px; }
-  .project-spriig .bouncy-tabs .spriig-type-rows .is-48 { font-size: 30px; }
-  .project-spriig .bouncy-tabs .spriig-type-rows .is-32 { font-size: 24px; }
-  .project-spriig .bouncy-tabs .spriig-type-rows .is-24 { font-size: 18px; }
-  .project-spriig .bouncy-tabs .spriig-numbers-card {
+  /* The sizes the text used to drop to: 36, 30, 24 and 18px */
+  .project-spriig .bouncy-tabs .spriig-type-rows li:nth-child(1) img { width: 346px; }
+  .project-spriig .bouncy-tabs .spriig-type-rows li:nth-child(2) img { width: 202px; }
+  .project-spriig .bouncy-tabs .spriig-type-rows li:nth-child(3) img { width: 116px; }
+  .project-spriig .bouncy-tabs .spriig-type-rows li:nth-child(4) img { width: 138px; }
+          .project-spriig .bouncy-tabs .spriig-numbers-card {
     padding: 20px;
   }
   .project-spriig .bouncy-tabs .spriig-spacing ul {
