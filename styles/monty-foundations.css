@@ -412,6 +412,11 @@
 
 /* The heading and the tab bar share a row; the note sits under the
    card on the right, at most 750px wide */
+/* Monty's own navy, so the section reads apart from the black final
+   screens below it */
+.project-monty .monty-foundations {
+  background: #0d1724; /* Navy 900 */
+}
 .project-monty .monty-foundations .bouncy-tabs-collection {
   order: 1;
 }
