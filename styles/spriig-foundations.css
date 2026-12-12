@@ -31,7 +31,7 @@
 }
 
 /* A palette's name with its role beside it */
-.project-spriig .bouncy-tabs .spriig-heading {
+.project-spriig .bouncy-tabs p.spriig-heading {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -403,21 +403,17 @@
   mask-image: url("/assets/lake-cam--spriig--foundations--wordmark-short.svg");
 }
 
-/* The heading on its own row, then the note beside the tab bar, as on
-   Lumat: 48px under the heading, 24px down to the card */
-.project-spriig .spriig-foundations .bouncy-tabs {
-  row-gap: 24px;
-}
-.project-spriig .spriig-foundations .bouncy-tabs-heading {
-  grid-column: 1 / -1;
-  margin-bottom: 24px;
-}
-.project-page main .spriig-foundations .bouncy-tabs-heading h2 {
-  margin-bottom: 0;
+/* The heading and the tab bar share a row; the note sits under the
+   card on the right, at most 750px wide */
+.project-spriig .spriig-foundations .bouncy-tabs-collection {
+  order: 1;
 }
 .project-spriig .spriig-foundations-note {
-  max-width: 720px;
-  margin: 0;
+  order: 2;
+  grid-column: 1 / -1;
+  justify-self: end;
+  max-width: 750px;
+  margin: -24px 0 0;
 }
 
 /* Phones swap the tab bar for a dropdown with the same pill */
