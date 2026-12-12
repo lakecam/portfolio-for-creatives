@@ -150,7 +150,6 @@
   border: 1px solid #e4e4e7;
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 10px 24px -12px rgba(24, 24, 27, 0.18);
   transform: translateX(-50%);
   font-size: 1rem;
   line-height: 1.4;
@@ -158,8 +157,7 @@
   color: #27272a;
   transition:
     opacity 0.25s ease,
-    translate 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.25s ease;
+    translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* While hovering, the nearest step comes forward and the rest step back */
@@ -169,7 +167,6 @@
 }
 .mood-chart-step.is-active .mood-chart-note {
   translate: 0 -0.25rem;
-  box-shadow: 0 16px 32px -14px rgba(24, 24, 27, 0.28);
 }
 .mood-chart-step.is-active .mood-chart-dot {
   transform: translate(-50%, -50%) scale(1.3);

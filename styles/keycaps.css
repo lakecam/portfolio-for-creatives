@@ -73,7 +73,7 @@
   padding: 10px;
   border-radius: 19px;
   background: linear-gradient(180deg, #e9e9ec, #dedee2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.06), 0 24px 44px -28px rgba(20, 20, 40, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.06);
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -129,7 +129,7 @@
   justify-content: center;
   border-radius: 6px;
   background: radial-gradient(120% 90% at 50% 16%, #fffb63, #fffa55 52%, #f7f14b);
-  box-shadow: inset 0 1px 0 #fff, 0 1px 1.5px rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 1px 0 #fff;
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1;

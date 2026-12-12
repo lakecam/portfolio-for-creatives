@@ -19,7 +19,6 @@
   display: block;
   width: var(--tile);
   height: var(--tile);
-  filter: drop-shadow(0 6px 8px rgb(24 24 27 / 0.08));
 }
 
 /* Desktop only: beside the heading, centred in the empty right side */
