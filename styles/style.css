@@ -3173,16 +3173,16 @@ a.nav-link-primary:hover {
 /* Monty: dark cards, each with one of Monty's glass pieces tucked
    into a corner (drawn at the card's Figma size) */
 .monty-reflection-cards .reflection-card {
-  padding: 32px 40px;
+  padding: 88px 40px; /* Room for the glass piece, so it never sits on the words */
   border: 0;
-  background: #27272a no-repeat 0 0 / 417px 185px;
+  background: #27272a no-repeat -12px -12px / 417px 185px;
 }
 .monty-reflection-cards .monty-reflection-keyboard {
   background-image: url("/assets/lake-cam--monty--reflection-decor-keyboard.svg");
 }
 .monty-reflection-cards .monty-reflection-magnifier {
   background-image: url("/assets/lake-cam--monty--reflection-decor-magnifier.svg");
-  background-position: right bottom;
+  background-position: right -12px bottom -12px;
 }
 .monty-reflection-cards .monty-reflection-eye {
   background-image: url("/assets/lake-cam--monty--reflection-decor-eye.svg");
@@ -3200,7 +3200,6 @@ a.nav-link-primary:hover {
 .project-page main .poba-reflection-cards .reflection-card h3 {
   margin-bottom: 26px;
   color: #09090b;
-  text-transform: capitalize;
 }
 .poba-reflection-heart {
   display: inline-block;
@@ -4572,7 +4571,6 @@ That’s a wrap, class! 🧑‍🎓✨
   font-weight: 600;
   line-height: var(--type-h3-leading);
   letter-spacing: -0.01em;
-  text-transform: capitalize;
   text-box: trim-both cap alphabetic;
   margin-bottom: 0.5rem;
 }

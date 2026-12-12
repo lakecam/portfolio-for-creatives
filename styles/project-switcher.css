@@ -16,7 +16,7 @@
 .project-switcher {
   position: fixed;
   left: 50%;
-  bottom: 28px;
+  bottom: calc(28px + var(--switcher-lift, 0px)); /* The lift keeps it above the footer */
   z-index: 40; /* Under the navbar */
   transform: translateX(-50%);
   font-family: var(--font-body);
@@ -32,7 +32,7 @@
 /* Desktop: a little closer to the edge so it sits on it, not over the text */
 @media (min-width: 992px) {
   .project-switcher {
-    bottom: 20px;
+    bottom: calc(20px + var(--switcher-lift, 0px));
   }
 }
 
@@ -444,7 +444,7 @@
 .project-switcher-blur {
   position: fixed;
   left: 0;
-  bottom: 0;
+  bottom: var(--switcher-lift, 0px);
   z-index: 39;
   width: 100%;
   height: 10em; /* Shallow, so only the last strip of the page softens */

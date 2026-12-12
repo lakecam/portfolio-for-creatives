@@ -88,7 +88,7 @@
 @media (orientation: portrait) {
   .hero-shader.is-still,
   .no-webgpu .hero-shader {
-    background-image: url("../assets/lake-cam--home--hero-still-phone.webp");
+    background-image: url("../assets/lake-cam--home--hero-still-phone.webp?v=2");
   }
 }
 

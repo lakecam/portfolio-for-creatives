@@ -2113,7 +2113,8 @@ function startClothBackground(host) {
         device.remove();
         return;
       }
-      host.classList.add("is-cloth-ready");
+      // Keep the still picture up until the cloth has drawn its first frame
+      requestAnimationFrame(() => requestAnimationFrame(() => host.classList.add("is-cloth-ready")));
     })
     .catch(() => {});
 }

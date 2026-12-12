@@ -119,6 +119,10 @@ const sceneLayers = (prefix) => [
   },
 ];
 
+// On phones the headline runs across the middle of the hero, so the L
+// sits smaller in the bottom right, clear of the text
+const phone = window.matchMedia("(max-width: 37.5rem)").matches;
+
 if (canvas) {
   startShader(canvas, {
     components: [
@@ -129,13 +133,13 @@ if (canvas) {
         props: {
           aberration: 0.39,
           blur: 11.5,
-          center: { x: 0.73, y: 0.47 },
+          center: phone ? { x: 0.8, y: 0.73 } : { x: 0.73, y: 0.47 },
           edgeSoftness: 0.13,
           fresnel: 0.57,
           fresnelSoftness: 0.15,
           innerZoom: 1.01,
           refraction: 2,
-          scale: 0.5,
+          scale: phone ? 0.33 : 0.5,
           shape: {
             type: "svg",
             geometry: "extrude",

@@ -8,7 +8,9 @@
 
    The pill only shows once the project details at the top have
    scrolled clear of it, so it never sits on them, and it hides
-   again over the footer and the laptop screens. Over dark sections it turns dark too.
+   again over the laptop screens. When the footer comes up it rides
+   up with it and stays just above it, so the next project is still
+   there at the end of the page. Over dark sections it turns dark too.
 
    Related files:
      • CSS: styles/project-switcher.css
@@ -229,8 +231,10 @@ if (switcher) {
     const lastDetail = details[details.length - 1];
     const clearOfDetails = !lastDetail || lastDetail.getBoundingClientRect().bottom + gap <= pillTop;
 
+    // Once the footer scrolls into view the pill sits on top of it instead of over it
     const footer = document.querySelector(".site-footer");
-    const overFooter = footer && footer.getBoundingClientRect().top < window.innerHeight - 40;
+    const lift = footer ? Math.max(0, window.innerHeight - footer.getBoundingClientRect().top) : 0;
+    document.documentElement.style.setProperty("--switcher-lift", lift + "px");
 
     // and while one of the laptop screens passes under it (desktop only)
     const overLaptop = [...document.querySelectorAll(".laptop-base")].some((base) => {
@@ -239,7 +243,7 @@ if (switcher) {
       return box.top < window.innerHeight && box.bottom > pillTop;
     });
 
-    const shown = clearOfDetails && !overFooter && !overLaptop;
+    const shown = clearOfDetails && !overLaptop;
 
     // The preview pictures only load once the pill first shows
     if (shown) {
