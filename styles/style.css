@@ -3218,11 +3218,13 @@ a.nav-link-primary:hover {
   .reflection-cards {
     gap: 16px;
   }
-  /* Monty's phone cards are light and plain, as in Figma */
+  /* Monty's phone cards are frosted glass over the floating icons */
   .monty-reflection-cards .reflection-card {
     padding: 24px;
-    border: 1px solid rgb(0 0 0 / 0.04);
-    background: #fafafa;
+    border: 1px solid rgb(24 24 27 / 0.06);
+    background: rgb(255 255 255 / 0.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.6);
+    backdrop-filter: blur(12px) saturate(1.6);
   }
   .project-page main .monty-reflection-cards .reflection-card p {
     color: #3f3f47;

@@ -38,7 +38,7 @@
         event.viewTransition.finished.finally(() => delete document.documentElement.dataset.slide);
       });
     </script>
-    <link rel="stylesheet" href="/styles/style.css?v=20261212a" />
+    <link rel="stylesheet" href="/styles/style.css?v=20261212b" />
     <link rel="stylesheet" href="/styles/work-menu.css" />
     <link rel="stylesheet" href="/styles/mobile-nav.css?v=2" />
     <link rel="stylesheet" href="/styles/scroll-reveal.css" />
@@ -990,6 +990,12 @@
         </section>
 
         <section class="full-width-section no-background">
+          <div class="glass-float-layer glass-float-phone" aria-hidden="true">
+            <img class="glass-float" src="/assets/icon-glass-eye.svg" width="24" height="24" alt="" loading="lazy" draggable="false" style="left: 84%; top: 13%; --size: 96; --tilt: 14deg; --float-time: 5.4s; --float-delay: -2.7s; --bob: -9px" />
+            <img class="glass-float" src="/assets/icon-glass-magnifier.svg" width="24" height="24" alt="" loading="lazy" draggable="false" style="left: 14%; top: 41%; --size: 96; --tilt: -16deg; --float-time: 6.2s; --float-delay: -4.1s; --bob: -8px" />
+            <img class="glass-float" src="/assets/icon-glass-sparkle.svg" width="24" height="24" alt="" loading="lazy" draggable="false" style="left: 85%; top: 61%; --size: 92; --tilt: 22deg; --float-time: 4.9s; --float-delay: -1.6s; --bob: -7px" />
+            <img class="glass-float" src="/assets/icon-glass-layers.svg" width="24" height="24" alt="" loading="lazy" draggable="false" style="left: 22%; top: 86%; --size: 96; --tilt: -9deg; --float-time: 5.8s; --float-delay: -3.3s; --bob: -8px" />
+          </div>
           <div class="section-container monty-section-head reveal-stagger">
             <div class="section-item col-1">
               <p class="eyebrow monty-eyebrow-large">Reflection</p>
@@ -1038,7 +1044,7 @@
 
     <!-- Shared header and footer -->
     <!-- Styles for the effects further down, so they don't hold up the first screen -->
-    <link rel="stylesheet" href="/styles/glass-float.css" />
+    <link rel="stylesheet" href="/styles/glass-float.css?v=2" />
     <link rel="stylesheet" href="/styles/app-stack.css?v=20261211sh" />
     <link rel="stylesheet" href="/styles/keycaps.css?v=20261211sh" />
     <link rel="stylesheet" href="/styles/pipeline.css?v=20261211b" />

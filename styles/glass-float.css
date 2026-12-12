@@ -25,6 +25,26 @@
   }
 }
 
+/* A phone-only layer: a few icons around a section's cards, half
+   behind them, so the frosted cards have something to blur */
+@media (max-width: 600px) {
+  .glass-float-layer.glass-float-phone {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .glass-float-phone .glass-float {
+    --width: calc(var(--size) * 1px);
+  }
+  /* The section's words and cards stay in front of the icons */
+  .glass-float-phone ~ .section-container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
 /* --size is the icon's width at a 1728px wide window; it shrinks with the window */
 .glass-float {
   position: absolute;
