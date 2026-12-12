@@ -379,11 +379,13 @@
   border-radius: 12px;
   background-color: var(--plate);
 }
+/* The m runs from the wordmark's cap height down to its baseline, so
+   the lockup lines up on the letters, not on the tail of the y */
 .project-monty .bouncy-tabs .monty-lockup {
   display: flex;
-  align-items: center;
-  gap: 6%;
-  width: 70%;
+  align-items: flex-start;
+  gap: 5%;
+  width: 72%;
 }
 .project-monty .bouncy-tabs .is-lockup .monty-lockup {
   width: min(64%, 480px);
@@ -394,15 +396,15 @@
   flex: none;
 }
 .project-monty .bouncy-tabs .monty-mark {
-  width: 34%;
-  aspect-ratio: 28.26 / 20;
+  width: 20.7%; /* 60% x 87/286 x 68/87 cap height x 29/20 */
+  aspect-ratio: 29 / 20;
   background-color: var(--mark);
   -webkit-mask: url("/assets/lake-cam--monty--foundations--mark.svg") center / contain no-repeat;
   mask: url("/assets/lake-cam--monty--foundations--mark.svg") center / contain no-repeat;
 }
 .project-monty .bouncy-tabs .monty-word {
   width: 60%;
-  aspect-ratio: 295 / 121;
+  aspect-ratio: 286 / 87;
   background-color: var(--ink);
   -webkit-mask: url("/assets/lake-cam--monty--foundations--wordmark.svg") center / contain no-repeat;
   mask: url("/assets/lake-cam--monty--foundations--wordmark.svg") center / contain no-repeat;

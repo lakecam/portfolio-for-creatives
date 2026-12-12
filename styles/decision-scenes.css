@@ -1,0 +1,206 @@
+/* ------------------------------------------------------------------- */
+/* Decision Scenes                                                     */
+/* The three small scenes beside Monty's Inbox card, drawn on the same */
+/* 634 x 240 grid as magic-transform.css. Without decision-scenes.js   */
+/* each one shows its finished state.                                  */
+/* ------------------------------------------------------------------- */
+
+.decision-scene {
+  --u: calc(100cqw / 634);
+  position: relative;
+  aspect-ratio: 1268 / 480;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #18181b;
+  container-type: inline-size;
+  line-height: 1;
+  color: #18181b;
+}
+/* --u only measures the scene from inside it, so text sizes go on the parts */
+.decision-scene > * {
+  position: absolute;
+  font-size: calc(15 * var(--u));
+}
+
+/* ---------- Four stages ---------- */
+
+/* Each stage turns yellow for a quarter of the loop, Execute stays outside */
+.stage-bar {
+  top: calc(98 * var(--u));
+  left: calc(120 * var(--u));
+  display: flex;
+  gap: calc(6 * var(--u));
+  padding: calc(6 * var(--u));
+  border-radius: calc(22 * var(--u));
+  background: #3f3f46;
+}
+.stage-bar span:first-child {
+  background: #fffd63;
+}
+.stage-bar span,
+.stage-out {
+  display: flex;
+  align-items: center;
+  height: calc(32 * var(--u));
+  padding: 0 calc(12 * var(--u));
+  border-radius: calc(16 * var(--u));
+  background: #fff;
+}
+.stage-out {
+  top: calc(104 * var(--u));
+  left: calc(437 * var(--u));
+  border: 1px dashed rgb(255 255 255 / 0.7);
+  background: transparent;
+  color: rgb(255 255 255 / 0.5);
+}
+
+/* ---------- Search by content ---------- */
+
+/* The query types itself, then the matching files light up one by one */
+.search-pill {
+  top: calc(40 * var(--u));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  height: calc(34 * var(--u));
+  padding: 0 calc(14 * var(--u)) 0 calc(12 * var(--u));
+  border-radius: calc(17 * var(--u));
+  background: #fff;
+  translate: -50% 0;
+}
+.search-pill::before {
+  content: "";
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  border-radius: 50%;
+  background: #9f9fa9;
+}
+.search-pill span {
+  display: inline-block;
+  white-space: nowrap;
+}
+.search-dots {
+  top: calc(96 * var(--u));
+  left: calc(205 * var(--u));
+  display: grid;
+  grid-template-columns: repeat(9, calc(16 * var(--u)));
+  gap: calc(10 * var(--u));
+}
+.search-dots span {
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  border-radius: 50%;
+  background: #e4e4e7;
+}
+.search-dots span:nth-child(3n + 2) {
+  background: #d4d4d8;
+}
+.search-dots .is-match {
+  background: #fffd63;
+}
+.search-file {
+  top: calc(184 * var(--u));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  color: #71717b;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+.search-file::before {
+  content: "";
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: #71717b;
+}
+
+/* ---------- Views that sort themselves ---------- */
+
+/* Group pulls its captures into columns and Feed lines them up, while
+   Canvas, left to the person, stays dim */
+.view-card {
+  top: calc(58 * var(--u));
+  width: calc(124 * var(--u));
+  height: calc(122 * var(--u));
+  padding: calc(12 * var(--u));
+  overflow: hidden;
+  border-radius: calc(10 * var(--u));
+  background: #f4f4f0;
+}
+.view-card b {
+  display: block;
+  margin-bottom: calc(14 * var(--u));
+  font-size: calc(14 * var(--u));
+  font-weight: 400;
+}
+.view-group { left: calc(116 * var(--u)); }
+.view-feed { left: calc(256 * var(--u)); }
+.view-canvas {
+  left: calc(398 * var(--u));
+  opacity: 0.55;
+}
+.view-cols {
+  display: flex;
+  gap: calc(10 * var(--u));
+}
+.view-cols div {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  padding: calc(4 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: #fff;
+}
+.view-cols i {
+  display: block;
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  border-radius: calc(3 * var(--u));
+  background: #c4c4c4;
+}
+.view-cols div:first-child i {
+  background: #fffd63;
+}
+.view-cols div:nth-child(2) i {
+  background: #27272a;
+}
+.view-feed ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(9 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.view-feed li {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+}
+.view-feed li::before {
+  content: "";
+  width: calc(7 * var(--u));
+  height: calc(7 * var(--u));
+  border-radius: 50%;
+  background: #c4c4c4;
+}
+.view-feed li:first-child::before {
+  background: #fffd63;
+}
+.view-feed li::after {
+  content: "";
+  width: var(--w);
+  height: calc(10 * var(--u));
+  border-radius: calc(5 * var(--u));
+  background: #d4d4d8;
+}
+.view-canvas i {
+  position: absolute;
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+  border-radius: calc(3 * var(--u));
+  background: #fff;
+}

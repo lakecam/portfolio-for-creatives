@@ -38,7 +38,7 @@
         event.viewTransition.finished.finally(() => delete document.documentElement.dataset.slide);
       });
     </script>
-    <link rel="stylesheet" href="/styles/style.css?v=20261212b" />
+    <link rel="stylesheet" href="/styles/style.css?v=20261212c" />
     <link rel="stylesheet" href="/styles/work-menu.css" />
     <link rel="stylesheet" href="/styles/mobile-nav.css?v=2" />
     <link rel="stylesheet" href="/styles/scroll-reveal.css" />
@@ -427,7 +427,10 @@
           <div class="section-container monty-card-rows reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card figure-card-ink">
-                <img src="/assets/lake-cam--monty--decisions--four-stages-one-app.webp" width="1268" height="480" alt="Capture, Store, Retrieve and Distill grouped in one bar with Capture highlighted, and Execute left outside in a dashed outline" loading="lazy" decoding="async" />
+                <div class="decision-scene decision-stages" role="img" aria-label="Capture, Store, Retrieve and Distill grouped in one bar, lighting up one after another, and Execute left outside in a dashed outline">
+                  <div class="stage-bar"><span>Capture</span><span>Store</span><span>Retrieve</span><span>Distill</span></div>
+                  <span class="stage-out">Execute</span>
+                </div>
                 <figcaption>
                   <span class="main-caption">Four stages</span>
                   <span class="figure-card-text">Capture, Store, Retrieve and Distill, with Execute left to the apps people already work in</span>
@@ -459,7 +462,11 @@
           <div class="section-container monty-card-rows reveal-stagger">
             <div class="section-item col-2">
               <figure class="figure-card figure-card-ink">
-                <img src="/assets/lake-cam--monty--decisions--search-by-meaning.webp" width="1268" height="480" alt="A search for pivot layout lights up matches scattered across a grid of items, while the filename Screenshot 2024-05-28.png is greyed out" loading="lazy" decoding="async" />
+                <div class="decision-scene decision-search" role="img" aria-label="A search for pivot layout lights up matches scattered across a grid of items, while the filename Screenshot 2024-05-28.png is greyed out">
+                  <div class="search-pill"><span data-query="pivot layout">pivot layout</span></div>
+                  <div class="search-dots"><span class="is-match"></span><span></span><span class="is-match"></span><span></span><span></span><span class="is-match"></span><span></span><span></span><span></span><span></span><span class="is-match"></span><span></span><span></span><span class="is-match"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="is-match"></span><span></span><span></span><span class="is-match"></span><span></span><span></span></div>
+                  <span class="search-file">Screenshot 2024-05-28.png</span>
+                </div>
                 <figcaption>
                   <span class="main-caption">Search by content</span>
                   <span class="figure-card-text">Search reads what a file contains. <b class="bold">A vague query may still miss the right file</b>.</span>
@@ -468,7 +475,11 @@
             </div>
             <div class="section-item col-2">
               <figure class="figure-card figure-card-ink">
-                <img src="/assets/lake-cam--monty--decisions--views-that-sort-themselves.webp?v=2" width="1268" height="480" alt="Three room views: Group stacks items into columns by theme, Feed lists them in order, and Canvas, dimmed, scatters them freely" loading="lazy" decoding="async" />
+                <div class="decision-scene decision-views" role="img" aria-label="Three room views: Group pulls items into columns by theme, Feed lines them up in order, and Canvas, dimmed, leaves them scattered">
+                  <div class="view-card view-group"><b>Group</b><div class="view-cols"><div><i></i><i></i><i></i></div><div><i></i><i></i></div><div><i></i><i></i><i></i></div></div></div>
+                  <div class="view-card view-feed"><b>Feed</b><ul><li style="--w: calc(88 * var(--u))"></li><li style="--w: calc(64 * var(--u))"></li><li style="--w: calc(80 * var(--u))"></li><li style="--w: calc(52 * var(--u))"></li></ul></div>
+                  <div class="view-card view-canvas"><b>Canvas</b><i style="left: 14%; top: 46%"></i><i style="left: 56%; top: 38%; background: #fffd63"></i><i style="left: 36%; top: 70%"></i><i style="left: 74%; top: 74%"></i></div>
+                </div>
                 <figcaption>
                   <span class="main-caption">Views that sort themselves</span>
                   <span class="figure-card-text">Group and Feed sort a room on their own. <b class="bold">The chosen themes may be wrong</b>.</span>
@@ -718,7 +729,7 @@
                     <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel">
                       <ul class="monty-logos">
                         <li class="is-lockup"><span class="monty-lockup" style="--mark: #fffd63; --ink: #ffffff" role="img" aria-label="The Monty logo: the yellow three-bar m beside the Monty wordmark, on navy"><span class="monty-mark"></span><span class="monty-word"></span></span></li>
-                        <li class="is-icon"><img src="/assets/lake-cam--monty--foundations--app-icon.svg" width="1024" height="1024" alt="The Monty app icon: the yellow m glowing on a navy tile" decoding="async" /></li>
+                        <li class="is-icon"><img src="/assets/lake-cam--monty--foundations--app-icon.svg?v=3" width="1024" height="1024" alt="The Monty app icon: the yellow m glowing on a navy tile" decoding="async" /></li>
                         <li><span class="monty-plate" style="--plate: #060e1b"><span class="monty-lockup" style="--mark: #fffd63; --ink: #ffffff" role="img" aria-label="Monty logo, yellow and white on navy"><span class="monty-mark"></span><span class="monty-word"></span></span></span></li>
                         <li><span class="monty-plate" style="--plate: #fffd63"><span class="monty-lockup" style="--mark: #060e1b; --ink: #060e1b" role="img" aria-label="Monty logo, navy on yellow"><span class="monty-mark"></span><span class="monty-word"></span></span></span></li>
                         <li><span class="monty-plate" style="--plate: #ffffff"><span class="monty-lockup" style="--mark: #060e1b; --ink: #060e1b" role="img" aria-label="Monty logo, navy on white"><span class="monty-mark"></span><span class="monty-word"></span></span></span></li>
@@ -1050,10 +1061,11 @@
     <link rel="stylesheet" href="/styles/pipeline.css?v=20261211b" />
     <link rel="stylesheet" href="/styles/story-player.css?v=20261211sh" />
     <link rel="stylesheet" href="/styles/magic-transform.css?v=20261209" />
+    <link rel="stylesheet" href="/styles/decision-scenes.css?v=3" />
     <link rel="stylesheet" href="/styles/mood-chart.css?v=20261211sh" />
     <link rel="stylesheet" href="/styles/journey-line.css?v=20261210a" />
     <link rel="stylesheet" href="/styles/bouncy-tabs.css?v=20261212a" />
-    <link rel="stylesheet" href="/styles/monty-foundations.css?v=20261212d" />
+    <link rel="stylesheet" href="/styles/monty-foundations.css?v=20261212e" />
     <link rel="stylesheet" href="/styles/app-stage.css?v=20261210d" />
 
     <script>
@@ -1091,6 +1103,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js"></script>
     <script defer src="/js/screen-steps.js?v=20261211b"></script>
     <script defer src="/js/app-stage.js?v=20261211a"></script>
+    <script defer src="/js/decision-scenes.js?v=2"></script>
     <script defer src="/js/image-zoom.js?v=20261210za"></script>
     <script defer src="/js/page-transition.js?v=20261210h"></script>
   </body>
