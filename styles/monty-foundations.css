@@ -1,0 +1,604 @@
+/* ------------------------------------------------------------------- */
+/* Monty Foundations                                                  */
+/* What sits inside Monty's design system tabs: the colour ramps, the */
+/* type scale, the numbers and the app's components, from Monty 2.0.  */
+/* Sits inside the Bouncy Tabs card (bouncy-tabs.css).                */
+/* ------------------------------------------------------------------- */
+
+/* Five tabs, each as wide as its label, on a white card */
+.project-monty .monty-foundations .bouncy-tabs {
+  --card-color: #ffffff;
+}
+.project-monty .monty-foundations .bouncy-tabs-button {
+  width: auto;
+  padding: 10.4px 20px;
+}
+.project-monty .monty-foundations .bouncy-tabs-collection {
+  container: monty-card / inline-size;
+}
+
+.project-monty .bouncy-tabs :is(.monty-palette, .monty-type, .monty-numbers, .monty-components, .monty-logos) {
+  width: 100%;
+  margin: 0;
+  font-family: "Allo", ui-sans-serif, system-ui, sans-serif;
+}
+.project-monty .bouncy-tabs :is(.monty-palette, .monty-type, .monty-numbers, .monty-logos) :is(ul, p) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A palette's name with its role beside it */
+.project-monty .bouncy-tabs .monty-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: #27272a;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.project-monty .bouncy-tabs .monty-heading span {
+  color: rgb(0 0 0 / 0.5);
+  font-size: 8.31px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* ---------- Colour ---------- */
+
+/* Orange gets the tall strip on the left; the rest are rounded ramps */
+.project-monty .bouncy-tabs .monty-palette {
+  display: grid;
+  grid-template-columns: minmax(0, 380fr) minmax(0, 776fr);
+  gap: 48px;
+}
+.project-monty .bouncy-tabs .monty-primary {
+  display: flex;
+  flex-direction: column;
+}
+.project-monty .bouncy-tabs .monty-primary-strip {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.project-monty .bouncy-tabs .monty-primary-strip li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 24px;
+  background-color: var(--swatch);
+  font-size: 16px;
+  font-weight: 500;
+}
+.project-monty .bouncy-tabs .monty-primary-strip code {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+}
+/* Each label takes whichever of zinc 950 or white reads better on its swatch */
+.project-monty .bouncy-tabs .monty-palette .is-dark {
+  color: #09090b;
+}
+.project-monty .bouncy-tabs .monty-palette .is-light {
+  color: #ffffff;
+}
+.project-monty .bouncy-tabs .monty-ramps {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.project-monty .bouncy-tabs .monty-ramp ul {
+  display: flex;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.project-monty .bouncy-tabs .monty-ramp li {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 12px;
+  background-color: var(--swatch);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* ---------- Typography ---------- */
+
+/* The typefaces aren't web fonts, so each sample is the line drawn as
+   an SVG from the design; the sizes and roles beside them are text */
+.project-monty .bouncy-tabs-item:has(> .monty-type) {
+  display: flex;
+  flex-direction: column;
+}
+.project-monty .bouncy-tabs .monty-type {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 48px;
+}
+.project-monty .bouncy-tabs .monty-type img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.project-monty .bouncy-tabs .monty-type-families {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 32px;
+}
+.project-monty .bouncy-tabs .monty-type-families li {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* Circular in Bold and Book, side by side under its name */
+.project-monty .bouncy-tabs .monty-type-aas {
+  display: flex;
+  gap: 8px;
+}
+.project-monty .bouncy-tabs .monty-type .monty-type-aas img {
+  width: 84px;
+  height: auto;
+}
+.project-monty .bouncy-tabs .monty-type-rows {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+  border-radius: 20px;
+  background-color: #fafafa;
+}
+.project-monty .bouncy-tabs .monty-type-rows li {
+  display: grid;
+  grid-template-columns: 28px 64px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 40px;
+  min-height: 88px;
+  padding: 12px 16px;
+}
+.project-monty .bouncy-tabs .monty-type-rows li + li {
+  border-top: 1px solid rgb(24 24 27 / 0.06);
+}
+.project-monty .bouncy-tabs .monty-type-rows span {
+  color: #414346;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---------- Numbers ---------- */
+
+/* Spacing across the top, corners and component sizes below */
+.project-monty .bouncy-tabs .monty-numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.project-monty .bouncy-tabs .monty-numbers-card {
+  padding: 32px;
+  border-radius: 16px;
+  background-color: #fafafa;
+}
+.project-monty .bouncy-tabs .monty-spacing {
+  grid-column: 1 / -1;
+}
+.project-monty .bouncy-tabs .monty-numbers b {
+  color: #27272a;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.project-monty .bouncy-tabs .monty-numbers li span {
+  color: #414346;
+  font-size: 14px;
+  line-height: 20px;
+}
+.project-monty .bouncy-tabs .monty-spacing ul {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.project-monty .bouncy-tabs :is(.monty-spacing, .monty-corners) li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.project-monty .bouncy-tabs .monty-spacing li {
+  width: 80px;
+}
+.project-monty .bouncy-tabs .monty-spacing i {
+  width: var(--space);
+  height: var(--space);
+  margin: auto 0 8px;
+  border-radius: 2px;
+  background-color: #fffd63; /* Yellow 300 */
+}
+.project-monty .bouncy-tabs .monty-corners {
+  display: flex;
+  flex-direction: column;
+}
+.project-monty .bouncy-tabs .monty-corners ul {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  row-gap: 24px;
+}
+.project-monty .bouncy-tabs .monty-corners i {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 8px;
+  border-radius: var(--corner);
+  background-color: #e4e4e7;
+}
+.project-monty .bouncy-tabs .monty-sizes {
+  display: flex;
+  flex-direction: column;
+}
+.project-monty .bouncy-tabs .monty-sizes ul {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.project-monty .bouncy-tabs .monty-sizes li {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 24px;
+  padding: 10px 16px;
+}
+.project-monty .bouncy-tabs .monty-sizes li + li {
+  border-top: 1px solid rgb(24 24 27 / 0.06);
+}
+.project-monty .bouncy-tabs .monty-sizes i {
+  width: var(--w);
+  height: var(--h);
+  border-radius: 4px;
+  background-color: #e4e4e7;
+}
+
+/* ---------- Components ---------- */
+
+/* The app's components in three columns, each card a vector straight
+   from the design file. The cards run taller than the other tabs, so
+   they scroll inside the card with a scrollbar you can see */
+.project-monty .bouncy-tabs .monty-components {
+  align-self: stretch;
+  height: auto;
+  margin-bottom: calc(-1 * var(--card-pad));
+  padding: 0 20px var(--card-pad) 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #9f9fa9 #f4f4f5;
+}
+.project-monty .bouncy-tabs .monty-components::-webkit-scrollbar {
+  width: 6px;
+}
+.project-monty .bouncy-tabs .monty-components::-webkit-scrollbar-track {
+  border-radius: 3px;
+  background: #f4f4f5;
+}
+.project-monty .bouncy-tabs .monty-components::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #9f9fa9;
+}
+.project-monty .bouncy-tabs .monty-components:focus-visible {
+  outline: 2px solid #d6b300;
+  outline-offset: 4px;
+}
+.project-monty .bouncy-tabs .monty-components ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 3;
+  column-gap: 16px;
+}
+.project-monty .bouncy-tabs .monty-components li {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 20px;
+  border-radius: 16px;
+  background-color: #fafafa;
+  break-inside: avoid;
+}
+.project-monty .bouncy-tabs .monty-components .monty-heading {
+  margin: 0;
+  flex-wrap: wrap;
+}
+.project-monty .bouncy-tabs .monty-components img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.project-monty .bouncy-tabs .monty-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 12px;
+  background-color: #060e1b; /* Navy 950 */
+}
+
+/* ---------- Logo ---------- */
+
+/* The lockup large on navy, the app icon beside it, then four
+   colourways. The mark and wordmark are SVGs used as masks, so each
+   takes any colour */
+.project-monty .bouncy-tabs .monty-logos {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 425fr 216fr;
+  gap: 16px;
+  min-height: 600px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project-monty .bouncy-tabs .monty-logos li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column: span 3;
+  padding: 24px;
+  border-radius: 16px;
+  background-color: #fafafa;
+}
+.project-monty .bouncy-tabs .monty-logos .is-lockup {
+  grid-column: span 8;
+  background-color: #060e1b; /* Navy 950 */
+}
+.project-monty .bouncy-tabs .monty-logos .is-icon {
+  grid-column: span 4;
+}
+.project-monty .bouncy-tabs .monty-logos .is-icon img {
+  width: min(100%, 220px);
+  height: auto;
+}
+.project-monty .bouncy-tabs .monty-plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 249px;
+  aspect-ratio: 249 / 114;
+  border-radius: 12px;
+  background-color: var(--plate);
+}
+.project-monty .bouncy-tabs .monty-lockup {
+  display: flex;
+  align-items: center;
+  gap: 6%;
+  width: 70%;
+}
+.project-monty .bouncy-tabs .is-lockup .monty-lockup {
+  width: min(64%, 480px);
+}
+.project-monty .bouncy-tabs .monty-mark,
+.project-monty .bouncy-tabs .monty-word {
+  display: block;
+  flex: none;
+}
+.project-monty .bouncy-tabs .monty-mark {
+  width: 34%;
+  aspect-ratio: 28.26 / 20;
+  background-color: var(--mark);
+  -webkit-mask: url("/assets/lake-cam--monty--foundations--mark.svg") center / contain no-repeat;
+  mask: url("/assets/lake-cam--monty--foundations--mark.svg") center / contain no-repeat;
+}
+.project-monty .bouncy-tabs .monty-word {
+  width: 60%;
+  aspect-ratio: 295 / 121;
+  background-color: var(--ink);
+  -webkit-mask: url("/assets/lake-cam--monty--foundations--wordmark.svg") center / contain no-repeat;
+  mask: url("/assets/lake-cam--monty--foundations--wordmark.svg") center / contain no-repeat;
+}
+
+/* The heading on its own row, then the note beside the tab bar, as on
+   Lumat: 48px under the heading, 24px down to the card */
+.project-monty .monty-foundations .bouncy-tabs {
+  row-gap: 24px;
+}
+.project-monty .monty-foundations .bouncy-tabs-heading {
+  grid-column: 1 / -1;
+  margin-bottom: 24px;
+}
+.project-page main .monty-foundations .bouncy-tabs-heading h2 {
+  margin-bottom: 0;
+}
+.project-monty .monty-foundations-note {
+  max-width: 720px;
+  margin: 0;
+}
+
+/* Phones swap the tab bar for a dropdown with the same pill */
+.monty-foundations-select {
+  display: none;
+}
+
+/* Six tabs don't fit beside the heading on smaller windows, so the
+   heading takes its own row above them */
+@media (max-width: 1199px) {
+  .project-monty .monty-foundations .bouncy-tabs:has(> .bouncy-tabs-heading) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+  .project-monty .monty-foundations .bouncy-tabs-nav {
+    justify-self: start;
+  }
+}
+
+@container monty-card (max-width: 1000px) {
+  .project-monty .bouncy-tabs .monty-logos {
+    min-height: 0;
+    grid-template-rows: auto;
+  }
+  .project-monty .bouncy-tabs .monty-logos li,
+  .project-monty .bouncy-tabs .monty-logos .is-icon {
+    grid-column: span 6;
+  }
+  .project-monty .bouncy-tabs .monty-logos .is-lockup {
+    grid-column: 1 / -1;
+    min-height: 240px;
+  }
+  .project-monty .bouncy-tabs .monty-components ul {
+    columns: 2;
+  }
+  .project-monty .bouncy-tabs .monty-palette {
+    gap: 24px;
+  }
+  .project-monty .bouncy-tabs .monty-primary-strip li {
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  .project-monty .bouncy-tabs .monty-primary-strip code {
+    font-size: 12px;
+  }
+  /* Narrower cards: the three families sit in a row above the scale */
+  .project-monty .bouncy-tabs .monty-type {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .project-monty .bouncy-tabs .monty-type-families {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 24px 56px;
+  }
+  .project-monty .bouncy-tabs .monty-type-rows li {
+    min-height: 64px;
+  }
+  .project-monty .bouncy-tabs .monty-numbers-card {
+    padding: 24px;
+  }
+  .project-monty .bouncy-tabs .monty-corners i {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@container monty-card (max-width: 700px) {
+  .project-monty .bouncy-tabs .monty-components ul {
+    columns: 1;
+  }
+  .project-monty .bouncy-tabs .monty-numbers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container monty-card (max-width: 560px) {
+  .project-monty .bouncy-tabs .monty-palette {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .project-monty .bouncy-tabs .monty-primary-strip li {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .project-monty .bouncy-tabs .monty-primary-strip code {
+    font-size: 10px;
+  }
+  .project-monty .bouncy-tabs .monty-ramp ul {
+    height: 36px;
+  }
+  .project-monty .bouncy-tabs .monty-ramp li span {
+    display: none;
+  }
+  .project-monty .bouncy-tabs .monty-type-families li img:last-child {
+    width: auto;
+    height: 44px;
+  }
+  .project-monty .bouncy-tabs .monty-type-rows {
+    padding: 0 16px;
+  }
+  .project-monty .bouncy-tabs .monty-type-rows li {
+    grid-template-columns: 28px minmax(0, 1fr);
+    row-gap: 8px;
+    column-gap: 16px;
+    min-height: 0;
+    padding: 12px 0;
+  }
+  .project-monty .bouncy-tabs .monty-type-rows p {
+    grid-column: 1 / -1;
+  }
+  .project-monty .bouncy-tabs .monty-numbers-card {
+    padding: 20px;
+  }
+  .project-monty .bouncy-tabs .monty-spacing ul {
+    flex-wrap: wrap;
+    row-gap: 16px;
+  }
+  .project-monty .bouncy-tabs .monty-spacing li {
+    width: 25%;
+  }
+  .project-monty .bouncy-tabs .monty-corners ul {
+    gap: 16px;
+    padding-top: 8px;
+  }
+  .project-monty .bouncy-tabs .monty-corners i {
+    width: 56px;
+    height: 56px;
+  }
+  .project-monty .bouncy-tabs .monty-corners li span {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .project-monty .bouncy-tabs .monty-sizes li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 10px 0;
+  }
+  .project-monty .bouncy-tabs .monty-sizes i {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .project-monty .monty-foundations .bouncy-tabs-nav {
+    display: none;
+  }
+  .monty-foundations-select {
+    position: relative;
+    display: block;
+    padding: 6px;
+    border: 1px solid rgb(24 24 27 / 0.06);
+    border-radius: 100em;
+    background-color: #fafafa;
+  }
+  .monty-foundations-select select {
+    width: 100%;
+    height: 51.5px;
+    padding: 0 48px 0 20px;
+    border: 0;
+    border-radius: 100em;
+    background: #fff url("/assets/lake-cam--lumat--chevron-down.svg") right 18px center / 18px 18px no-repeat;
+    color: #080e11;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    appearance: none;
+    cursor: pointer;
+  }
+  .monty-foundations-select select:focus-visible {
+    outline: 2px solid #6c9d23;
+    outline-offset: 2px;
+  }
+  /* One column on phones, still scrolling inside the card */
+  .project-monty .bouncy-tabs .monty-components {
+    margin-bottom: 0;
+    padding: 0 8px 0 0;
+  }
+}

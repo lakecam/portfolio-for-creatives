@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1F74C9"/>
+      <stop offset="1" stop-color="#0A60B8"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.8" stop-color="#054587"/>
+      <stop offset="1" stop-color="#01376F"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="0.25" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="checker" width="240" height="240" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <rect width="120" height="120" fill="#FFFFFF" fill-opacity="0.09"/>
+      <rect x="120" y="120" width="120" height="120" fill="#FFFFFF" fill-opacity="0.09"/>
+    </pattern>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2CD3E2"/>
+      <stop offset="1" stop-color="#6FE3EC"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#43D63B"/>
+      <stop offset="0.45" stop-color="#9FF08E"/>
+    </linearGradient>
+    <linearGradient id="yellow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#EEC23A"/>
+      <stop offset="0.5" stop-color="#F9DF7B"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D883EE"/>
+      <stop offset="1" stop-color="#E9A9F3"/>
+    </linearGradient>
+    <clipPath id="tile">
+      <rect x="24" y="16" width="976" height="944" rx="190"/>
+    </clipPath>
+  </defs>
+  <!-- the tile's thickness, then its face with the checker -->
+  <rect x="24" y="48" width="976" height="944" rx="190" fill="url(#edge)"/>
+  <rect x="24" y="16" width="976" height="944" rx="190" fill="url(#face)"/>
+  <rect x="24" y="16" width="976" height="944" fill="url(#checker)" clip-path="url(#tile)"/>
+  <rect x="24" y="16" width="976" height="944" rx="190" fill="url(#rim)"/>
+  <!-- the Poba mark -->
+  <g transform="translate(106 100) scale(17)">
+    <path d="M2 12A10 10 0 1 1 22 12A10 10 0 1 1 2 12Z" fill="url(#cyan)"/>
+    <path d="M26 22V12A10 10 0 0 1 36 2A10 10 0 0 1 46 12A10 10 0 0 1 36 22Z" fill="url(#lime)"/>
+    <path d="M22 46H12A10 10 0 0 1 2 36A10 10 0 0 1 12 26A10 10 0 0 1 22 36Z" fill="url(#yellow)"/>
+    <path d="M26 36A10 10 0 1 1 46 36A10 10 0 1 1 26 36Z" fill="url(#purple)"/>
+  </g>
+</svg>

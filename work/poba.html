@@ -672,7 +672,7 @@
           </div>
         </section>
 
-        <section class="full-width-section no-background">
+        <section class="full-width-section no-background poba-foundations">
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <div class="bouncy-tabs" data-bouncy-tabs-init>
@@ -680,32 +680,261 @@
                   <p class="eyebrow">Design system</p>
                   <h2>Interface foundations</h2>
                 </div>
+                <p class="body-copy poba-foundations-note">Board game nights are already full of colour, so the palette stays playful around one dependable blue, with Cereal keeping the small details legible beside the chunkier MD Nichrome&nbsp;headings.</p>
                 <div class="bouncy-tabs-nav" data-bouncy-tabs-nav role="tablist">
                   <div class="bouncy-tabs-ghost" data-bouncy-tabs-ghost></div>
                   <div class="bouncy-tabs-indicator" data-bouncy-tabs-indicator></div>
                   <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab" data-active>Colour</button>
-                  <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab">Typography</button>
+                  <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab">Type</button>
+                  <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab">Numbers</button>
+                  <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab">Components</button>
                   <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab">Logo</button>
                 </div>
+                <label class="poba-foundations-select">
+                  <span class="visually-hidden">Design system part to show</span>
+                  <select data-poba-foundations-select>
+                    <option>Colour</option>
+                    <option>Type</option>
+                    <option>Numbers</option>
+                    <option>Components</option>
+                    <option>Logo</option>
+                  </select>
+                </label>
                 <div class="bouncy-tabs-collection" data-bouncy-tabs-card>
                   <div class="bouncy-tabs-list" data-bouncy-tabs-panels>
                     <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel" data-active>
-                        <picture>
-                          <source media="(max-width: 767px)" srcset="/assets/lake-cam--poba--art-direction-colour-palette-phone.webp" width="310" height="900" />
-                          <img class="bouncy-tabs-full" src="/assets/lake-cam--poba--art-direction-colour-palette.webp?v=3" width="1206" height="544" alt="Colour palette: primary blue #0A60B8, five secondary colours, six neutrals and two textures" decoding="async" />
-                        </picture>
+                      <div class="poba-palette">
+                        <div class="poba-primary">
+                          <p class="poba-heading">Blue <span>Primary</span></p>
+                          <ul class="poba-primary-strip">
+                            <li class="is-dark" style="--swatch: #E3EFFB"><span>50</span><code>#E3EFFB</code></li>
+                            <li class="is-dark" style="--swatch: #D7E9FC"><span>100</span><code>#D7E9FC</code></li>
+                            <li class="is-dark" style="--swatch: #B7D8FA"><span>200</span><code>#B7D8FA</code></li>
+                            <li class="is-dark" style="--swatch: #8DBBEA"><span>300</span><code>#8DBBEA</code></li>
+                            <li class="is-dark" style="--swatch: #629ED9"><span>400</span><code>#629ED9</code></li>
+                            <li class="is-dark" style="--swatch: #3281C8"><span>500</span><code>#3281C8</code></li>
+                            <li class="is-light" style="--swatch: #0A60B8"><span>600</span><code>#0A60B8</code></li>
+                            <li class="is-light" style="--swatch: #07529F"><span>700</span><code>#07529F</code></li>
+                            <li class="is-light" style="--swatch: #054587"><span>800</span><code>#054587</code></li>
+                            <li class="is-light" style="--swatch: #01376F"><span>900</span><code>#01376F</code></li>
+                            <li class="is-light" style="--swatch: #00234D"><span>950</span><code>#00234D</code></li>
+                          </ul>
+                        </div>
+                        <div class="poba-ramps">
+                          <div class="poba-ramp">
+                            <p class="poba-heading">Zinc <span>Neutral</span></p>
+                            <ul aria-label="Zinc 50 to 950">
+                              <li class="is-dark" style="--swatch: #FAFAFA" title="#FAFAFA"><span>50</span></li>
+                              <li class="is-dark" style="--swatch: #F4F4F5" title="#F4F4F5"><span>100</span></li>
+                              <li class="is-dark" style="--swatch: #E4E4E7" title="#E4E4E7"><span>200</span></li>
+                              <li class="is-dark" style="--swatch: #D4D4D8" title="#D4D4D8"><span>300</span></li>
+                              <li class="is-dark" style="--swatch: #9F9FA9" title="#9F9FA9"><span>400</span></li>
+                              <li class="is-light" style="--swatch: #71717B" title="#71717B"><span>500</span></li>
+                              <li class="is-light" style="--swatch: #52525C" title="#52525C"><span>600</span></li>
+                              <li class="is-light" style="--swatch: #3F3F47" title="#3F3F47"><span>700</span></li>
+                              <li class="is-light" style="--swatch: #27272A" title="#27272A"><span>800</span></li>
+                              <li class="is-light" style="--swatch: #18181B" title="#18181B"><span>900</span></li>
+                              <li class="is-light" style="--swatch: #09090B" title="#09090B"><span>950</span></li>
+                            </ul>
+                          </div>
+                          <div class="poba-ramp">
+                            <p class="poba-heading">Purple <span>Accent</span></p>
+                            <ul aria-label="Purple 50 to 950">
+                              <li class="is-dark" style="--swatch: #F9EEFB" title="#F9EEFB"><span>50</span></li>
+                              <li class="is-dark" style="--swatch: #F6DFFB" title="#F6DFFB"><span>100</span></li>
+                              <li class="is-dark" style="--swatch: #F3D0FB" title="#F3D0FB"><span>200</span></li>
+                              <li class="is-dark" style="--swatch: #DF9AEF" title="#DF9AEF"><span>300</span></li>
+                              <li class="is-dark" style="--swatch: #D780EB" title="#D780EB"><span>400</span></li>
+                              <li class="is-dark" style="--swatch: #CF63E7" title="#CF63E7"><span>500</span></li>
+                              <li class="is-dark" style="--swatch: #BF4AD9" title="#BF4AD9"><span>600</span></li>
+                              <li class="is-light" style="--swatch: #A63FBC" title="#A63FBC"><span>700</span></li>
+                              <li class="is-light" style="--swatch: #721285" title="#721285"><span>800</span></li>
+                              <li class="is-light" style="--swatch: #5A016A" title="#5A016A"><span>900</span></li>
+                              <li class="is-light" style="--swatch: #3C0048" title="#3C0048"><span>950</span></li>
+                            </ul>
+                          </div>
+                          <div class="poba-ramp">
+                            <p class="poba-heading">Lime <span>Action</span></p>
+                            <ul aria-label="Lime 50 to 950">
+                              <li class="is-dark" style="--swatch: #EBFAE8" title="#EBFAE8"><span>50</span></li>
+                              <li class="is-dark" style="--swatch: #E3FBDE" title="#E3FBDE"><span>100</span></li>
+                              <li class="is-dark" style="--swatch: #CFFAC6" title="#CFFAC6"><span>200</span></li>
+                              <li class="is-dark" style="--swatch: #ABF19D" title="#ABF19D"><span>300</span></li>
+                              <li class="is-dark" style="--swatch: #8FE67E" title="#8FE67E"><span>400</span></li>
+                              <li class="is-dark" style="--swatch: #5FAB51" title="#5FAB51"><span>500</span></li>
+                              <li class="is-dark" style="--swatch: #4C8D3F" title="#4C8D3F"><span>600</span></li>
+                              <li class="is-light" style="--swatch: #39702E" title="#39702E"><span>700</span></li>
+                              <li class="is-light" style="--swatch: #2A5721" title="#2A5721"><span>800</span></li>
+                              <li class="is-light" style="--swatch: #1E4217" title="#1E4217"><span>900</span></li>
+                              <li class="is-light" style="--swatch: #0C2C06" title="#0C2C06"><span>950</span></li>
+                            </ul>
+                          </div>
+                          <div class="poba-ramp">
+                            <p class="poba-heading">Cyan <span>Accent</span></p>
+                            <ul aria-label="Cyan 50 to 950">
+                              <li class="is-dark" style="--swatch: #E2F8FA" title="#E2F8FA"><span>50</span></li>
+                              <li class="is-dark" style="--swatch: #CDF4F9" title="#CDF4F9"><span>100</span></li>
+                              <li class="is-dark" style="--swatch: #9BEBF5" title="#9BEBF5"><span>200</span></li>
+                              <li class="is-dark" style="--swatch: #5BE2E9" title="#5BE2E9"><span>300</span></li>
+                              <li class="is-dark" style="--swatch: #4FC5CB" title="#4FC5CB"><span>400</span></li>
+                              <li class="is-dark" style="--swatch: #40A6AC" title="#40A6AC"><span>500</span></li>
+                              <li class="is-dark" style="--swatch: #32898D" title="#32898D"><span>600</span></li>
+                              <li class="is-light" style="--swatch: #246C70" title="#246C70"><span>700</span></li>
+                              <li class="is-light" style="--swatch: #1B5457" title="#1B5457"><span>800</span></li>
+                              <li class="is-light" style="--swatch: #0B4043" title="#0B4043"><span>900</span></li>
+                              <li class="is-light" style="--swatch: #002A2D" title="#002A2D"><span>950</span></li>
+                            </ul>
+                          </div>
+                          <div class="poba-ramp">
+                            <p class="poba-heading">Yellow <span>Accent</span></p>
+                            <ul aria-label="Yellow 50 to 950">
+                              <li class="is-dark" style="--swatch: #FAF6E3" title="#FAF6E3"><span>50</span></li>
+                              <li class="is-dark" style="--swatch: #FBF3D7" title="#FBF3D7"><span>100</span></li>
+                              <li class="is-dark" style="--swatch: #FAECB7" title="#FAECB7"><span>200</span></li>
+                              <li class="is-dark" style="--swatch: #F9DF7B" title="#F9DF7B"><span>300</span></li>
+                              <li class="is-dark" style="--swatch: #C7B059" title="#C7B059"><span>400</span></li>
+                              <li class="is-dark" style="--swatch: #A89549" title="#A89549"><span>500</span></li>
+                              <li class="is-dark" style="--swatch: #8A7A3A" title="#8A7A3A"><span>600</span></li>
+                              <li class="is-light" style="--swatch: #6D602B" title="#6D602B"><span>700</span></li>
+                              <li class="is-light" style="--swatch: #554A20" title="#554A20"><span>800</span></li>
+                              <li class="is-light" style="--swatch: #413712" title="#413712"><span>900</span></li>
+                              <li class="is-light" style="--swatch: #2C2300" title="#2C2300"><span>950</span></li>
+                            </ul>
+                          </div>
+                          <div class="poba-ramp">
+                            <p class="poba-heading">Orange <span>Background</span></p>
+                            <ul aria-label="Orange 50 to 950">
+                              <li class="is-dark" style="--swatch: #FBF4EF" title="#FBF4EF"><span>50</span></li>
+                              <li class="is-dark" style="--swatch: #F6E6DA" title="#F6E6DA"><span>100</span></li>
+                              <li class="is-dark" style="--swatch: #EFD3BE" title="#EFD3BE"><span>200</span></li>
+                              <li class="is-dark" style="--swatch: #DCC3B1" title="#DCC3B1"><span>300</span></li>
+                              <li class="is-dark" style="--swatch: #C2AC9C" title="#C2AC9C"><span>400</span></li>
+                              <li class="is-dark" style="--swatch: #A49184" title="#A49184"><span>500</span></li>
+                              <li class="is-dark" style="--swatch: #86776C" title="#86776C"><span>600</span></li>
+                              <li class="is-light" style="--swatch: #6A5E55" title="#6A5E55"><span>700</span></li>
+                              <li class="is-light" style="--swatch: #524840" title="#524840"><span>800</span></li>
+                              <li class="is-light" style="--swatch: #40362E" title="#40362E"><span>900</span></li>
+                              <li class="is-light" style="--swatch: #2B221B" title="#2B221B"><span>950</span></li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                     <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel">
-                        <div class="bouncy-tabs-type">
-                          <div><img src="/assets/lake-cam--poba--art-direction-md-nichrome-specimen.svg" width="207" height="245" alt="MD Nichrome, a bold condensed face: Aa, the alphabet and the numbers" decoding="async" /><img src="/assets/lake-cam--poba--art-direction-md-nichrome-scale.svg" width="620" height="190" alt="MD Nichrome sizes: HOME as tab title, Bold 64; Let’s start… as onboarding title, Dark 44; CATAN, EASY NIGHT as night title, Black 40" decoding="async" /></div>
-                          <div><img src="/assets/lake-cam--poba--art-direction-cereal-specimen.svg" width="270" height="246" alt="Cereal, a geometric sans: Aa, the alphabet and the numbers" decoding="async" /><img src="/assets/lake-cam--poba--art-direction-cereal-scale.svg" width="620" height="202" alt="Cereal type sizes, from Extra Bold 20 section titles down to Medium 14 dates and tab labels" decoding="async" /></div>
-                        </div>
+                      <div class="poba-type">
+                        <ul class="poba-type-families">
+                          <li><img src="/assets/lake-cam--poba--foundations--type-name-nichrome.svg" width="183" height="26" alt="MD Nichrome" decoding="async" /><img src="/assets/lake-cam--poba--foundations--type-aa-nichrome.svg" width="96" height="68" alt="" decoding="async" /></li>
+                          <li><img src="/assets/lake-cam--poba--foundations--type-name-cereal.svg" width="91" height="23" alt="Cereal" decoding="async" /><img src="/assets/lake-cam--poba--foundations--type-aa-cereal.svg" width="103" height="58" alt="" decoding="async" /></li>
+                        </ul>
+                        <ul class="poba-type-rows">
+                          <li><span>64</span><span>Display</span><img src="/assets/lake-cam--poba--foundations--type-display.svg" width="474" height="57" alt="Board game nights, in MD Nichrome Bold at 64px" decoding="async" /></li>
+                          <li><span>40</span><span>Night</span><img src="/assets/lake-cam--poba--foundations--type-night.svg" width="306" height="37" alt="Board game nights, in MD Nichrome Black at 40px" decoding="async" /></li>
+                          <li><span>20</span><span>Heading</span><img src="/assets/lake-cam--poba--foundations--type-heading.svg" width="180" height="20" alt="Board game nights, in Cereal Extra Bold at 20px" decoding="async" /></li>
+                          <li><span>16</span><span>Body</span><img src="/assets/lake-cam--poba--foundations--type-body.svg" width="137" height="16" alt="Board game nights, in Cereal Book at 16px" decoding="async" /></li>
+                          <li><span>14</span><span>Caption</span><img src="/assets/lake-cam--poba--foundations--type-caption.svg" width="123" height="14" alt="Board game nights, in Cereal Medium at 14px" decoding="async" /></li>
+                          <li><span>12</span><span>Micro</span><img src="/assets/lake-cam--poba--foundations--type-micro.svg" width="105" height="12" alt="Board game nights, in Cereal Medium at 12px" decoding="async" /></li>
+                        </ul>
+                      </div>
                     </div>
                     <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel">
-                        <div class="bouncy-tabs-logo">
-                          <img src="/assets/lake-cam--poba--logo-icon.webp" width="480" height="481" alt="Poba icon: cyan, green, yellow and violet rounded shapes in a two-by-two grid" decoding="async" />
-                          <img src="/assets/lake-cam--poba--logo-wordmark.svg" width="972" height="481" alt="POBA" decoding="async" />
+                      <div class="poba-numbers">
+                        <div class="poba-numbers-card poba-spacing">
+                          <p class="poba-heading">Spacing</p>
+                          <ul>
+                            <li><i style="--space: 4px"></i><b>1</b><span>4px</span></li>
+                            <li><i style="--space: 8px"></i><b>2</b><span>8px</span></li>
+                            <li><i style="--space: 12px"></i><b>3</b><span>12px</span></li>
+                            <li><i style="--space: 16px"></i><b>4</b><span>16px</span></li>
+                            <li><i style="--space: 20px"></i><b>5</b><span>20px</span></li>
+                            <li><i style="--space: 24px"></i><b>6</b><span>24px</span></li>
+                            <li><i style="--space: 32px"></i><b>8</b><span>32px</span></li>
+                          </ul>
                         </div>
+                        <div class="poba-numbers-card poba-corners">
+                          <p class="poba-heading">Corners</p>
+                          <ul>
+                            <li><i style="--corner: 4px"></i><b>xs</b><span>4px</span></li>
+                            <li><i style="--corner: 8px"></i><b>sm</b><span>8px</span></li>
+                            <li><i style="--corner: 12px"></i><b>md</b><span>12px</span></li>
+                            <li><i style="--corner: 24px"></i><b>lg</b><span>24px</span></li>
+                            <li><i style="--corner: 32px"></i><b>xl</b><span>32px</span></li>
+                            <li><i style="--corner: 50%"></i><b>full</b><span>Full</span></li>
+                          </ul>
+                        </div>
+                        <div class="poba-numbers-card poba-sizes">
+                          <p class="poba-heading">Component sizes</p>
+                          <ul>
+                            <li><span>Icon</span><span>16 · 24 · 32px</span><i style="--w: 32px; --h: 32px"></i></li>
+                            <li><span>Avatar</span><span>20 · 40px</span><i style="--w: 40px; --h: 40px"></i></li>
+                            <li><span>Button, chip, search</span><span>44px</span><i style="--w: 140px; --h: 44px"></i></li>
+                            <li><span>Large button, input, composer</span><span>56px</span><i style="--w: 170px; --h: 56px"></i></li>
+                            <li><span>Tab item, tab bar</span><span>72 · 96px</span><i style="--w: 104px; --h: 72px"></i></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel">
+                      <div class="poba-components" data-bouncy-tabs-fill tabindex="0" aria-label="Poba app components (scrollable)">
+                        <ul>
+                          <li>
+                            <p class="poba-heading">Buttons <span>Primary / secondary / accent</span></p>
+                            <img src="/assets/lake-cam--poba--foundations--buttons.svg" width="602" height="264" alt="Buttons in lime, grey and purple, in small and large sizes, enabled and disabled" loading="lazy" decoding="async" />
+                          </li>
+                          <li>
+                            <p class="poba-heading">Search and filters <span>Search bar / filter row</span></p>
+                            <img src="/assets/lake-cam--poba--foundations--search.svg" width="400" height="44" alt="Search bar reading Search events" loading="lazy" decoding="async" />
+                            <img src="/assets/lake-cam--poba--foundations--filter.svg" width="475" height="44" alt="Filter row with Top selected, then Competitive, Co-Op and Teamwork" loading="lazy" decoding="async" />
+                          </li>
+                          <li>
+                            <p class="poba-heading">Mood <span>Mood tile / selected</span></p>
+                            <img src="/assets/lake-cam--poba--foundations--mood.svg" width="456" height="216" alt="Mood tiles from Rough to Great, each plain and selected in purple" loading="lazy" decoding="async" />
+                          </li>
+                          <li>
+                            <p class="poba-heading">Chips and checkbox <span>Default / selected</span></p>
+                            <img src="/assets/lake-cam--poba--foundations--chips.svg" width="242" height="92" alt="Two chips, cream and purple" loading="lazy" decoding="async" />
+                            <img src="/assets/lake-cam--poba--foundations--checkbox.svg" width="112" height="68" alt="A checkbox, empty and ticked" loading="lazy" decoding="async" />
+                          </li>
+                          <li>
+                            <p class="poba-heading">Date tiles <span>Date / date vote</span></p>
+                            <img src="/assets/lake-cam--poba--foundations--date.svg" width="240" height="132" alt="Date tile for November 21, plain and selected" loading="lazy" decoding="async" />
+                            <img src="/assets/lake-cam--poba--foundations--datevote.svg" width="372" height="84" alt="Date vote row, November 21 to 24" loading="lazy" decoding="async" />
+                          </li>
+                          <li>
+                            <p class="poba-heading">Yes or no <span>Default / yes / no</span></p>
+                            <img src="/assets/lake-cam--poba--foundations--yesno.svg" width="448" height="228" alt="Yes and No buttons, unselected, Yes chosen and No chosen" loading="lazy" decoding="async" />
+                          </li>
+                          <li>
+                            <p class="poba-heading">Avatars <span>Small / medium / going / declined</span></p>
+                            <img src="/assets/lake-cam--poba--foundations--avatars.svg" width="260" height="88" alt="Avatars in two sizes, with a green tick for going and a grey cross for declined" loading="lazy" decoding="async" />
+                          </li>
+                          <li>
+                            <p class="poba-heading">Tab bar <span>Home / events / explore / chat</span></p>
+                            <img src="/assets/lake-cam--poba--foundations--tab-item.svg" width="496" height="192" alt="Tab bar items for Home, Events, Explore and Chat, plain and selected" loading="lazy" decoding="async" />
+                          </li>
+                          <li>
+                            <p class="poba-heading">Message composer <span>Add / message / voice / send</span></p>
+                            <img src="/assets/lake-cam--poba--foundations--composer.svg" width="400" height="56" alt="Message composer with add, Send a message, voice and send buttons" loading="lazy" decoding="async" />
+                          </li>
+                          <li>
+                            <p class="poba-heading">Inputs <span>Empty / filled / focused</span></p>
+                            <img src="/assets/lake-cam--poba--foundations--input.svg" width="1296" height="104" alt="Text inputs, empty, filled and focused" loading="lazy" decoding="async" />
+                          </li>
+                          <li>
+                            <p class="poba-heading">Step progress <span>Onboarding steps</span></p>
+                            <img src="/assets/lake-cam--poba--foundations--progress.svg" width="448" height="114" alt="Onboarding step progress bars on blue" loading="lazy" decoding="async" />
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel">
+                      <ul class="poba-logos">
+                        <li class="is-lockup"><span class="poba-lockup" style="--ink: #09090b" role="img" aria-label="The Poba logo: the four-shape mark beside the POBA wordmark"><img class="poba-mark" src="/assets/lake-cam--poba--foundations--mark.svg" width="48" height="48" alt="" decoding="async" /><span class="poba-word"></span></span></li>
+                        <li class="is-icon"><img src="/assets/lake-cam--poba--foundations--app-icon.svg" width="1024" height="1024" alt="The Poba app icon: the four shapes on a blue checkerboard tile" decoding="async" /></li>
+                        <li><span class="poba-plate" style="--plate: #ffffff"><span class="poba-lockup" style="--ink: #09090b" role="img" aria-label="Poba logo, black on white"><img class="poba-mark" src="/assets/lake-cam--poba--foundations--mark.svg" width="48" height="48" alt="" decoding="async" /><span class="poba-word"></span></span></span></li>
+                        <li><span class="poba-plate" style="--plate: #09090b"><span class="poba-lockup" style="--ink: #ffffff" role="img" aria-label="Poba logo, white on black"><img class="poba-mark" src="/assets/lake-cam--poba--foundations--mark.svg" width="48" height="48" alt="" decoding="async" /><span class="poba-word"></span></span></span></li>
+                        <li><span class="poba-plate" style="--plate: #0a60b8"><span class="poba-lockup" style="--ink: #ffffff" role="img" aria-label="Poba logo, white on blue"><span class="poba-mark is-mono"></span><span class="poba-word"></span></span></span></li>
+                        <li><span class="poba-plate" style="--plate: #ffffff"><span class="poba-lockup" style="--ink: #0a60b8" role="img" aria-label="Poba logo, blue on white"><span class="poba-mark is-mono"></span><span class="poba-word"></span></span></span></li>
+                      </ul>
                     </div>
                   </div>
                 </div>
@@ -777,7 +1006,8 @@
     <link rel="stylesheet" href="/styles/paper-wireframe.css?v=20261211sh" />
     <link rel="stylesheet" href="/styles/option-card.css?v=3" />
     <link rel="stylesheet" href="/styles/linked-markers.css?v=20261209b" />
-    <link rel="stylesheet" href="/styles/bouncy-tabs.css?v=20261210s" />
+    <link rel="stylesheet" href="/styles/poba-foundations.css?v=20261212a" />
+    <link rel="stylesheet" href="/styles/bouncy-tabs.css?v=20261212a" />
 
     <script>
       // fetch("includes/header-1.html")
@@ -809,6 +1039,7 @@
     <script defer src="/js/glass-cursor.js"></script>
     <script defer src="/js/image-zoom.js?v=20261210za"></script>
     <script defer src="/js/bouncy-tabs.js?v=20261211a"></script>
+    <script defer src="/js/poba-foundations.js?v=20261212a"></script>
     <script defer src="/js/page-transition.js?v=20261210h"></script>
   </body>
 </html>

@@ -184,22 +184,25 @@
 }
 .project-lumat .bouncy-tabs,
 .project-spriig .bouncy-tabs,
-.project-poba .bouncy-tabs {
+.project-poba .bouncy-tabs,
+.project-monty .bouncy-tabs {
   gap: 48px;
 }
 
 /* Lumat's tabs: a zinc 50 bar with a pink pill, and a white card
-   edged with a hairline. Spriig's and Poba's share the sizes and type,
+   edged with a hairline. Spriig's, Poba's and Monty's share the sizes and type,
    in their own colours */
 .project-lumat .bouncy-tabs-nav,
 .project-spriig .bouncy-tabs-nav,
-.project-poba .bouncy-tabs-nav {
+.project-poba .bouncy-tabs-nav,
+.project-monty .bouncy-tabs-nav {
   padding: 6px;
   border: 1px solid rgb(24 24 27 / 0.06); /* Barely there, like the design's hairline */
 }
 .project-lumat .bouncy-tabs-nav,
 .project-poba .bouncy-tabs-nav,
-.project-spriig .bouncy-tabs-nav {
+.project-spriig .bouncy-tabs-nav,
+.project-monty .bouncy-tabs-nav {
   background-color: #fafafa; /* Zinc 50 */
 }
 .project-lumat .bouncy-tabs-indicator {
@@ -210,7 +213,8 @@
 }
 .project-lumat .bouncy-tabs-button,
 .project-spriig .bouncy-tabs-button,
-.project-poba .bouncy-tabs-button {
+.project-poba .bouncy-tabs-button,
+.project-monty .bouncy-tabs-button {
   width: 116.88px;
   height: 51.5px;
   padding: 10.4px 0; /* Figma's 20px sides, with longer labels centred past them */
@@ -221,8 +225,23 @@
 }
 .project-lumat .bouncy-tabs-button,
 .project-poba .bouncy-tabs-button,
-.project-spriig .bouncy-tabs-button {
+.project-spriig .bouncy-tabs-button,
+.project-monty .bouncy-tabs-button {
   color: #3f3f47;
+}
+
+/* Monty's tabs: the same bar, with the app's yellow pill on a white card */
+.project-monty .bouncy-tabs {
+  --card-color: #ffffff;
+}
+.project-monty .bouncy-tabs-indicator {
+  background-color: #fffd63;
+}
+.project-monty .bouncy-tabs-ghost {
+  background-color: rgb(255 253 99 / 0.4);
+}
+.project-monty [data-bouncy-tabs-button][data-active] {
+  color: #1f1c00;
 }
 
 /* Spriig's three tabs share the same bar, so each is wider, with a lime pill */
@@ -257,7 +276,8 @@
 }
 .project-lumat .bouncy-tabs-collection,
 .project-spriig .bouncy-tabs-collection,
-.project-poba .bouncy-tabs-collection {
+.project-poba .bouncy-tabs-collection,
+.project-monty .bouncy-tabs-collection {
   --card-pad: 48px;
   padding: var(--card-pad);
   border: 1px solid rgb(24 24 27 / 0.06);
@@ -278,14 +298,16 @@
   /* Lumat's, Spriig's and Poba's tabs share the width in one row */
   .project-lumat .bouncy-tabs-nav,
   .project-spriig .bouncy-tabs-nav,
-  .project-poba .bouncy-tabs-nav {
+  .project-poba .bouncy-tabs-nav,
+  .project-monty .bouncy-tabs-nav {
     display: flex;
     width: 100%;
     border-radius: 100em;
   }
   .project-lumat .bouncy-tabs-button,
   .project-spriig .bouncy-tabs-button,
-  .project-poba .bouncy-tabs-button {
+  .project-poba .bouncy-tabs-button,
+  .project-monty .bouncy-tabs-button {
     flex: 1 1 0;
     width: auto;
     padding: 10.4px 4px;
@@ -293,7 +315,8 @@
   }
   .project-lumat .bouncy-tabs-collection,
   .project-spriig .bouncy-tabs-collection,
-  .project-poba .bouncy-tabs-collection {
+  .project-poba .bouncy-tabs-collection,
+  .project-monty .bouncy-tabs-collection {
     --card-pad: 24px;
   }
   .bouncy-tabs-type {
