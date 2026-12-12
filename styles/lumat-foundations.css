@@ -352,6 +352,62 @@
   margin: -24px 0 0;
 }
 
+/* ---------- Logo ---------- */
+
+/* The mark large on lime, the app icon, then the mark on four of the
+   palette's colours. The mark is an SVG used as a mask, so it takes
+   any colour */
+.project-lumat .bouncy-tabs .lumat-logos {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project-lumat .bouncy-tabs .lumat-logos li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column: span 3;
+  padding: 24px;
+  border-radius: 16px;
+  background-color: #fafafa;
+}
+.project-lumat .bouncy-tabs .lumat-logos .is-hero {
+  grid-column: span 8;
+  background-color: #9ae600; /* Lime 400 */
+}
+.project-lumat .bouncy-tabs .lumat-logos .is-icon {
+  grid-column: span 4;
+}
+.project-lumat .bouncy-tabs .lumat-logos .is-icon img {
+  width: min(100%, 220px);
+  height: auto;
+}
+.project-lumat .bouncy-tabs .lumat-plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 249px;
+  aspect-ratio: 249 / 114;
+  border-radius: 12px;
+  background-color: var(--plate);
+}
+.project-lumat .bouncy-tabs .lumat-mark {
+  display: block;
+  width: 26%;
+  aspect-ratio: 1;
+  background-color: var(--mark);
+  -webkit-mask: url("/assets/lake-cam--lumat--foundations--mark.svg") center / contain no-repeat;
+  mask: url("/assets/lake-cam--lumat--foundations--mark.svg") center / contain no-repeat;
+}
+.project-lumat .bouncy-tabs .is-hero .lumat-mark {
+  width: min(34%, 180px);
+}
+
 /* Phones swap the tab bar for a dropdown with the same pill */
 .lumat-foundations-select {
   display: none;
@@ -395,6 +451,14 @@
 }
 
 @container lumat-card (max-width: 700px) {
+  .project-lumat .bouncy-tabs .lumat-logos li,
+  .project-lumat .bouncy-tabs .lumat-logos .is-icon {
+    grid-column: span 6;
+  }
+  .project-lumat .bouncy-tabs .lumat-logos .is-hero {
+    grid-column: 1 / -1;
+    min-height: 200px;
+  }
   .project-lumat .bouncy-tabs .lumat-numbers {
     grid-template-columns: minmax(0, 1fr);
   }
