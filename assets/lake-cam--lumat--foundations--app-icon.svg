@@ -11,7 +11,7 @@
       <stop offset="1" stop-color="#2F4D00" stop-opacity="0.18"/>
     </linearGradient>
   </defs>
-  <!-- the tile's thickness, its face, a lit top edge, then the mark (Lumat's Figma app icon, 200px tile at 4.8x) -->
+  <!-- the tile's thickness, its face, a lit top edge, then the mark -->
   <rect x="32" y="56" width="960" height="944" rx="211" fill="#7EA61D"/>
   <rect x="32" y="24" width="960" height="944" rx="211" fill="url(#face)"/>
   <rect x="32" y="24" width="960" height="944" rx="211" fill="url(#rim)"/>
