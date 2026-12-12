@@ -1,0 +1,628 @@
+/* ------------------------------------------------------------------- */
+/* Spriig Foundations                                                  */
+/* What sits inside Spriig's brand system tabs: the colour ramps, the */
+/* type scale, the numbers, the website's components and the logo.    */
+/* Sits inside the Bouncy Tabs card (bouncy-tabs.css). The textures   */
+/* tab keeps the swatches from palette.css.                           */
+/* ------------------------------------------------------------------- */
+
+/* Six tabs, each as wide as its label, on a white card */
+.project-spriig .spriig-foundations .bouncy-tabs {
+  --card-color: #ffffff;
+}
+.project-spriig .spriig-foundations .bouncy-tabs-button {
+  width: auto;
+  padding: 10.4px 20px;
+}
+.project-spriig .spriig-foundations .bouncy-tabs-collection {
+  container: spriig-card / inline-size;
+}
+
+.project-spriig .bouncy-tabs :is(.spriig-palette, .spriig-type, .spriig-numbers, .spriig-components, .spriig-logos) {
+  width: 100%;
+  margin: 0;
+  font-family: "Allo", ui-sans-serif, system-ui, sans-serif;
+}
+.project-spriig .bouncy-tabs :is(.spriig-palette, .spriig-type, .spriig-numbers, .spriig-logos) :is(ul, p) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A palette's name with its role beside it */
+.project-spriig .bouncy-tabs .spriig-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: #27272a;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.project-spriig .bouncy-tabs .spriig-heading span {
+  color: rgb(0 0 0 / 0.5);
+  font-size: 8.31px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* ---------- Colour ---------- */
+
+/* Orange gets the tall strip on the left; the rest are rounded ramps */
+.project-spriig .bouncy-tabs .spriig-palette {
+  display: grid;
+  grid-template-columns: minmax(0, 380fr) minmax(0, 776fr);
+  gap: 48px;
+}
+.project-spriig .bouncy-tabs .spriig-primary {
+  display: flex;
+  flex-direction: column;
+}
+.project-spriig .bouncy-tabs .spriig-primary-strip {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.project-spriig .bouncy-tabs .spriig-primary-strip li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 24px;
+  background-color: var(--swatch);
+  font-size: 16px;
+  font-weight: 500;
+}
+.project-spriig .bouncy-tabs .spriig-primary-strip code {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+}
+/* Each label takes whichever of zinc 950 or white reads better on its swatch */
+.project-spriig .bouncy-tabs .spriig-palette .is-dark {
+  color: #09090b;
+}
+.project-spriig .bouncy-tabs .spriig-palette .is-light {
+  color: #ffffff;
+}
+.project-spriig .bouncy-tabs .spriig-ramps {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.project-spriig .bouncy-tabs .spriig-ramp ul {
+  display: flex;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.project-spriig .bouncy-tabs .spriig-ramp li {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 12px;
+  background-color: var(--swatch);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* ---------- Typography ---------- */
+
+/* Cal Sans is one variable font: GEOM 50 at the display size is Cal
+   Sans itself, and with no settings it draws as Cal Sans UI */
+.project-spriig .bouncy-tabs .is-cal {
+  font-family: "Cal Sans", ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: "GEOM" 50, "opsz" 45;
+  font-weight: 600;
+}
+.project-spriig .bouncy-tabs .is-cal-ui {
+  font-family: "Cal Sans", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+}
+.project-spriig .bouncy-tabs .is-courier {
+  font-family: "Courier Prime", ui-monospace, monospace;
+}
+
+.project-spriig .bouncy-tabs-item:has(> .spriig-type) {
+  display: flex;
+  flex-direction: column;
+}
+.project-spriig .bouncy-tabs .spriig-type {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 175px minmax(0, 1fr);
+  gap: 48px;
+  color: #1f2122;
+}
+.project-spriig .bouncy-tabs .spriig-type-families {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 16px;
+}
+.project-spriig .bouncy-tabs .spriig-type-families li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.project-spriig .bouncy-tabs .spriig-type-name {
+  font-size: 30px;
+  line-height: 38px;
+  white-space: nowrap;
+}
+.project-spriig .bouncy-tabs .spriig-type-name.is-courier {
+  font-size: 26px;
+  font-weight: 700;
+}
+.project-spriig .bouncy-tabs .spriig-type-sample {
+  font-size: 88px;
+  line-height: 96px;
+  white-space: nowrap;
+}
+.project-spriig .bouncy-tabs .spriig-type-sample.is-courier {
+  font-size: 80px;
+  font-weight: 400;
+}
+.project-spriig .bouncy-tabs .spriig-type-rows {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+  border-radius: 20px;
+  background-color: #fafafa;
+}
+.project-spriig .bouncy-tabs .spriig-type-rows li {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: 28px 60px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 40px;
+  min-height: 88px;
+  padding: 12px 16px;
+}
+.project-spriig .bouncy-tabs .spriig-type-rows li + li {
+  border-top: 1px solid rgb(24 24 27 / 0.06);
+}
+.project-spriig .bouncy-tabs .spriig-type-rows span {
+  color: #414346;
+  font-size: 14px;
+  line-height: 20px;
+}
+.project-spriig .bouncy-tabs .spriig-type-rows p {
+  color: #1f2122;
+}
+.project-spriig .bouncy-tabs .spriig-type-rows .is-64 { font-size: 64px; line-height: 1.1; }
+.project-spriig .bouncy-tabs .spriig-type-rows .is-48 { font-size: 48px; line-height: 1.1; }
+.project-spriig .bouncy-tabs .spriig-type-rows .is-32 { font-size: 32px; line-height: 1.2; }
+.project-spriig .bouncy-tabs .spriig-type-rows .is-24 { font-size: 24px; line-height: 1.2; text-transform: uppercase; }
+.project-spriig .bouncy-tabs .spriig-type-rows .is-body { font-weight: 400; font-size: 16px; line-height: 1.5; }
+.project-spriig .bouncy-tabs .spriig-type-rows .is-button { font-size: 16px; line-height: 1.2; }
+
+/* ---------- Numbers ---------- */
+
+/* Spacing across the top, corners and component sizes below */
+.project-spriig .bouncy-tabs .spriig-numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.project-spriig .bouncy-tabs .spriig-numbers-card {
+  padding: 32px;
+  border-radius: 16px;
+  background-color: #fafafa;
+}
+.project-spriig .bouncy-tabs .spriig-spacing {
+  grid-column: 1 / -1;
+}
+.project-spriig .bouncy-tabs .spriig-numbers b {
+  color: #27272a;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.project-spriig .bouncy-tabs .spriig-numbers li span {
+  color: #414346;
+  font-size: 14px;
+  line-height: 20px;
+}
+.project-spriig .bouncy-tabs .spriig-spacing ul {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.project-spriig .bouncy-tabs :is(.spriig-spacing, .spriig-corners) li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.project-spriig .bouncy-tabs .spriig-spacing li {
+  width: 80px;
+}
+.project-spriig .bouncy-tabs .spriig-spacing i {
+  width: var(--space);
+  height: var(--space);
+  margin: auto 0 8px;
+  border-radius: 2px;
+  background-color: #bbd33f; /* Lime 400 */
+}
+.project-spriig .bouncy-tabs .spriig-corners {
+  display: flex;
+  flex-direction: column;
+}
+.project-spriig .bouncy-tabs .spriig-corners ul {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+.project-spriig .bouncy-tabs .spriig-corners i {
+  width: 112px;
+  height: 112px;
+  margin-bottom: 8px;
+  border-radius: var(--corner);
+  background-color: #e4e4e7;
+}
+.project-spriig .bouncy-tabs .spriig-sizes {
+  display: flex;
+  flex-direction: column;
+}
+.project-spriig .bouncy-tabs .spriig-sizes ul {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.project-spriig .bouncy-tabs .spriig-sizes li {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 24px;
+  padding: 10px 16px;
+}
+.project-spriig .bouncy-tabs .spriig-sizes li + li {
+  border-top: 1px solid rgb(24 24 27 / 0.06);
+}
+.project-spriig .bouncy-tabs .spriig-sizes i {
+  width: var(--w);
+  height: var(--h);
+  border-radius: 999px;
+  background-color: #e4e4e7;
+}
+.project-spriig .bouncy-tabs .spriig-sizes i.is-square {
+  border-radius: 0;
+}
+
+/* ---------- Components ---------- */
+
+/* The sheet is taller than the card, so it fills the height the other
+   tabs set and scrolls inside it, with a scrollbar you can see */
+.project-spriig .bouncy-tabs .spriig-components {
+  align-self: stretch;
+  height: auto;
+  margin-bottom: calc(-1 * var(--card-pad));
+  padding-right: 20px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #9f9fa9 #f4f4f5;
+}
+.project-spriig .bouncy-tabs .spriig-components::-webkit-scrollbar {
+  width: 6px;
+}
+.project-spriig .bouncy-tabs .spriig-components::-webkit-scrollbar-track {
+  border-radius: 3px;
+  background: #f4f4f5;
+}
+.project-spriig .bouncy-tabs .spriig-components::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #9f9fa9;
+}
+.project-spriig .bouncy-tabs .spriig-components:focus-visible {
+  outline: 2px solid #6c9d23;
+  outline-offset: 4px;
+}
+.project-spriig .bouncy-tabs .spriig-components img {
+  display: block;
+  width: 100%;
+  min-width: 1080px;
+  height: auto;
+}
+
+/* ---------- Texture ---------- */
+
+/* The textures fill the card the other tabs set, each over a raw strip
+   220px tall, as in the design */
+.project-spriig .spriig-foundations .bouncy-tabs-item > .palette-textures {
+  align-self: stretch;
+  height: auto;
+}
+.project-spriig .spriig-foundations .palette-textures .palette-swatch:last-child {
+  flex: 0 0 220px;
+}
+
+/* ---------- Logo ---------- */
+
+/* The wordmark large, the short one on orange, then four colourways.
+   Each mark is the SVG used as a mask, so one file takes any colour */
+.project-spriig .bouncy-tabs .spriig-logos {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 425fr 216fr;
+  gap: 16px;
+  min-height: 600px;
+}
+.project-spriig .bouncy-tabs .spriig-logos li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column: span 3;
+  padding: 24px;
+  border-radius: 16px;
+  background-color: #fafafa;
+}
+.project-spriig .bouncy-tabs .spriig-logos .is-wordmark {
+  grid-column: span 8;
+}
+.project-spriig .bouncy-tabs .spriig-logos .is-short {
+  grid-column: span 4;
+}
+.project-spriig .bouncy-tabs .spriig-plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 249px;
+  aspect-ratio: 249 / 114;
+  border-radius: 12px;
+  background-color: var(--plate);
+}
+.project-spriig .bouncy-tabs .is-short .spriig-plate {
+  max-width: 300px;
+  aspect-ratio: 1;
+}
+.project-spriig .bouncy-tabs .spriig-mark {
+  display: block;
+  width: 72%;
+  aspect-ratio: 560 / 128;
+  background-color: var(--ink);
+  -webkit-mask: url("/assets/lake-cam--spriig--foundations--wordmark.svg") center / contain no-repeat;
+  mask: url("/assets/lake-cam--spriig--foundations--wordmark.svg") center / contain no-repeat;
+}
+.project-spriig .bouncy-tabs .is-wordmark .spriig-mark {
+  width: min(70%, 560px);
+}
+.project-spriig .bouncy-tabs .spriig-mark.is-short {
+  width: 73%;
+  aspect-ratio: 220 / 67;
+  -webkit-mask-image: url("/assets/lake-cam--spriig--foundations--wordmark-short.svg");
+  mask-image: url("/assets/lake-cam--spriig--foundations--wordmark-short.svg");
+}
+
+/* Phones swap the tab bar for a dropdown with the same pill */
+.spriig-foundations-select {
+  display: none;
+}
+
+/* Six tabs don't fit beside the heading on smaller windows, so the
+   heading takes its own row above them */
+@media (max-width: 1199px) {
+  .project-spriig .spriig-foundations .bouncy-tabs:has(> .bouncy-tabs-heading) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+  .project-spriig .spriig-foundations .bouncy-tabs-nav {
+    justify-self: start;
+  }
+}
+
+@container spriig-card (max-width: 1000px) {
+  .project-spriig .bouncy-tabs .spriig-palette {
+    gap: 24px;
+  }
+  .project-spriig .bouncy-tabs .spriig-primary-strip li {
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  .project-spriig .bouncy-tabs .spriig-primary-strip code {
+    font-size: 12px;
+  }
+  /* Narrower cards: the three families sit in a row above the scale */
+  .project-spriig .bouncy-tabs .spriig-type {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .project-spriig .bouncy-tabs .spriig-type-families {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: 40px;
+  }
+  .project-spriig .bouncy-tabs .spriig-type-name {
+    font-size: 22px;
+    line-height: 28px;
+  }
+  .project-spriig .bouncy-tabs .spriig-type-name.is-courier {
+    font-size: 20px;
+  }
+  .project-spriig .bouncy-tabs .spriig-type-sample,
+  .project-spriig .bouncy-tabs .spriig-type-sample.is-courier {
+    font-size: 56px;
+    line-height: 60px;
+  }
+  .project-spriig .bouncy-tabs .spriig-type-rows li {
+    min-height: 64px;
+  }
+  .project-spriig .bouncy-tabs .spriig-type-rows .is-64 { font-size: 48px; }
+  .project-spriig .bouncy-tabs .spriig-type-rows .is-48 { font-size: 40px; }
+  .project-spriig .bouncy-tabs .spriig-numbers-card {
+    padding: 24px;
+  }
+  .project-spriig .bouncy-tabs .spriig-corners i {
+    width: 64px;
+    height: 64px;
+  }
+  .project-spriig .bouncy-tabs .spriig-logos {
+    min-height: 0;
+    grid-template-rows: auto;
+  }
+  .project-spriig .bouncy-tabs .spriig-logos li {
+    grid-column: span 6;
+  }
+  .project-spriig .bouncy-tabs .spriig-logos .is-wordmark {
+    grid-column: 1 / -1;
+    min-height: 240px;
+  }
+  .project-spriig .bouncy-tabs .spriig-logos .is-short {
+    grid-column: span 6;
+    grid-row: span 2;
+  }
+}
+
+@container spriig-card (max-width: 700px) {
+  .project-spriig .bouncy-tabs .spriig-numbers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container spriig-card (max-width: 560px) {
+  .project-spriig .bouncy-tabs .spriig-palette {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .project-spriig .bouncy-tabs .spriig-primary-strip li {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .project-spriig .bouncy-tabs .spriig-primary-strip code {
+    font-size: 10px;
+  }
+  .project-spriig .bouncy-tabs .spriig-ramp ul {
+    height: 36px;
+  }
+  .project-spriig .bouncy-tabs .spriig-ramp li span {
+    display: none;
+  }
+  .project-spriig .bouncy-tabs .spriig-type-families {
+    column-gap: 24px;
+  }
+  .project-spriig .bouncy-tabs .spriig-type-sample,
+  .project-spriig .bouncy-tabs .spriig-type-sample.is-courier {
+    font-size: 40px;
+    line-height: 44px;
+  }
+  .project-spriig .bouncy-tabs .spriig-type-rows {
+    padding: 0 16px;
+  }
+  .project-spriig .bouncy-tabs .spriig-type-rows li {
+    grid-template-columns: 28px minmax(0, 1fr);
+    row-gap: 8px;
+    column-gap: 16px;
+    min-height: 0;
+    padding: 12px 0;
+  }
+  .project-spriig .bouncy-tabs .spriig-type-rows p {
+    grid-column: 1 / -1;
+  }
+  .project-spriig .bouncy-tabs .spriig-type-rows .is-64 { font-size: 36px; }
+  .project-spriig .bouncy-tabs .spriig-type-rows .is-48 { font-size: 30px; }
+  .project-spriig .bouncy-tabs .spriig-type-rows .is-32 { font-size: 24px; }
+  .project-spriig .bouncy-tabs .spriig-type-rows .is-24 { font-size: 18px; }
+  .project-spriig .bouncy-tabs .spriig-numbers-card {
+    padding: 20px;
+  }
+  .project-spriig .bouncy-tabs .spriig-spacing ul {
+    flex-wrap: wrap;
+    row-gap: 16px;
+  }
+  .project-spriig .bouncy-tabs .spriig-spacing li {
+    width: 25%;
+  }
+  .project-spriig .bouncy-tabs .spriig-corners ul {
+    gap: 16px;
+    padding-top: 8px;
+  }
+  .project-spriig .bouncy-tabs .spriig-corners i {
+    width: 56px;
+    height: 56px;
+  }
+  .project-spriig .bouncy-tabs .spriig-corners li span {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .project-spriig .bouncy-tabs .spriig-sizes li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 10px 0;
+  }
+  .project-spriig .bouncy-tabs .spriig-sizes i {
+    display: none;
+  }
+  .project-spriig .bouncy-tabs .spriig-logos {
+    gap: 12px;
+  }
+  .project-spriig .bouncy-tabs .spriig-logos li {
+    padding: 16px;
+  }
+  .project-spriig .bouncy-tabs .spriig-logos .is-wordmark {
+    min-height: 160px;
+  }
+}
+
+@media (max-width: 767px) {
+  .project-spriig .spriig-foundations .bouncy-tabs-nav {
+    display: none;
+  }
+  .project-spriig .spriig-foundations .palette-textures .palette-swatch:last-child {
+    flex: 1 1 0;
+  }
+  .spriig-foundations-select {
+    position: relative;
+    display: block;
+    padding: 6px;
+    border: 1px solid rgb(24 24 27 / 0.06);
+    border-radius: 100em;
+    background-color: #fafafa;
+  }
+  .spriig-foundations-select select {
+    width: 100%;
+    height: 51.5px;
+    padding: 0 48px 0 20px;
+    border: 0;
+    border-radius: 100em;
+    background: #fff url("/assets/lake-cam--lumat--chevron-down.svg") right 18px center / 18px 18px no-repeat;
+    color: #080e11;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    appearance: none;
+    cursor: pointer;
+  }
+  .spriig-foundations-select select:focus-visible {
+    outline: 2px solid #6c9d23;
+    outline-offset: 2px;
+  }
+  /* Too small to read at phone width, so the sheet fills the card's
+     height and pans sideways */
+  .project-spriig .bouncy-tabs .spriig-components {
+    height: auto;
+    margin-bottom: 0;
+    padding: 0 0 12px;
+    overflow: auto;
+    scrollbar-width: auto;
+  }
+  .project-spriig .bouncy-tabs .spriig-components::-webkit-scrollbar {
+    height: 6px;
+  }
+  .project-spriig .bouncy-tabs .spriig-components img {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    height: 100%;
+  }
+}

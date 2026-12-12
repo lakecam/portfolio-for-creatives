@@ -447,7 +447,7 @@
           </div>
         </section>
 
-        <section class="full-width-section no-background">
+        <section class="full-width-section no-background spriig-foundations">
           <div class="section-container reveal-stagger">
             <div class="section-item col-1">
               <div class="bouncy-tabs" data-bouncy-tabs-init>
@@ -459,41 +459,185 @@
                   <div class="bouncy-tabs-ghost" data-bouncy-tabs-ghost></div>
                   <div class="bouncy-tabs-indicator" data-bouncy-tabs-indicator></div>
                   <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab" data-active>Colour</button>
+                  <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab">Typography</button>
+                  <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab">Numbers</button>
+                  <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab">Components</button>
                   <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab">Texture</button>
                   <button type="button" class="bouncy-tabs-button" data-bouncy-tabs-button role="tab">Logo</button>
                 </div>
+                <label class="spriig-foundations-select">
+                  <span class="visually-hidden">Brand system part to show</span>
+                  <select data-spriig-foundations-select>
+                    <option>Colour</option>
+                    <option>Typography</option>
+                    <option>Numbers</option>
+                    <option>Components</option>
+                    <option>Texture</option>
+                    <option>Logo</option>
+                  </select>
+                </label>
                 <div class="bouncy-tabs-collection" data-bouncy-tabs-card>
                   <div class="bouncy-tabs-list" data-bouncy-tabs-panels>
                     <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel" data-active>
-                        <div class="palette" data-palette>
-                            <div class="palette-group">
-                              <button type="button" class="palette-swatch is-dark" style="--swatch: #E34E30" data-palette-hex="#E34E30" aria-label="Copy Orange #E34E30"><span>Orange</span><code>#E34E30</code></button>
-                              <button type="button" class="palette-swatch is-dark" style="--swatch: #EB6F4D" data-palette-hex="#EB6F4D" aria-label="Copy Orange #EB6F4D"><code>#EB6F4D</code></button>
-                            </div>
-                            <div class="palette-group">
-                              <button type="button" class="palette-swatch is-dark" style="--swatch: #2B91C8" data-palette-hex="#2B91C8" aria-label="Copy Accent blue #2B91C8"><span>Accent blue</span><code>#2B91C8</code></button>
-                              <button type="button" class="palette-swatch is-dark" style="--swatch: #8FC6E4" data-palette-hex="#8FC6E4" aria-label="Copy Accent blue #8FC6E4"><code>#8FC6E4</code></button>
-                            </div>
-                            <div class="palette-group">
-                              <button type="button" class="palette-swatch is-dark" style="--swatch: #6C9D23" data-palette-hex="#6C9D23" aria-label="Copy Green #6C9D23"><span>Green</span><code>#6C9D23</code></button>
-                              <button type="button" class="palette-swatch is-dark" style="--swatch: #BBD33F" data-palette-hex="#BBD33F" aria-label="Copy Green #BBD33F"><code>#BBD33F</code></button>
-                            </div>
-                            <div class="palette-group">
-                              <button type="button" class="palette-swatch is-dark" style="--swatch: #EEECDD" data-palette-hex="#EEECDD" aria-label="Copy Tint #EEECDD"><span>Tint</span><code>#EEECDD</code></button>
-                              <button type="button" class="palette-swatch is-dark" style="--swatch: #F5F6EE" data-palette-hex="#F5F6EE" aria-label="Copy Tint #F5F6EE"><code>#F5F6EE</code></button>
-                            </div>
-                            <div class="palette-group">
-                              <button type="button" class="palette-swatch is-light" style="--swatch: #080E11" data-palette-hex="#080E11" aria-label="Copy Neutral #080E11"><span>Neutral</span><code>#080E11</code></button>
-                              <button type="button" class="palette-swatch is-light" style="--swatch: #30444F" data-palette-hex="#30444F" aria-label="Copy Neutral #30444F"><code>#30444F</code></button>
-                              <button type="button" class="palette-swatch is-light" style="--swatch: #627884" data-palette-hex="#627884" aria-label="Copy Neutral #627884"><code>#627884</code></button>
-                              <button type="button" class="palette-swatch is-dark" style="--swatch: #9BA9B0" data-palette-hex="#9BA9B0" aria-label="Copy Neutral #9BA9B0"><code>#9BA9B0</code></button>
-                              <button type="button" class="palette-swatch is-dark" style="--swatch: #D6DADC" data-palette-hex="#D6DADC" aria-label="Copy Neutral #D6DADC"><code>#D6DADC</code></button>
-                              <button type="button" class="palette-swatch is-dark" style="--swatch: #FAF8F4" data-palette-hex="#FAF8F4" aria-label="Copy Neutral #FAF8F4"><code>#FAF8F4</code></button>
-                            </div>
+                      <div class="spriig-palette">
+                        <div class="spriig-primary">
+                          <p class="spriig-heading">Orange <span>Primary</span></p>
+                          <ul class="spriig-primary-strip">
+                            <li class="is-dark" style="--swatch: #FFF3EE"><span>50</span><code>#FFF3EE</code></li>
+                            <li class="is-dark" style="--swatch: #FFD3C6"><span>100</span><code>#FFD3C6</code></li>
+                            <li class="is-dark" style="--swatch: #FCB39E"><span>200</span><code>#FCB39E</code></li>
+                            <li class="is-dark" style="--swatch: #F49276"><span>300</span><code>#F49276</code></li>
+                            <li class="is-dark" style="--swatch: #EB6F4D"><span>400</span><code>#EB6F4D</code></li>
+                            <li class="is-light" style="--swatch: #E34E30"><span>500</span><code>#E34E30</code></li>
+                            <li class="is-light" style="--swatch: #BE3D23"><span>600</span><code>#BE3D23</code></li>
+                            <li class="is-light" style="--swatch: #9A2D17"><span>700</span><code>#9A2D17</code></li>
+                            <li class="is-light" style="--swatch: #781E0B"><span>800</span><code>#781E0B</code></li>
+                            <li class="is-light" style="--swatch: #580F02"><span>900</span><code>#580F02</code></li>
+                            <li class="is-light" style="--swatch: #390300"><span>950</span><code>#390300</code></li>
+                          </ul>
+                        </div>
+                        <div class="spriig-ramps">
+                          <div class="spriig-ramp">
+                            <p class="spriig-heading">Slate <span>Neutral</span></p>
+                            <ul aria-label="Slate 50 to 950">
+                              <li class="is-dark" style="--swatch: #FAF8F4" title="#FAF8F4"><span>50</span></li>
+                              <li class="is-dark" style="--swatch: #E8E9E8" title="#E8E9E8"><span>100</span></li>
+                              <li class="is-dark" style="--swatch: #D6DADC" title="#D6DADC"><span>200</span></li>
+                              <li class="is-dark" style="--swatch: #B8C1C6" title="#B8C1C6"><span>300</span></li>
+                              <li class="is-dark" style="--swatch: #9BA9B0" title="#9BA9B0"><span>400</span></li>
+                              <li class="is-light" style="--swatch: #7E909A" title="#7E909A"><span>500</span></li>
+                              <li class="is-light" style="--swatch: #627884" title="#627884"><span>600</span></li>
+                              <li class="is-light" style="--swatch: #485D69" title="#485D69"><span>700</span></li>
+                              <li class="is-light" style="--swatch: #30444F" title="#30444F"><span>800</span></li>
+                              <li class="is-light" style="--swatch: #1B282E" title="#1B282E"><span>900</span></li>
+                              <li class="is-light" style="--swatch: #080E11" title="#080E11"><span>950</span></li>
+                            </ul>
                           </div>
+                          <div class="spriig-ramp">
+                            <p class="spriig-heading">Blue <span>Accent</span></p>
+                            <ul aria-label="Blue 50 to 950">
+                              <li class="is-dark" style="--swatch: #F1F8FC" title="#F1F8FC"><span>50</span></li>
+                              <li class="is-dark" style="--swatch: #D1E7F4" title="#D1E7F4"><span>100</span></li>
+                              <li class="is-dark" style="--swatch: #B0D7EC" title="#B0D7EC"><span>200</span></li>
+                              <li class="is-dark" style="--swatch: #8FC6E4" title="#8FC6E4"><span>300</span></li>
+                              <li class="is-dark" style="--swatch: #62ACD6" title="#62ACD6"><span>400</span></li>
+                              <li class="is-light" style="--swatch: #2B91C8" title="#2B91C8"><span>500</span></li>
+                              <li class="is-light" style="--swatch: #1E78A7" title="#1E78A7"><span>600</span></li>
+                              <li class="is-light" style="--swatch: #115F87" title="#115F87"><span>700</span></li>
+                              <li class="is-light" style="--swatch: #044869" title="#044869"><span>800</span></li>
+                              <li class="is-light" style="--swatch: #00324C" title="#00324C"><span>900</span></li>
+                              <li class="is-light" style="--swatch: #001D31" title="#001D31"><span>950</span></li>
+                            </ul>
+                          </div>
+                          <div class="spriig-ramp">
+                            <p class="spriig-heading">Green <span>Accent</span></p>
+                            <ul aria-label="Green 50 to 950">
+                              <li class="is-dark" style="--swatch: #F3FAEC" title="#F3FAEC"><span>50</span></li>
+                              <li class="is-dark" style="--swatch: #DBEACD" title="#DBEACD"><span>100</span></li>
+                              <li class="is-dark" style="--swatch: #C4DBAE" title="#C4DBAE"><span>200</span></li>
+                              <li class="is-dark" style="--swatch: #AECB8F" title="#AECB8F"><span>300</span></li>
+                              <li class="is-dark" style="--swatch: #97BC70" title="#97BC70"><span>400</span></li>
+                              <li class="is-dark" style="--swatch: #82AD4E" title="#82AD4E"><span>500</span></li>
+                              <li class="is-light" style="--swatch: #6C9D23" title="#6C9D23"><span>600</span></li>
+                              <li class="is-light" style="--swatch: #537B13" title="#537B13"><span>700</span></li>
+                              <li class="is-light" style="--swatch: #3B5B03" title="#3B5B03"><span>800</span></li>
+                              <li class="is-light" style="--swatch: #243C00" title="#243C00"><span>900</span></li>
+                              <li class="is-light" style="--swatch: #0F2000" title="#0F2000"><span>950</span></li>
+                            </ul>
+                          </div>
+                          <div class="spriig-ramp">
+                            <p class="spriig-heading">Lime <span>Highlight</span></p>
+                            <ul aria-label="Lime 50 to 950">
+                              <li class="is-dark" style="--swatch: #F5F9EA" title="#F5F9EA"><span>50</span></li>
+                              <li class="is-dark" style="--swatch: #E6F0C5" title="#E6F0C5"><span>100</span></li>
+                              <li class="is-dark" style="--swatch: #D7E79F" title="#D7E79F"><span>200</span></li>
+                              <li class="is-dark" style="--swatch: #C9DD75" title="#C9DD75"><span>300</span></li>
+                              <li class="is-dark" style="--swatch: #BBD33F" title="#BBD33F"><span>400</span></li>
+                              <li class="is-dark" style="--swatch: #9DB12C" title="#9DB12C"><span>500</span></li>
+                              <li class="is-light" style="--swatch: #7F9117" title="#7F9117"><span>600</span></li>
+                              <li class="is-light" style="--swatch: #637200" title="#637200"><span>700</span></li>
+                              <li class="is-light" style="--swatch: #485400" title="#485400"><span>800</span></li>
+                              <li class="is-light" style="--swatch: #2F3800" title="#2F3800"><span>900</span></li>
+                              <li class="is-light" style="--swatch: #181E00" title="#181E00"><span>950</span></li>
+                            </ul>
+                          </div>
+                          <div class="spriig-ramp">
+                            <p class="spriig-heading">Sand <span>Background</span></p>
+                            <ul aria-label="Sand 50 to 950">
+                              <li class="is-dark" style="--swatch: #F5F6EE" title="#F5F6EE"><span>50</span></li>
+                              <li class="is-dark" style="--swatch: #EEECDD" title="#EEECDD"><span>100</span></li>
+                              <li class="is-dark" style="--swatch: #D4D2C4" title="#D4D2C4"><span>200</span></li>
+                              <li class="is-dark" style="--swatch: #BAB8AB" title="#BAB8AB"><span>300</span></li>
+                              <li class="is-dark" style="--swatch: #A09F94" title="#A09F94"><span>400</span></li>
+                              <li class="is-light" style="--swatch: #88877C" title="#88877C"><span>500</span></li>
+                              <li class="is-light" style="--swatch: #706F66" title="#706F66"><span>600</span></li>
+                              <li class="is-light" style="--swatch: #595850" title="#595850"><span>700</span></li>
+                              <li class="is-light" style="--swatch: #44433C" title="#44433C"><span>800</span></li>
+                              <li class="is-light" style="--swatch: #2F2E28" title="#2F2E28"><span>900</span></li>
+                              <li class="is-light" style="--swatch: #1B1B16" title="#1B1B16"><span>950</span></li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                     <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel">
-                        <ul class="palette palette-textures" aria-label="The printer noise textures laid over Spriig's colours on the website">
+                      <div class="spriig-type">
+                        <ul class="spriig-type-families">
+                          <li><p class="spriig-type-name is-cal">Cal Sans</p><p class="spriig-type-sample is-cal" aria-hidden="true">Aa</p></li>
+                          <li><p class="spriig-type-name is-cal-ui">Cal Sans UI</p><p class="spriig-type-sample is-cal-ui" aria-hidden="true">Aa</p></li>
+                          <li><p class="spriig-type-name is-courier">Courier Prime</p><p class="spriig-type-sample is-courier" aria-hidden="true">Aa</p></li>
+                        </ul>
+                        <ul class="spriig-type-rows">
+                          <li><span>64</span><span>Display</span><p class="is-cal is-64">Reinvent playgrounds</p></li>
+                          <li><span>48</span><span>Heading</span><p class="is-cal is-48">Our latest work</p></li>
+                          <li><span>32</span><span>Title</span><p class="is-cal is-32">Island Park</p></li>
+                          <li><span>24</span><span>Label</span><p class="is-cal-ui is-24">Global impact</p></li>
+                          <li><span>16</span><span>Body</span><p class="is-cal-ui is-body">Our structures use 100% discarded chopsticks.</p></li>
+                          <li><span>16</span><span>Button</span><p class="is-courier is-button">Contact Us</p></li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel">
+                      <div class="spriig-numbers">
+                        <div class="spriig-numbers-card spriig-spacing">
+                          <p class="spriig-heading">Spacing</p>
+                          <ul>
+                            <li><i style="--space: 4px"></i><b>1</b><span>4px</span></li>
+                            <li><i style="--space: 8px"></i><b>2</b><span>8px</span></li>
+                            <li><i style="--space: 16px"></i><b>3</b><span>16px</span></li>
+                            <li><i style="--space: 24px"></i><b>4</b><span>24px</span></li>
+                            <li><i style="--space: 32px"></i><b>5</b><span>32px</span></li>
+                            <li><i style="--space: 48px"></i><b>6</b><span>48px</span></li>
+                            <li><i style="--space: 64px"></i><b>7</b><span>64px</span></li>
+                          </ul>
+                        </div>
+                        <div class="spriig-numbers-card spriig-corners">
+                          <p class="spriig-heading">Corners</p>
+                          <ul>
+                            <li><i style="--corner: 0"></i><b>none</b><span>0px · photos</span></li>
+                            <li><i style="--corner: 4px"></i><b>xs</b><span>4px · cards</span></li>
+                            <li><i style="--corner: 50%"></i><b>full</b><span>Full · buttons</span></li>
+                          </ul>
+                        </div>
+                        <div class="spriig-numbers-card spriig-sizes">
+                          <p class="spriig-heading">Component sizes</p>
+                          <ul>
+                            <li><span>Bullet glyph</span><span>16px</span><i style="--w: 16px; --h: 16px"></i></li>
+                            <li><span>Arrow button</span><span>32px</span><i style="--w: 32px; --h: 32px"></i></li>
+                            <li><span>Button</span><span>52px</span><i style="--w: 140px; --h: 52px"></i></li>
+                            <li><span>Card button</span><span>56px</span><i style="--w: 150px; --h: 56px"></i></li>
+                            <li><span>Partner logo</span><span>56px</span><i class="is-square" style="--w: 110px; --h: 56px"></i></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel">
+                      <div class="spriig-components" data-bouncy-tabs-fill tabindex="0" aria-label="Spriig website components (scrollable)">
+                        <img src="/assets/lake-cam--spriig--foundations--components.webp" width="2407" height="1608" alt="Spriig’s website components: buttons, navigation, the value list, partner logos, the featured project, project tiles, stat banners, the footer, benefit cards, the torn photo frame and the chopstick fibre shapes." loading="lazy" decoding="async" />
+                      </div>
+                    </div>
+                    <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel">
+                        <ul class="palette palette-textures" data-bouncy-tabs-fill aria-label="The printer noise textures laid over Spriig's colours on the website">
                             <li class="palette-group">
                               <div class="palette-swatch is-dark" style="--swatch: url(/assets/lake-cam--spriig--texture-045.webp) center / cover"><span>Texture 045</span><code>Overlay</code></div>
                               <div class="palette-swatch is-dark" style="--swatch: url(/assets/lake-cam--spriig--texture-045-raw.webp) center / cover"><code>Raw</code></div>
@@ -517,7 +661,14 @@
                           </ul>
                     </div>
                     <div class="bouncy-tabs-item" data-bouncy-tabs-panel role="tabpanel">
-                        <img src="/assets/lake-cam--spriig--visual-identity--wordmark-graphic-shapes.svg" width="1736" height="1600" alt="Spriig wordmark with a ladder-like mark, above four cut-corner shapes in light blue, lime, coral and green" decoding="async" />
+                      <ul class="spriig-logos">
+                        <li class="is-wordmark"><span class="spriig-mark" style="--ink: #080e11" role="img" aria-label="The Spriig wordmark, with its ladder-like mark, in black"></span></li>
+                        <li class="is-short"><span class="spriig-plate" style="--plate: #e34e30"><span class="spriig-mark is-short" style="--ink: #ffffff" role="img" aria-label="The short Spriig wordmark in white on orange"></span></span></li>
+                        <li><span class="spriig-plate" style="--plate: #eeecdd"><span class="spriig-mark" style="--ink: #080e11" role="img" aria-label="Spriig wordmark, black on tint"></span></span></li>
+                        <li><span class="spriig-plate" style="--plate: #080e11"><span class="spriig-mark" style="--ink: #ffffff" role="img" aria-label="Spriig wordmark, white on black"></span></span></li>
+                        <li><span class="spriig-plate" style="--plate: #6c9d23"><span class="spriig-mark" style="--ink: #ffffff" role="img" aria-label="Spriig wordmark, white on green"></span></span></li>
+                        <li><span class="spriig-plate" style="--plate: #2b91c8"><span class="spriig-mark" style="--ink: #ffffff" role="img" aria-label="Spriig wordmark, white on blue"></span></span></li>
+                      </ul>
                     </div>
                   </div>
                 </div>
@@ -841,6 +992,9 @@
     <link rel="stylesheet" href="/styles/persona-deck.css?v=2" />
     <link rel="stylesheet" href="/styles/palette.css?v=20261210v" />
     <link rel="stylesheet" href="/styles/bouncy-tabs.css?v=20261210s" />
+    <link rel="stylesheet" href="/styles/spriig-foundations.css?v=20261212a" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cal-sans@2.1.1/index.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" />
     <link rel="stylesheet" href="/styles/drawn-line.css?v=20261210" />
 
     <script>
@@ -874,6 +1028,7 @@
     <script defer src="/js/persona-deck.js"></script>
     <script defer src="/js/cascading-slider.js?v=20261210f"></script>
     <script defer src="/js/bouncy-tabs.js?v=20261211a"></script>
+    <script defer src="/js/spriig-foundations.js?v=20261212a"></script>
     <script defer src="/js/palette.js?v=20261210"></script>
     <script defer src="/js/page-transition.js?v=20261210h"></script>
     <script defer src="/js/sticky-screens.js?v=20261210x"></script>
