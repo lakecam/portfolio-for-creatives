@@ -358,7 +358,7 @@ svg {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  background: lightaccent2;
+  background: lightblue;
   padding: var(--padding-small);
 }
 
